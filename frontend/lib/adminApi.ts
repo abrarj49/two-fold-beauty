@@ -281,3 +281,4 @@ export async function adminDeleteMedia(id: number | string) {
     method: "DELETE",
   });
 }
+

@@ -9,6 +9,7 @@ import {
 } from "@/lib/api";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
+import { ServiceJsonLd } from "@/components/seo/JsonLd";
 
 interface Props {
   params: Promise<{ category: string; service: string }>;
@@ -57,6 +58,15 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   return (
     <div className="pt-32 pb-24 bg-[#FBF1EE]">
+      <ServiceJsonLd
+        name={service.name}
+        description={service.shortDescription || service.name}
+        category={category.name}
+        price={service.priceFrom}
+        image={`https://twofoldbeauty.ae${displayImage}`}
+        url={`https://twofoldbeauty.ae/services/${category.slug}/${service.slug}`}
+      />
+
       {/* Breadcrumb Navigation */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8 text-xs font-sans text-[#2A0A0D]/60 flex items-center gap-2">
         <Link href="/" className="hover:text-[#4D0E13]">

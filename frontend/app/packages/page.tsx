@@ -4,6 +4,7 @@ import { getFAQs } from "@/lib/data";
 import { getApiPackages } from "@/lib/api";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
+import { FAQJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = {
   title: "Curated Packages & Bundles | Two Fold Beauty Salon Dubai",
@@ -17,6 +18,7 @@ export default async function PackagesPage() {
 
   return (
     <div className="pt-32 pb-24 bg-[#FBF1EE]">
+      <FAQJsonLd faqs={faqs} />
       {/* Hero Banner */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 mb-20 text-center">
         <SectionLabel text="Bespoke Collections" alignment="center" />

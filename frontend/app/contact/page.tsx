@@ -6,6 +6,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
 import { getFAQs } from "@/lib/data";
 import { submitApiContact } from "@/lib/api";
+import { FAQJsonLd } from "@/components/seo/JsonLd";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -46,6 +47,8 @@ export default function ContactPage() {
 
   return (
     <div className="pt-32 pb-24 bg-[#FBF1EE]">
+      <FAQJsonLd faqs={faqs} />
+
       {/* Header */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 mb-16 text-center">
         <SectionLabel text="Client Concierge" alignment="center" />

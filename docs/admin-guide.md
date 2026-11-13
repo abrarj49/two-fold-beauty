@@ -69,3 +69,4 @@ This guide provides step-by-step walkthroughs for salon owners and staff to mana
 ### 3.3 Site Settings & Announcements (`/admin/settings`)
 - **Phone & WhatsApp:** Update the master concierge phone and WhatsApp numbers anytime without code changes.
 - **Announcement Banner:** Toggle the top banner on/off and update the seasonal promotion text (e.g. *"Complimentary trial session for all 2026 brides"*).
+
