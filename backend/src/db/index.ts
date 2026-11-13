@@ -20,3 +20,4 @@ sqlite.pragma("foreign_keys = ON");
 
 // Initialize Drizzle ORM instance
 export const db = drizzle(sqlite, { schema });
+

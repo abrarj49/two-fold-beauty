@@ -195,3 +195,4 @@ export const media = sqliteTable("media", {
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),
 });
+

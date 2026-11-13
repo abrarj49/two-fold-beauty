@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, Calendar, Clock, MapPin, User, MessageCircle, ArrowRight, ArrowLeft } from "lucide-react";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
+import { submitApiBooking } from "@/lib/api";
 
 interface BookingState {
   services: string[];
@@ -58,6 +59,8 @@ const dubaiAreas = [
 export default function BookingPage() {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [apiWaLink, setApiWaLink] = useState<string | null>(null);
   const [booking, setBooking] = useState<BookingState>({
     services: [],
     package: packageOptions[0],
@@ -84,6 +87,7 @@ export default function BookingPage() {
   };
 
   const getWhatsAppLink = () => {
+    if (apiWaLink) return apiWaLink;
     const text = encodeURIComponent(
       `*Two Fold Beauty — Booking Request*\n\n` +
       `👤 *Client:* ${booking.name}\n` +
@@ -98,9 +102,31 @@ export default function BookingPage() {
     return `https://wa.me/971505088827?text=${text}`;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      const res = await submitApiBooking({
+        name: booking.name,
+        phone: booking.phone,
+        email: booking.email,
+        package: booking.package !== packageOptions[0] ? booking.package : undefined,
+        serviceIds: booking.services,
+        date: booking.date || "TBD",
+        time: booking.time,
+        area: booking.area,
+        address: booking.address,
+        notes: booking.notes,
+      });
+      if (res?.whatsappLink) {
+        setApiWaLink(res.whatsappLink);
+      }
+    } catch (err) {
+      console.error("Booking API error:", err);
+    } finally {
+      setIsSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   return (
@@ -499,8 +525,8 @@ export default function BookingPage() {
                       <ArrowLeft className="w-4 h-4 mr-1" />
                       <span>Back</span>
                     </Button>
-                    <Button type="submit" variant="primary" size="lg">
-                      <span>Confirm & Send Request</span>
+                    <Button type="submit" variant="primary" size="lg" disabled={isSubmitting}>
+                      <span>{isSubmitting ? "Recording Request..." : "Confirm & Send Request"}</span>
                       <Check className="w-4 h-4 ml-1" />
                     </Button>
                   </div>

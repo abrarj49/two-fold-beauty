@@ -85,3 +85,4 @@ router.get("/media", requireAuth, medCtrl.getMediaList);
 router.delete("/media/:id", requireAuth, medCtrl.deleteMedia);
 
 export default router;
+

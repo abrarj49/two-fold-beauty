@@ -3,15 +3,25 @@
 import { useState } from "react";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
+import { submitApiNewsletter } from "@/lib/api";
 
 export default function NewsletterBand() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    setSubscribed(true);
+    setIsSubmitting(true);
+    try {
+      await submitApiNewsletter(email);
+    } catch (err) {
+      console.error("Newsletter API error:", err);
+    } finally {
+      setIsSubmitting(false);
+      setSubscribed(true);
+    }
   };
 
   return (
@@ -39,8 +49,8 @@ export default function NewsletterBand() {
               placeholder="Enter your email address"
               className="flex-grow px-5 py-3.5 rounded-full bg-[#FFF9F6] border border-[#C8A49F]/40 text-xs text-[#2A0A0D] placeholder:text-[#2A0A0D]/40 focus:outline-none focus:border-[#4D0E13] transition-colors"
             />
-            <Button type="submit" variant="primary" size="md">
-              <span>Subscribe</span>
+            <Button type="submit" variant="primary" size="md" disabled={isSubmitting}>
+              <span>{isSubmitting ? "Subscribing..." : "Subscribe"}</span>
             </Button>
           </form>
         )}

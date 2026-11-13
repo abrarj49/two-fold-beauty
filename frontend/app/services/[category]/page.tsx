@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, Tag, Sparkles } from "lucide-react";
-import { getCategories, getCategoryBySlug, getServicesByCategory } from "@/lib/data";
+import { getApiCategories, getApiCategoryBySlug, getApiServices } from "@/lib/api";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
 
@@ -11,7 +11,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const categories = getCategories();
+  const categories = await getApiCategories();
   return categories.map((cat) => ({
     category: cat.slug,
   }));
@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { category: slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getApiCategoryBySlug(slug);
   if (!category) return {};
 
   return {
@@ -30,14 +30,14 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CategoryPage({ params }: Props) {
   const { category: slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getApiCategoryBySlug(slug);
 
   if (!category) {
     notFound();
   }
 
-  const services = getServicesByCategory(category.slug);
-  const allCategories = getCategories();
+  const services = await getApiServices(category.slug);
+  const allCategories = await getApiCategories();
 
   return (
     <div className="pt-32 pb-24 bg-[#FBF1EE]">

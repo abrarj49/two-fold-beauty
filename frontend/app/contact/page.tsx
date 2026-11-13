@@ -5,6 +5,7 @@ import { Phone, Mail, MessageCircle, MapPin, Clock, ChevronDown, Check } from "l
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
 import { getFAQs } from "@/lib/data";
+import { submitApiContact } from "@/lib/api";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -15,13 +16,28 @@ export default function ContactPage() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = getFAQs();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      await submitApiContact({
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        service: formData.service,
+        message: formData.message,
+      });
+    } catch (err) {
+      console.error("Contact API error:", err);
+    } finally {
+      setIsSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const toggleFaq = (index: number) => {
@@ -140,8 +156,8 @@ export default function ContactPage() {
                 </div>
 
                 <div className="pt-2">
-                  <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
-                    <span>Submit Inquiry</span>
+                  <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto" disabled={isSubmitting}>
+                    <span>{isSubmitting ? "Sending Inquiry..." : "Submit Inquiry"}</span>
                   </Button>
                 </div>
               </form>

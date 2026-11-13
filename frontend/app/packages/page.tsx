@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Check, Star, MessageCircle, ArrowRight } from "lucide-react";
-import { getPackages, getFAQs } from "@/lib/data";
+import { getFAQs } from "@/lib/data";
+import { getApiPackages } from "@/lib/api";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
 
@@ -10,8 +11,8 @@ export const metadata = {
     "Explore luxury bridal, party, and henna beauty packages in Dubai. Transparent pricing with complimentary trial sessions for brides.",
 };
 
-export default function PackagesPage() {
-  const packages = getPackages();
+export default async function PackagesPage() {
+  const packages = await getApiPackages();
   const faqs = getFAQs().slice(0, 4);
 
   return (

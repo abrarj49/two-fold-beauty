@@ -13,3 +13,4 @@ export const config = {
   adminSeedPassword: process.env.ADMIN_SEED_PASSWORD || "TwoFold@Dubai2026",
   uploadDir: path.resolve("uploads"),
 };
+

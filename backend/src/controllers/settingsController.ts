@@ -44,3 +44,4 @@ export async function updateSettings(req: Request, res: Response) {
     res.status(500).json({ success: false, error: err.message });
   }
 }
+

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { getCategories, getServicesByCategory } from "@/lib/data";
+import { getApiCategories, getApiServices } from "@/lib/api";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
 
@@ -11,8 +11,11 @@ export const metadata = {
     "Explore our complete repertoire of mobile beauty services in Dubai: bridal & party makeup, couture hair styling, intricate henna, manicures, pedicures, and customized facial treatments.",
 };
 
-export default function ServicesPage() {
-  const categories = getCategories();
+export default async function ServicesPage() {
+  const [categories, allServices] = await Promise.all([
+    getApiCategories(),
+    getApiServices(),
+  ]);
 
   return (
     <div className="pt-32 pb-24 bg-[#FBF1EE]">
@@ -30,7 +33,13 @@ export default function ServicesPage() {
       {/* Category Sections Grid */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-24">
         {categories.map((category, index) => {
-          const services = getServicesByCategory(category.slug);
+          const services = allServices.filter(
+            (s) => s.categorySlug === category.slug
+          );
+          const labels =
+            category.serviceLabels && category.serviceLabels.length > 0
+              ? category.serviceLabels
+              : services.map((s) => s.name);
           const isReversed = index % 2 === 1;
 
           return (
@@ -48,15 +57,21 @@ export default function ServicesPage() {
                 }`}
               >
                 <Image
-                  src={`/${category.heroImage}`}
+                  src={
+                    category.heroImage?.startsWith("/")
+                      ? category.heroImage
+                      : `/${category.heroImage || "media/hero_beauty_salon_woman_face.webp"}`
+                  }
                   alt={category.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 hover:scale-105"
                 />
-                <div className="absolute top-4 left-4 bg-[#FFF9F6]/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#C8A49F]/40 text-[10px] uppercase tracking-widest font-sans font-semibold text-[#4D0E13]">
-                  {category.priceRange}
-                </div>
+                {category.priceRange && (
+                  <div className="absolute top-4 left-4 bg-[#FFF9F6]/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#C8A49F]/40 text-[10px] uppercase tracking-widest font-sans font-semibold text-[#4D0E13]">
+                    {category.priceRange}
+                  </div>
+                )}
               </div>
 
               {/* Category Content & Subservices (7 cols) */}
@@ -81,21 +96,23 @@ export default function ServicesPage() {
                 </p>
 
                 {/* Subservice List Badges */}
-                <div className="pt-2">
-                  <h4 className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-sans font-semibold mb-3">
-                    Available Treatments:
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {category.serviceLabels.map((label, idx) => (
-                      <span
-                        key={idx}
-                        className="px-3.5 py-1.5 rounded-full bg-[#FFF9F6] border border-[#C8A49F]/30 text-xs text-[#2A0A0D] font-sans"
-                      >
-                        {label}
-                      </span>
-                    ))}
+                {labels.length > 0 && (
+                  <div className="pt-2">
+                    <h4 className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-sans font-semibold mb-3">
+                      Available Treatments:
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {labels.map((label, idx) => (
+                        <span
+                          key={idx}
+                          className="px-3.5 py-1.5 rounded-full bg-[#FFF9F6] border border-[#C8A49F]/30 text-xs text-[#2A0A0D] font-sans"
+                        >
+                          {label}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Action Buttons */}
                 <div className="pt-4 flex flex-wrap items-center gap-4">

@@ -3,12 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { Check, Clock, ShieldCheck, ArrowRight, MessageCircle, ChevronDown } from "lucide-react";
 import {
-  getCategories,
-  getServices,
-  getServiceBySlug,
-  getCategoryBySlug,
-  getServicesByCategory,
-} from "@/lib/data";
+  getApiServices,
+  getApiServiceBySlug,
+  getApiCategoryBySlug,
+} from "@/lib/api";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Button from "@/components/ui/Button";
 
@@ -17,7 +15,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const services = getServices();
+  const services = await getApiServices();
   return services.map((s) => ({
     category: s.categorySlug,
     service: s.slug,
@@ -26,7 +24,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { category: catSlug, service: svcSlug } = await params;
-  const service = getServiceBySlug(catSlug, svcSlug);
+  const service = await getApiServiceBySlug(catSlug, svcSlug);
   if (!service) return {};
 
   return {
@@ -37,14 +35,17 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { category: catSlug, service: svcSlug } = await params;
-  const service = getServiceBySlug(catSlug, svcSlug);
-  const category = getCategoryBySlug(catSlug);
+  const [service, category, catServices] = await Promise.all([
+    getApiServiceBySlug(catSlug, svcSlug),
+    getApiCategoryBySlug(catSlug),
+    getApiServices(catSlug),
+  ]);
 
   if (!service || !category) {
     notFound();
   }
 
-  const related = getServicesByCategory(catSlug)
+  const related = catServices
     .filter((s) => s.slug !== service.slug)
     .slice(0, 3);
 

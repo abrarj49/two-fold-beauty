@@ -92,3 +92,4 @@
 ## 4. Default Seed Admin Credentials
 - **Email:** `admin@twofoldbeauty.ae`
 - **Password:** `TwoFold@Dubai2026`
+

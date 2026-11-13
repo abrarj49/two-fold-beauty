@@ -195,3 +195,4 @@ export function initDatabase() {
   `);
   console.log("✓ SQLite database initialized with all tables & indexes.");
 }
+
