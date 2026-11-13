@@ -22,7 +22,7 @@ import {
   ChevronRight,
   ShieldCheck,
 } from "lucide-react";
-import { getAdminToken, adminGetMe, adminLogout } from "@/lib/adminApi";
+import { getAdminToken, setAdminToken, clearAdminToken, adminGetMe, adminLogout } from "@/lib/adminApi";
 
 interface NavItem {
   name: string;
