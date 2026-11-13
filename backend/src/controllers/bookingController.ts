@@ -1,0 +1,106 @@
+import { Request, Response } from "express";
+import { eq, desc } from "drizzle-orm";
+import { db } from "../db/index.js";
+import { bookings } from "../db/schema.js";
+
+export async function createBooking(req: Request, res: Response) {
+  try {
+    const { name, phone, email, serviceIds, package: pkg, date, time, area, address, notes } =
+      req.body;
+
+    if (!name || !phone || !date || !time || !area || !address) {
+      return res.status(400).json({
+        success: false,
+        error: "Missing required booking fields (name, phone, date, time, area, address).",
+      });
+    }
+
+    const now = new Date().toISOString();
+    const [created] = await db
+      .insert(bookings)
+      .values({
+        name,
+        phone,
+        email: email || null,
+        serviceIds: serviceIds || [],
+        package: pkg || null,
+        date,
+        time,
+        area,
+        address,
+        notes: notes || null,
+        status: "new",
+        createdAt: now,
+        updatedAt: now,
+      })
+      .returning();
+
+    // Prepare WhatsApp deep link
+    const waText = encodeURIComponent(
+      `*Two Fold Beauty — Booking Request #${created.id}*\n\n` +
+      `👤 *Client:* ${created.name}\n` +
+      `📞 *Phone:* ${created.phone}\n` +
+      `📅 *Date:* ${created.date}\n` +
+      `⏰ *Time:* ${created.time}\n` +
+      `📍 *Location:* ${created.area} — ${created.address}\n\n` +
+      `💄 *Package:* ${created.package || "Custom Services"}\n` +
+      `📝 *Notes:* ${created.notes || "None"}`
+    );
+    const whatsappLink = `https://wa.me/971505088827?text=${waText}`;
+
+    res.status(201).json({
+      success: true,
+      data: created,
+      whatsappLink,
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+}
+
+export async function getBookings(req: Request, res: Response) {
+  try {
+    const list = await db.query.bookings.findMany({
+      orderBy: [desc(bookings.createdAt)],
+    });
+    res.json({ success: true, data: list });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+}
+
+export async function updateBookingStatus(req: Request, res: Response) {
+  try {
+    const id = parseInt(String(req.params.id), 10);
+    const { status } = req.body;
+
+    const validStatuses = ["new", "contacted", "confirmed", "done", "cancelled"];
+    if (!validStatuses.includes(status)) {
+      return res.status(400).json({ success: false, error: "Invalid booking status" });
+    }
+
+    const [updated] = await db
+      .update(bookings)
+      .set({ status, updatedAt: new Date().toISOString() })
+      .where(eq(bookings.id, id))
+      .returning();
+
+    if (!updated) {
+      return res.status(404).json({ success: false, error: "Booking not found" });
+    }
+
+    res.json({ success: true, data: updated });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+}
+
+export async function deleteBooking(req: Request, res: Response) {
+  try {
+    const id = parseInt(String(req.params.id), 10);
+    await db.delete(bookings).where(eq(bookings.id, id));
+    res.json({ success: true, message: "Booking removed" });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+}
