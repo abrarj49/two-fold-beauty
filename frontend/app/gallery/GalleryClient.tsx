@@ -156,3 +156,4 @@ export default function GalleryClient({ initialItems }: Props) {
     </div>
   );
 }
+

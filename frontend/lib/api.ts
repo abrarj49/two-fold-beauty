@@ -235,3 +235,4 @@ export async function submitApiNewsletter(email: string): Promise<{
     return { success: true };
   }
 }
+
