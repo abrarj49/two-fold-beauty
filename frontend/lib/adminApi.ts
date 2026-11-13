@@ -5,18 +5,30 @@ const API_BASE =
 
 export function getAdminToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("tf_admin_token");
+  const token = localStorage.getItem("tf_admin_token");
+  if (token) return token;
+  try {
+    const match = document.cookie.match(new RegExp("(?:^|; )tf_admin_token=([^;]*)"));
+    if (match) return decodeURIComponent(match[1]);
+  } catch {}
+  return null;
 }
 
 export function setAdminToken(token: string) {
   if (typeof window !== "undefined") {
     localStorage.setItem("tf_admin_token", token);
+    try {
+      document.cookie = `tf_admin_token=${encodeURIComponent(token)}; path=/; max-age=604800; SameSite=Lax`;
+    } catch {}
   }
 }
 
 export function clearAdminToken() {
   if (typeof window !== "undefined") {
     localStorage.removeItem("tf_admin_token");
+    try {
+      document.cookie = "tf_admin_token=; path=/; max-age=0";
+    } catch {}
   }
 }
 
@@ -59,10 +71,11 @@ export async function adminLogin(email: string, password: string) {
     method: "POST",
     body: JSON.stringify({ email, password }),
   });
-  if (res.success && (res as any).token) {
-    setAdminToken((res as any).token);
+  const token = (res as any)?.token || (res as any)?.data?.token;
+  if (res.success && token) {
+    setAdminToken(token);
   }
-  return res;
+  return { ...res, token };
 }
 
 export async function adminGetMe() {

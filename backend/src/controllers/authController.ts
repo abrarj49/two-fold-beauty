@@ -60,6 +60,7 @@ export async function login(req: Request, res: Response) {
 
     res.json({
       success: true,
+      token,
       data: {
         token,
         user: {

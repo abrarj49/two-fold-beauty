@@ -22,7 +22,7 @@ export default function AdminLoginPage() {
     try {
       const res = await adminLogin(email, password);
       if (res.success) {
-        router.push("/admin");
+        window.location.href = "/admin";
       } else {
         setError(res.error || "Invalid credentials. Please verify your email and password.");
       }
