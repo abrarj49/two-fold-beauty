@@ -66,3 +66,4 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^(?:www\.)?rorabeauty\.ae$ [NC]
 RewriteRule ^(.*)$ https://twofoldbeauty.ae/$1 [R=301,L]
 ```
+
