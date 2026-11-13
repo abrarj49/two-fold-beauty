@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="roseGoldGradPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8A49F"/>
+      <stop offset="50%" stop-color="#E2CAC6"/>
+      <stop offset="100%" stop-color="#B88A6A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Monogram centered at top -->
+  <g transform="translate(85, 10) scale(0.75)" fill="#4D0E13">
+    <!-- Serif T: Top bar with refined serifs -->
+    <path d="M 32 36 C 32 33 35 30 40 30 L 140 30 C 145 30 148 33 148 36 C 148 39 145 42 140 42 L 102 42 L 102 88 C 102 96 100 105 96 112 C 92 104 88 92 88 84 L 88 42 L 40 42 C 35 42 32 39 32 36 Z" />
+    <path d="M 88 42 L 102 42 L 102 120 C 102 145 92 165 72 176 C 85 168 93 150 93 130 L 93 42 Z" opacity="0.9" />
+
+    <!-- Serif F: Crossbar and lower stem intertwining with T -->
+    <path d="M 98 86 L 154 86 C 160 86 164 89 164 92 C 164 95 160 98 154 98 L 98 98 Z" />
+    <path d="M 98 126 L 142 126 C 147 126 150 129 150 132 C 150 135 147 138 142 138 L 95 138 C 96 134 97 130 98 126 Z" />
+
+    <!-- Woman's Face Profile silhouette curve -->
+    <path d="M 102 54 C 114 62 118 70 115 76 C 112 82 117 84 122 88 C 126 91 122 95 117 96 C 122 99 120 103 115 105 C 110 107 106 114 105 125 C 103 145 88 162 66 170 C 80 162 90 146 90 128 C 90 112 94 98 102 86 Z" fill="url(#roseGoldGradPrimary)" />
+
+    <!-- Flowing Hair Strands -->
+    <path d="M 140 42 C 162 55 174 80 172 108 C 170 136 152 160 126 172 C 116 177 102 180 88 180 C 110 180 130 172 145 158 C 162 142 170 120 168 96 C 166 74 156 55 140 42 Z" fill="url(#roseGoldGradPrimary)" />
+    <path d="M 68 174 C 52 166 40 150 36 132 C 32 114 36 94 46 78 C 42 90 40 105 44 120 C 48 136 57 150 68 174 Z" opacity="0.4" />
+  </g>
+
+  <!-- Typography: TWO FOLD -->
+  <text x="160" y="200" 
+        text-anchor="middle" 
+        font-family="'Cormorant Garamond', 'Playfair Display', serif" 
+        font-size="36" 
+        font-weight="400" 
+        letter-spacing="6" 
+        fill="#4D0E13">
+    TWO FOLD
+  </text>
+
+  <!-- Subtitle Tagline with delicate hairlines -->
+  <line x1="50" y1="228" x2="95" y2="228" stroke="#C8A49F" stroke-width="0.8" />
+  <text x="160" y="232" 
+        text-anchor="middle" 
+        font-family="'Manrope', 'Jost', sans-serif" 
+        font-size="10.5" 
+        font-weight="500" 
+        letter-spacing="5" 
+        fill="#4D0E13">
+    BEAUTY SALON
+  </text>
+  <line x1="225" y1="228" x2="270" y2="228" stroke="#C8A49F" stroke-width="0.8" />
+
+  <text x="160" y="254" 
+        text-anchor="middle" 
+        font-family="'Manrope', 'Jost', sans-serif" 
+        font-size="8" 
+        font-weight="400" 
+        letter-spacing="3" 
+        fill="#C8A49F">
+    DUBAI
+  </text>
+</svg>
+
