@@ -23,6 +23,15 @@ async function fetchWithFallback<T>(
   fallbackFn: () => T,
   revalidateSeconds = 60
 ): Promise<T> {
+  // If running on Vercel build environment without a custom production backend URL,
+  // return local static data directly to prevent prerendering network failure.
+  if (
+    process.env.VERCEL ||
+    (!process.env.NEXT_PUBLIC_API_URL && process.env.NODE_ENV === "production")
+  ) {
+    return fallbackFn();
+  }
+
   try {
     const res = await fetch(`${API_BASE}${endpoint}`, {
       next: { revalidate: revalidateSeconds },
