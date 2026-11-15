@@ -1,146 +1,102 @@
 @import "tailwindcss";
-
-:root {
-  /* Brand Tokens - Two Fold Beauty Salon */
-  --burgundy-900: #4D0E13;
-  --burgundy-800: #64151C;
-  --burgundy-950: #33080B;
-  --rose-400: #C8A49F;
-  --rose-300: #D9BBB7;
-  --rose-500: #B28883;
-  --blush-50: #FBF1EE;
-  --blush-100: #F5E3DE;
-  --cream: #FFF9F6;
-  --ink: #2A0A0D;
-  --ink-muted: #6B464A;
-  --gold-soft: #B88A6A;
-
-  --background: var(--blush-50);
-  --foreground: var(--ink);
-}
+@import "../styles/theme.css";
 
 @theme {
-  --color-burgundy-900: #4D0E13;
-  --color-burgundy-800: #64151C;
-  --color-burgundy-950: #33080B;
-  --color-rose-400: #C8A49F;
-  --color-rose-300: #D9BBB7;
-  --color-rose-500: #B28883;
-  --color-blush-50: #FBF1EE;
-  --color-blush-100: #F5E3DE;
-  --color-cream: #FFF9F6;
-  --color-ink: #2A0A0D;
-  --color-ink-muted: #6B464A;
-  --color-gold-soft: #B88A6A;
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-warm: var(--surface-warm);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-script: var(--script);
+  --color-script-on-dark: var(--script-on-dark);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-ink: var(--footer-ink);
+
+  --radius-card: 4px;
+  --radius-pill: 999px;
 
   --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-script: var(--font-script), "Pinyon Script", cursive;
+  --font-body: var(--font-body), "Jost", -apple-system, sans-serif;
+  --font-script: var(--font-script), "Mrs Saint Delafield", cursive;
 }
 
 /* Base resets & typography */
 html {
-  background-color: var(--blush-50);
+  background-color: var(--bg);
   color: var(--ink);
-  scroll-behavior: auto; /* Lenis handles smooth scrolling */
+  scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background-color: var(--blush-50);
+  background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   overflow-x: hidden;
   min-height: 100vh;
 }
 
-/* Lenis Recommended CSS */
-html.lenis, html.lenis body {
-  height: auto;
+/* Strict V3 Card & Component Rule */
+/* Cards: 4px radius, NO borders, NO outlines anywhere */
+.card-v3 {
+  border-radius: 4px !important;
+  border: 0 !important;
+  outline: 0 !important;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
+/* Filled Pill Buttons: 999px radius, NO outlines */
+.btn-pill {
+  border-radius: 999px !important;
+  border: 0 !important;
+  outline: 0 !important;
 }
 
 /* Selection Color */
 ::selection {
-  background: var(--rose-400);
-  color: var(--burgundy-900);
+  background: var(--accent);
+  color: var(--primary);
 }
 
-/* Hairline border utility */
-.hairline-border {
-  border: 1px solid rgba(200, 164, 159, 0.35);
+/* CSS-First Marquee (Section 4.4) */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
 }
-
-.hairline-b {
-  border-bottom: 1px solid rgba(200, 164, 159, 0.35);
+.marquee__track {
+  display: inline-flex;
+  gap: 2.5rem;
+  animation: mq 32s linear infinite;
 }
-
-.hairline-t {
-  border-top: 1px solid rgba(200, 164, 159, 0.35);
-}
-
-/* Editorial subtle image warm overlay */
-.photo-warm-grade {
-  position: relative;
-}
-.photo-warm-grade::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(77, 14, 19, 0.05) 0%, rgba(200, 164, 159, 0.12) 100%);
-  pointer-events: none;
-  mix-blend-mode: multiply;
-}
-
-/* Subtle Film Grain Overlay */
-.grain-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Marquee continuous scroll */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 32s linear infinite;
-}
-
-.animate-marquee:hover {
+.marquee:hover .marquee__track {
   animation-play-state: paused;
 }
-
-/* Custom Cursor Classes */
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: default;
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-/* Reduced motion */
+/* Script Writing Reveal */
+@keyframes scriptWrite {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.animate-script-reveal {
+  animation: scriptWrite 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
@@ -148,7 +104,7 @@ html.lenis, html.lenis body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-marquee {
+  .marquee__track {
     animation: none !important;
   }
 }

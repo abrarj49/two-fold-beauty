@@ -1,224 +1,186 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUp, MessageCircle, Mail, Phone } from "lucide-react";
 
 export default function Footer() {
-  const currentYear = 2026;
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 600);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <footer className="relative bg-[#4D0E13] text-[#FBF1EE] overflow-hidden pt-20 pb-8">
-      {/* Subtle Hairline Motif & Decorative Background Curve */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#C8A49F]/30 to-transparent" />
-      
-      {/* Decorative Botanical / Hair-Strand Curved Accent (from Section 2.1) */}
-      <div className="absolute right-0 top-12 w-96 h-96 pointer-events-none opacity-5">
-        <svg viewBox="0 0 200 200" className="w-full h-full stroke-[#C8A49F] fill-none" strokeWidth="0.5">
-          <path d="M 0 100 C 50 20, 150 180, 200 100 C 150 20, 50 180, 0 100 Z" />
-          <path d="M 20 100 C 60 40, 140 160, 180 100" />
-        </svg>
+    <footer className="relative bg-[var(--bg)] pt-28 pb-12 overflow-hidden">
+      {/* ─── Background Grayscale Blurred Salon Photo (Omila Reference) ─── */}
+      <div className="absolute inset-0 pointer-events-none opacity-20 filter grayscale blur-sm overflow-hidden">
+        <Image
+          src="/media/salon_ambiance_interior_shot.webp"
+          alt="Two Fold Beauty Salon Atmosphere"
+          fill
+          className="object-cover"
+          loading="lazy"
+        />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 pb-16 border-b border-[#C8A49F]/15">
-          {/* Column 1: Brand & Philosophy (2 Cols wide on desktop) */}
-          <div className="lg:col-span-2 space-y-6">
-            <Link href="/" className="inline-block">
-              <div className="relative h-12 w-56">
-                <Image
-                  src="/brand/logo-white.svg"
-                  alt="Two Fold Beauty Salon Dubai"
-                  fill
-                  className="object-contain object-left"
-                />
-              </div>
-            </Link>
-
-            <p className="text-sm text-[#FBF1EE]/70 max-w-sm leading-relaxed font-sans font-light">
-              Luxury home beauty services in Dubai. Bringing high-fashion makeup, bridal hair, intricate henna, and restorative pamper treatments directly to your residence, suite, or venue.
-            </p>
-
-            <div className="flex items-center gap-4 text-[#C8A49F]">
-              <a
-                href="https://instagram.com/twofoldbeauty"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-9 h-9 rounded-full border border-[#C8A49F]/30 flex items-center justify-center hover:bg-[#C8A49F] hover:text-[#4D0E13] transition-all"
-              >
-                <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-              <a
-                href="https://facebook.com/twofoldbeauty"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-9 h-9 rounded-full border border-[#C8A49F]/30 flex items-center justify-center hover:bg-[#C8A49F] hover:text-[#4D0E13] transition-all"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-              <a
-                href="https://wa.me/971505088827"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-9 h-9 rounded-full border border-[#C8A49F]/30 flex items-center justify-center hover:bg-[#C8A49F] hover:text-[#4D0E13] transition-all"
-              >
-                <MessageCircle className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Column 2: Signature Services */}
-          <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.25em] text-[#C8A49F] font-semibold">
-              Services
-            </h4>
-            <ul className="space-y-2.5 text-xs tracking-wider text-[#FBF1EE]/75">
-              <li>
-                <Link href="/services/makeup" className="hover:text-white transition-colors">
-                  Bridal & Party Makeup
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/hair" className="hover:text-white transition-colors">
-                  Hair Styling & Updos
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/henna" className="hover:text-white transition-colors">
-                  Bridal & Arabic Henna
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/manicure-pedicure" className="hover:text-white transition-colors">
-                  Manicure & Pedicure
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/waxing-threading" className="hover:text-white transition-colors">
-                  Waxing & Threading
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/facial" className="hover:text-white transition-colors">
-                  Facial Treatments
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/kids-packages" className="hover:text-white transition-colors">
-                  Kids Pamper & Packages
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Navigation & Discover */}
-          <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.25em] text-[#C8A49F] font-semibold">
-              Explore
-            </h4>
-            <ul className="space-y-2.5 text-xs tracking-wider text-[#FBF1EE]/75">
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  Our Story & Promise
-                </Link>
-              </li>
-              <li>
-                <Link href="/packages" className="hover:text-white transition-colors">
-                  Curated Packages
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="hover:text-white transition-colors">
-                  Portfolio Gallery
-                </Link>
-              </li>
-              <li>
-                <Link href="/book" className="hover:text-white transition-colors">
-                  Book Appointment
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact & Locations
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="text-[#C8A49F]/50 hover:text-[#C8A49F] transition-colors">
-                  Admin Portal
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Contact & Hours */}
-          <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.25em] text-[#C8A49F] font-semibold">
-              Contact & Hours
-            </h4>
-            <div className="space-y-3 text-xs text-[#FBF1EE]/75">
-              <p className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#C8A49F] shrink-0 mt-0.5" />
-                <a href="tel:+971505088827" className="hover:text-white transition-colors">
-                  +971 50 508 8827
-                </a>
-              </p>
-              <p className="flex items-start gap-2.5">
-                <MessageCircle className="w-4 h-4 text-[#C8A49F] shrink-0 mt-0.5" />
-                <a
-                  href="https://wa.me/971505088827"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  WhatsApp Fast Response
-                </a>
-              </p>
-              <p className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-[#C8A49F] shrink-0 mt-0.5" />
-                <a href="mailto:contact@twofoldbeauty.ae" className="hover:text-white transition-colors">
-                  contact@twofoldbeauty.ae
-                </a>
-              </p>
-              <div className="pt-2 text-[11px] leading-relaxed text-[#C8A49F]/80">
-                <p className="font-semibold text-[#FFF9F6]">Working Hours:</p>
-                <p>7 Days a Week</p>
-                <p>9:00 AM – 9:00 PM</p>
-                <p className="text-white/50 italic">(Early hours available for bridal events)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Legal & Copyright Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#FBF1EE]/50 tracking-wider">
-          <p>© {currentYear} Two Fold Beauty Salon. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <span className="w-1 h-1 rounded-full bg-[#C8A49F]/40" />
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms of Service
-            </Link>
-          </div>
-        </div>
-
-        {/* Giant Cropped "TWO FOLD" Wordmark at bottom (from Section 7.2 #12) */}
-        <div className="relative mt-8 select-none pointer-events-none opacity-[0.06] overflow-hidden text-center">
-          <span className="font-serif text-[18vw] leading-none font-bold uppercase tracking-tight text-[#FFF9F6] block translate-y-6">
-            TWO FOLD
+      <div className="max-w-[var(--max-w)] mx-auto px-6 sm:px-10 relative z-10">
+        {/* ─── Giant Signature Script Word Overlapping Top Edge of Footer Card ─── */}
+        <div className="relative w-full flex items-center justify-center -mb-8 sm:-mb-14 select-none pointer-events-none z-20">
+          <span className="font-script text-[clamp(4.5rem,14vw,11rem)] text-[var(--accent-2)]/85 leading-none filter drop-shadow-md">
+            Beauty Salon
           </span>
         </div>
+
+        {/* ─── Floating Footer Card: 4px Radius, NO Border (Omila Reference 7&8) ─── */}
+        <div className="rounded-[4px] bg-[var(--footer-bg)] text-[var(--footer-ink)] p-8 sm:p-14 shadow-[0_24px_60px_rgba(0,0,0,0.14)] relative z-10 border-0">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Col 1: Contact & Working Hours (4 cols) */}
+            <div className="md:col-span-4 space-y-4">
+              <span className="text-[10px] uppercase tracking-[0.26em] text-[var(--accent)] font-sans font-semibold block">
+                ATELIER CONCIERGE
+              </span>
+              <h4 className="font-serif text-2xl font-light text-[var(--footer-ink)]">
+                Direct Mobile Booking
+              </h4>
+              <p className="text-xs text-[var(--footer-ink)]/75 font-sans leading-relaxed">
+                Operating 7 days a week delivering bespoke private sessions to suites, villas, and residences across Dubai.
+              </p>
+
+              <div className="space-y-2 pt-2 text-xs font-sans">
+                <div className="flex items-center gap-2.5 text-[var(--footer-ink)]/90">
+                  <Phone className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <span>+971 50 123 4567</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-[var(--footer-ink)]/90">
+                  <Mail className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <span>concierge@twofoldbeauty.ae</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Col 2: Brand, Blurb & Social Filled Circles (4 cols) */}
+            <div className="md:col-span-4 space-y-4 text-center md:border-x md:border-[var(--footer-ink)]/10 md:px-6">
+              <div className="w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--accent)] flex items-center justify-center font-serif text-base font-semibold mx-auto shadow-sm">
+                TF
+              </div>
+              <h3 className="font-serif text-2xl font-light tracking-wide text-[var(--footer-ink)]">
+                Two Fold Beauty Salon
+              </h3>
+              <p className="text-xs text-[var(--footer-ink)]/70 font-sans leading-relaxed max-w-xs mx-auto">
+                Bespoke parlour artistry folded into your personal sanctuary. Paris-grade cosmetics, organic henna, and couture hair.
+              </p>
+
+              {/* Social Circles (Filled, NO OUTLINES) */}
+              <div className="flex items-center justify-center gap-3 pt-2">
+                <a
+                  href="https://wa.me/971501234567"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--footer-ink)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-[var(--primary)] transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--footer-ink)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-[var(--primary)] transition-all text-xs font-semibold"
+                >
+                  IG
+                </a>
+              </div>
+            </div>
+
+            {/* Col 3: Quick Navigation Pages (4 cols) */}
+            <div className="md:col-span-4 space-y-4">
+              <span className="text-[10px] uppercase tracking-[0.26em] text-[var(--accent)] font-sans font-semibold block">
+                EXPLORE ATELIER
+              </span>
+              <div className="grid grid-cols-2 gap-2 text-xs font-sans">
+                <Link href="/" className="hover:text-[var(--accent-2)] transition-colors py-1">
+                  Home
+                </Link>
+                <Link href="/services" className="hover:text-[var(--accent-2)] transition-colors py-1">
+                  Services
+                </Link>
+                <Link href="/packages" className="hover:text-[var(--accent-2)] transition-colors py-1">
+                  Packages
+                </Link>
+                <Link href="/about" className="hover:text-[var(--accent-2)] transition-colors py-1">
+                  About Us
+                </Link>
+                <Link href="/gallery" className="hover:text-[var(--accent-2)] transition-colors py-1">
+                  Gallery
+                </Link>
+                <Link href="/book" className="hover:text-[var(--accent-2)] transition-colors py-1 font-semibold text-[var(--accent-2)]">
+                  Book Session
+                </Link>
+              </div>
+
+              {/* Newsletter Single Filled Input + Arrow */}
+              <div className="pt-3">
+                <span className="text-[10px] uppercase tracking-wider text-[var(--accent)] block mb-1.5 font-semibold">
+                  Privé Newsletter
+                </span>
+                <form
+                  onSubmit={(e) => e.preventDefault()}
+                  className="flex items-center gap-1.5"
+                >
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    aria-label="Your email address"
+                    className="flex-1 bg-[var(--primary)] text-[var(--footer-ink)] text-xs px-3.5 py-2.5 rounded-[4px] border-0 outline-0 placeholder:text-[var(--footer-ink)]/40 focus:ring-1 focus:ring-[var(--accent)]"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Subscribe"
+                    className="w-9 h-9 rounded-[4px] bg-[var(--accent)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent-2)] transition-colors shrink-0"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Copyright & Legal Links */}
+          <div className="mt-10 pt-6 border-t border-[var(--footer-ink)]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[var(--footer-ink)]/55 font-sans">
+            <p>© 2026 Two Fold Beauty Salon LLC. Licensed by DED Dubai. All rights reserved.</p>
+            <div className="flex items-center gap-4">
+              <Link href="/terms" className="hover:text-[var(--footer-ink)] transition-colors">
+                Terms of Service
+              </Link>
+              <Link href="/privacy" className="hover:text-[var(--footer-ink)] transition-colors">
+                Privacy Policy
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* ─── Back to Top Filled Round Button (appears after 600px scroll) ─── */}
+      {showBackToTop && (
+        <button
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          className="fixed bottom-16 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] shadow-lg flex items-center justify-center hover:bg-[var(--primary-hover)] transition-all"
+        >
+          <ArrowUp className="w-4 h-4" />
+        </button>
+      )}
     </footer>
   );
 }
-

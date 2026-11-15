@@ -143,3 +143,4 @@ pm2 start two-fold-api
    - In Cloudflare Page Rules or Registrar URL Forwarding:
      - Forward `*rorabeauty.ae/*` with `301 Permanent Redirect` to `https://twofoldbeauty.ae/$2`.
      - Maintains all existing search rankings and client bookmarks.
+

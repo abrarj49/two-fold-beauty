@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { cormorant, manrope, pinyon } from "@/lib/fonts";
+import { cormorant, jost, mrsSaint } from "@/lib/fonts";
 import "@/app/globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import Preloader from "@/components/layout/Preloader";
-import CustomCursor from "@/components/layout/CustomCursor";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
+import ThemeSwitcher from "@/components/layout/ThemeSwitcher";
 import ScrollProgress from "@/components/layout/ScrollProgress";
-import SmoothScroll from "@/components/layout/SmoothScroll";
-import PageTransition from "@/components/layout/PageTransition";
 import { BeautySalonJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
@@ -53,7 +51,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/media/hero_beauty_salon_woman_face.webp",
+        url: "/media/close_up_editorial.webp",
         width: 1200,
         height: 630,
         alt: "Two Fold Beauty Salon Dubai Luxury Artistry",
@@ -65,7 +63,7 @@ export const metadata: Metadata = {
     title: "Two Fold Beauty Salon | Luxury Mobile Beauty Care Dubai",
     description:
       "Bespoke mobile beauty care delivered to your residence or hotel suite across Dubai.",
-    images: ["/media/hero_beauty_salon_woman_face.webp"],
+    images: ["/media/close_up_editorial.webp"],
   },
   robots: {
     index: true,
@@ -88,30 +86,28 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} ${pinyon.variable} antialiased`}
+      data-theme="rosewood"
+      className={`${cormorant.variable} ${jost.variable} ${mrsSaint.variable} antialiased`}
     >
       <head>
         <BeautySalonJsonLd />
       </head>
-      <body className="min-h-screen bg-[#FBF1EE] text-[#2A0A0D] selection:bg-[#C8A49F] selection:text-[#4D0E13]">
-        {/* Subtle noise grain texture overlay */}
-        <div className="grain-overlay" aria-hidden="true" />
-
-        {/* Global UX enhancements */}
-        <Preloader />
-        <CustomCursor />
+      <body className="min-h-screen bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--accent)] selection:text-[var(--primary)] font-body">
+        {/* Scroll Progress indicator */}
         <ScrollProgress />
 
-        {/* Smooth scroll wrapper */}
-        <SmoothScroll>
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <Footer />
-          </div>
-        </SmoothScroll>
+        {/* Global Layout */}
+        <div className="flex flex-col min-h-screen">
+          <AnnouncementBar />
+          <Header />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <Footer />
+        </div>
+
+        {/* Development & Preview Theme Switcher (Owner Preview Tool) */}
+        <ThemeSwitcher />
       </body>
     </html>
   );

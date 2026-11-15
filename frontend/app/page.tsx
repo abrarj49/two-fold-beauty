@@ -1,54 +1,63 @@
-import HeroSection from "@/components/home/HeroSection";
-import MarqueeBand from "@/components/ui/MarqueeBand";
-import IntroStatement from "@/components/home/IntroStatement";
-import CategoryPanels from "@/components/home/CategoryPanels";
-import GiantServiceList from "@/components/home/GiantServiceList";
-import FeaturedServices from "@/components/home/FeaturedServices";
-import ReelsRail from "@/components/home/ReelsRail";
-import ProcessSteps from "@/components/home/ProcessSteps";
-import PackagesTeaser from "@/components/home/PackagesTeaser";
-import TestimonialsSection from "@/components/home/TestimonialsSection";
-import AreasWhatsAppBand from "@/components/home/AreasWhatsAppBand";
-import NewsletterBand from "@/components/home/NewsletterBand";
+import HomeHero from "@/components/home/HomeHero";
+import HomeAbout from "@/components/home/HomeAbout";
+import HomeServicesList from "@/components/home/HomeServicesList";
+import HomeStory from "@/components/home/HomeStory";
+import HomeValuesMarquee from "@/components/home/HomeValuesMarquee";
+import HomeWhyUs from "@/components/home/HomeWhyUs";
+import HomeOfferBanner from "@/components/home/HomeOfferBanner";
+import HomeVideoSection from "@/components/home/HomeVideoSection";
+import HomeBeforeAfter from "@/components/home/HomeBeforeAfter";
+import HomeTestimonials from "@/components/home/HomeTestimonials";
+import HomeCtaStrip from "@/components/home/HomeCtaStrip";
+import HomeFaq from "@/components/home/HomeFaq";
+import HomeBlogTeaser from "@/components/home/HomeBlogTeaser";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col w-full">
-      {/* 1. Full Viewport Hero */}
-      <HeroSection />
+    <div className="flex flex-col w-full bg-[var(--bg)]">
+      {/* 1. Announcement ticker (mounted in RootLayout) */}
+      {/* 2. Header (mounted in RootLayout) */}
 
-      {/* 2. Infinite Marquee Strip */}
-      <MarqueeBand variant="blush" />
+      {/* 3. Hero (~100svh): Editable MediaBackground, Giant Script, Style Ticker */}
+      <HomeHero />
 
-      {/* 3. Scrub Word Reveal Statement */}
-      <IntroStatement />
+      {/* 4. Intro/About: Overlapping Stacked Arch & Leaf Images + 12+ Years Badge */}
+      <HomeAbout />
 
-      {/* 4. Asymmetrical Category Panels */}
-      <CategoryPanels />
+      {/* 5. Services: Hover-Swap List with Live Photo Crossfade */}
+      <HomeServicesList />
 
-      {/* 5. Giant Service List with Floating Preview */}
-      <GiantServiceList />
+      {/* 6. Story Section (Plum/Primary Band): Arch & Leaf Images + Script "story" + Stats */}
+      <HomeStory />
 
-      {/* 6. Featured / Popular Creations */}
-      <FeaturedServices />
+      {/* 7. Values Marquee Band (Siella Reference) */}
+      <HomeValuesMarquee />
 
-      {/* 7. Vertical Reels Rail Carousel */}
-      <ReelsRail />
+      {/* 8. Why Choose Us: ✦ Checklist + Stats + Founder Quote Card */}
+      <HomeWhyUs />
 
-      {/* 8. The Ritual Process (01, 02, 03) */}
-      <ProcessSteps />
+      {/* 9. Voucher/Offer Banner: Subject Left, Ghost Script Right + Filled Pill CTA */}
+      <HomeOfferBanner />
 
-      {/* 9. Curated Packages Teaser */}
-      <PackagesTeaser />
+      {/* 10. Watch The Experience: Video Section with Sound & Play Controls */}
+      <HomeVideoSection />
 
-      {/* 10. Client Testimonials */}
-      <TestimonialsSection />
+      {/* 11. Before / After Interactive Comparison Slider (Reference #4) */}
+      <HomeBeforeAfter />
 
-      {/* 11. Areas Served & WhatsApp CTA Band */}
-      <AreasWhatsAppBand />
+      {/* 12. Testimonials Carousel: Portrait Photo + Quote */}
+      <HomeTestimonials />
 
-      {/* 12. Newsletter Band */}
-      <NewsletterBand />
+      {/* 13. CTA + Marquee Photo Strip: Book Callout with Continuous Salon Photos */}
+      <HomeCtaStrip />
+
+      {/* 14. FAQ Accordion + Concierge Person Card */}
+      <HomeFaq />
+
+      {/* 15. Stories (Blog) Teaser: Asymmetrical Editorial Guides */}
+      <HomeBlogTeaser />
+
+      {/* 16. Footer with Giant Script Overlap (mounted in RootLayout) */}
     </div>
   );
 }

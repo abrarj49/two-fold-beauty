@@ -1,0 +1,71 @@
+{
+  "announcement": {
+    "enabled": true,
+    "text": "Bridal makeup 20% off ✦ Home service across Dubai ✦ Complimentary trial session ✦ Book on WhatsApp",
+    "badge": "Two Fold",
+    "link": "/book"
+  },
+  "home": {
+    "hero": {
+      "type": "image",
+      "src": "/media/close_up_editorial.webp",
+      "poster": "/media/close_up_editorial.webp",
+      "overlay": 0.26,
+      "fadeTo": "var(--bg)",
+      "focal": [50, 30]
+    },
+    "headline": {
+      "label": "TWO FOLD BEAUTY SALON · DUBAI",
+      "scriptWord": "Beauty",
+      "h1Line1": "Book Your Clean &",
+      "h1Line2": "Perfect Glamour",
+      "tagline": "Private couture parlour artistry delivered directly to your residence or hotel suite across Dubai. Unhurried, hygienic, and bespoke."
+    },
+    "styleTicker": [
+      "PHOTOSHOOT",
+      "SOFT GLAM",
+      "EDITORIAL LOOK",
+      "PARTY MAKEUP",
+      "BRIDAL LUXURY",
+      "HAIR STYLING",
+      "HENNA ARTISTRY",
+      "NAILS & SPA",
+      "FACIAL CARE"
+    ],
+    "serviceChips": [
+      {
+        "name": "Bridal Platinum Ceremony",
+        "price": "From AED 3,000",
+        "category": "Bridal Couture",
+        "image": "/media/luxury_bridal_makeup_application_hero.webp"
+      },
+      {
+        "name": "Hollywood Waves & Updo",
+        "price": "From AED 250",
+        "category": "Hair Artistry",
+        "image": "/media/bridal_updo_hairstyle_portfolio.webp"
+      },
+      {
+        "name": "Arabic Floral Henna",
+        "price": "From AED 200",
+        "category": "Henna Ceremony",
+        "image": "/media/arabic_bridal_henna_design.webp"
+      }
+    ]
+  },
+  "about": {
+    "hero": {
+      "type": "image",
+      "src": "/media/salon_ambiance_interior_shot.webp",
+      "poster": "/media/salon_ambiance_interior_shot.webp",
+      "overlay": 0.38,
+      "fadeTo": "var(--bg)",
+      "focal": [50, 35]
+    },
+    "title": {
+      "script": "About Two Fold",
+      "subtitle": "An unhurried beauty parlour bringing bespoke mobile artistry across Dubai."
+    },
+    "statement": "Two Fold Beauty Salon was founded on the singular belief that beauty care should be an unhurried, luxurious sanctuary. We bring master makeup artists, hairstylists, and organic henna artisans directly to your residence, villa, or hotel suite across Dubai with meticulous hygiene protocols and bespoke couture styling."
+  }
+}
