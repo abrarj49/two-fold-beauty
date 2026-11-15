@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { X } from "lucide-react";
+
 import pagesData from "@/data/pages.json";
 
 export default function AnnouncementBar() {
@@ -70,7 +70,10 @@ export default function AnnouncementBar() {
             aria-label="Dismiss Announcement"
             className="text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors p-1"
           >
-            <X className="w-3.5 h-3.5" />
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
         </div>
       </div>

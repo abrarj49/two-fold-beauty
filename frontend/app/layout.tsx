@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cormorant, jost, mrsSaint } from "@/lib/fonts";
+import { playfair, jakarta, pinyon } from "@/lib/fonts";
 import "@/app/globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -87,7 +87,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="rosewood"
-      className={`${cormorant.variable} ${jost.variable} ${mrsSaint.variable} antialiased`}
+      className={`${playfair.variable} ${jakarta.variable} ${pinyon.variable} antialiased`}
     >
       <head>
         <BeautySalonJsonLd />
@@ -98,7 +98,6 @@ export default function RootLayout({
 
         {/* Global Layout */}
         <div className="flex flex-col min-h-screen">
-          <AnnouncementBar />
           <Header />
           <main className="flex-grow">
             {children}

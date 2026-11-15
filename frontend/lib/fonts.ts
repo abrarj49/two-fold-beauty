@@ -1,21 +1,21 @@
-import { Cormorant_Garamond, Jost, Mrs_Saint_Delafield } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
 
-export const cormorant = Cormorant_Garamond({
+export const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-serif",
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
-export const jost = Jost({
+export const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-body",
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-export const mrsSaint = Mrs_Saint_Delafield({
+export const pinyon = Pinyon_Script({
   subsets: ["latin"],
   variable: "--font-script",
   weight: ["400"],

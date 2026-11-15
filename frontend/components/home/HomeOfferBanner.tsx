@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { IconArrowRight } from "@/components/icons/SalonIcons";
 
 export default function HomeOfferBanner() {
   return (
@@ -47,7 +47,7 @@ export default function HomeOfferBanner() {
                   className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] text-xs uppercase tracking-widest font-semibold hover:bg-[var(--primary-hover)] transition-all shadow-sm"
                 >
                   <span>Claim Your Voucher</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <IconArrowRight size={14} />
                 </Link>
                 <span className="text-[11px] text-[var(--ink-soft)] font-sans">
                   Valid for new mobile bookings · 2026 Season

@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUp, MessageCircle, Mail, Phone } from "lucide-react";
+import {
+  IconArrowRight,
+  IconWhatsApp,
+  IconInstagram,
+  IconMail,
+  IconPhone,
+} from "@/components/icons/SalonIcons";
 
 export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -58,11 +64,11 @@ export default function Footer() {
 
               <div className="space-y-2 pt-2 text-xs font-sans">
                 <div className="flex items-center gap-2.5 text-[var(--footer-ink)]/90">
-                  <Phone className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span>+971 50 123 4567</span>
+                  <IconPhone size={15} className="text-[var(--accent)]" />
+                  <span>+971 50 508 8827</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-[var(--footer-ink)]/90">
-                  <Mail className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <IconMail size={15} className="text-[var(--accent)]" />
                   <span>concierge@twofoldbeauty.ae</span>
                 </div>
               </div>
@@ -83,22 +89,22 @@ export default function Footer() {
               {/* Social Circles (Filled, NO OUTLINES) */}
               <div className="flex items-center justify-center gap-3 pt-2">
                 <a
-                  href="https://wa.me/971501234567"
+                  href="https://wa.me/971505088827"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--footer-ink)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-[var(--primary)] transition-all"
+                  className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--footer-ink)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white transition-all"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <IconWhatsApp size={16} />
                 </a>
                 <a
                   href="https://instagram.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--footer-ink)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-[var(--primary)] transition-all text-xs font-semibold"
+                  className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--footer-ink)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white transition-all text-xs font-semibold"
                 >
-                  IG
+                  <IconInstagram size={16} />
                 </a>
               </div>
             </div>
@@ -149,7 +155,7 @@ export default function Footer() {
                     aria-label="Subscribe"
                     className="w-9 h-9 rounded-[4px] bg-[var(--accent)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent-2)] transition-colors shrink-0"
                   >
-                    <ArrowRight className="w-4 h-4" />
+                    <IconArrowRight size={14} />
                   </button>
                 </form>
               </div>
@@ -176,9 +182,12 @@ export default function Footer() {
         <button
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-16 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] shadow-lg flex items-center justify-center hover:bg-[var(--primary-hover)] transition-all"
+          className="fixed bottom-16 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 rounded-full bg-[var(--primary)] text-white shadow-lg flex items-center justify-center hover:opacity-90 transition-all"
         >
-          <ArrowUp className="w-4 h-4" />
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+          </svg>
         </button>
       )}
     </footer>

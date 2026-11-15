@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { IconArrowRight } from "@/components/icons/SalonIcons";
 
 export default function HomeWhyUs() {
   const points = [
@@ -111,7 +111,7 @@ export default function HomeWhyUs() {
                 className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] text-xs uppercase tracking-widest font-semibold hover:bg-[var(--primary-hover)] transition-all"
               >
                 <span>Reserve Consultation</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <IconArrowRight size={14} />
               </Link>
             </div>
           </div>

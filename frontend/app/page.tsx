@@ -4,6 +4,7 @@ import HomeServicesList from "@/components/home/HomeServicesList";
 import HomeStory from "@/components/home/HomeStory";
 import HomeValuesMarquee from "@/components/home/HomeValuesMarquee";
 import HomeWhyUs from "@/components/home/HomeWhyUs";
+import PackagesTeaser from "@/components/home/PackagesTeaser";
 import HomeOfferBanner from "@/components/home/HomeOfferBanner";
 import HomeVideoSection from "@/components/home/HomeVideoSection";
 import HomeBeforeAfter from "@/components/home/HomeBeforeAfter";
@@ -36,28 +37,31 @@ export default function HomePage() {
       {/* 8. Why Choose Us: ✦ Checklist + Stats + Founder Quote Card */}
       <HomeWhyUs />
 
-      {/* 9. Voucher/Offer Banner: Subject Left, Ghost Script Right + Filled Pill CTA */}
+      {/* 9. Curated Beauty Packages (Bespoke Bundles with 4px card radius, zero borders, zero 3D) */}
+      <PackagesTeaser />
+
+      {/* 10. Voucher/Offer Banner: Subject Left, Ghost Script Right + Filled Pill CTA */}
       <HomeOfferBanner />
 
-      {/* 10. Watch The Experience: Video Section with Sound & Play Controls */}
+      {/* 11. Watch The Experience: Video Section with Sound & Play Controls */}
       <HomeVideoSection />
 
-      {/* 11. Before / After Interactive Comparison Slider (Reference #4) */}
+      {/* 12. Before / After Interactive Comparison Slider (Reference #4) */}
       <HomeBeforeAfter />
 
-      {/* 12. Testimonials Carousel: Portrait Photo + Quote */}
+      {/* 13. Testimonials Carousel: Portrait Photo + Quote */}
       <HomeTestimonials />
 
-      {/* 13. CTA + Marquee Photo Strip: Book Callout with Continuous Salon Photos */}
+      {/* 14. CTA + Marquee Photo Strip: Book Callout with Continuous Salon Photos */}
       <HomeCtaStrip />
 
-      {/* 14. FAQ Accordion + Concierge Person Card */}
+      {/* 15. FAQ Accordion + Concierge Person Card */}
       <HomeFaq />
 
-      {/* 15. Stories (Blog) Teaser: Asymmetrical Editorial Guides */}
+      {/* 16. Stories (Blog) Teaser: Asymmetrical Editorial Guides */}
       <HomeBlogTeaser />
 
-      {/* 16. Footer with Giant Script Overlap (mounted in RootLayout) */}
+      {/* Footer with Giant Script Overlap (mounted in RootLayout) */}
     </div>
   );
 }

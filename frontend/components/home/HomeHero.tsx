@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { IconArrowRight, IconChevronRight } from "@/components/icons/SalonIcons";
 import pagesData from "@/data/pages.json";
 import MediaBackground from "@/components/media/MediaBackground";
 
@@ -91,7 +91,7 @@ export default function HomeHero() {
             className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] text-xs uppercase tracking-[0.22em] font-medium shadow-md hover:bg-[var(--primary-hover)] transition-all duration-300"
           >
             <span>Book Your Look</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <IconArrowRight size={14} />
           </Link>
 
           <Link
@@ -99,7 +99,7 @@ export default function HomeHero() {
             className="inline-flex items-center gap-1.5 px-6 py-4 rounded-full bg-[var(--surface)]/90 backdrop-blur-sm text-[var(--primary)] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[var(--surface)] transition-all shadow-sm"
           >
             <span>Explore Services</span>
-            <ChevronRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <IconChevronRight size={14} className="text-[var(--accent)]" />
           </Link>
         </motion.div>
       </div>

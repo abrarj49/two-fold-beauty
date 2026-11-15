@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Plus, Minus, MessageCircle } from "lucide-react";
+import { IconPlus, IconMinus, IconWhatsApp } from "@/components/icons/SalonIcons";
 
 interface FaqItem {
   q: string;
@@ -81,12 +81,12 @@ export default function HomeFaq() {
             </p>
 
             <a
-              href="https://wa.me/971501234567?text=Hello%20Two%20Fold%2C%20I%20have%20a%20question%20about%20your%20services"
+              href="https://wa.me/971505088827?text=Hello%20Two%20Fold%2C%20I%20have%20a%20question%20about%20your%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] text-xs uppercase tracking-wider font-semibold hover:bg-[var(--accent)] hover:text-white transition-all"
             >
-              <MessageCircle className="w-4 h-4" />
+              <IconWhatsApp size={16} />
               <span>Ask Anything on WhatsApp</span>
             </a>
           </div>
@@ -108,7 +108,7 @@ export default function HomeFaq() {
                 >
                   <span>{faq.q}</span>
                   <span className="w-8 h-8 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] flex items-center justify-center shrink-0">
-                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    {isOpen ? <IconMinus size={14} /> : <IconPlus size={14} />}
                   </span>
                 </button>
 

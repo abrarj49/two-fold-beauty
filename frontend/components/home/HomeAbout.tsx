@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { IconArrowRight, IconSparkle } from "@/components/icons/SalonIcons";
 
 export default function HomeAbout() {
   return (
@@ -11,7 +11,7 @@ export default function HomeAbout() {
         {/* ─── Left Column: Statement & Narrative (6 cols) ─── */}
         <div className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-soft)] text-[10px] uppercase tracking-[0.26em] text-[var(--primary)] font-sans font-semibold">
-            <Sparkles className="w-3 h-3 text-[var(--accent)]" />
+            <IconSparkle size={12} className="text-[var(--accent)]" />
             <span>ABOUT TWO FOLD</span>
           </div>
 
@@ -51,7 +51,7 @@ export default function HomeAbout() {
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-sans text-[var(--primary)] font-semibold hover:underline"
             >
               <span>More About Our Story</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+              <IconArrowRight size={14} className="text-[var(--accent)]" />
             </Link>
           </div>
         </div>

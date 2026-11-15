@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
-import { Play, Volume2, VolumeX } from "lucide-react";
+import { IconPlay, IconPause, IconVolume, IconVolumeMute } from "@/components/icons/SalonIcons";
 
 export default function HomeVideoSection() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -61,7 +61,11 @@ export default function HomeVideoSection() {
               aria-label={isPlaying ? "Pause Video" : "Play Video"}
               className="pointer-events-auto w-16 sm:w-20 h-16 sm:h-20 rounded-full bg-[var(--surface)]/90 backdrop-blur-md text-[var(--primary)] flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95"
             >
-              <Play className="w-6 sm:w-8 h-6 sm:h-8 fill-current ml-1" />
+              {isPlaying ? (
+                <IconPause size={24} className="text-[var(--primary)]" />
+              ) : (
+                <IconPlay size={24} className="text-[var(--primary)] ml-1" />
+              )}
             </button>
           </div>
 
@@ -72,7 +76,7 @@ export default function HomeVideoSection() {
               aria-label={isMuted ? "Unmute Sound" : "Mute Sound"}
               className="w-10 h-10 rounded-full bg-[var(--surface)]/90 backdrop-blur-md text-[var(--primary)] flex items-center justify-center shadow-md hover:bg-[var(--surface)] transition-all"
             >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              {isMuted ? <IconVolumeMute size={16} /> : <IconVolume size={16} />}
             </button>
           </div>
         </div>

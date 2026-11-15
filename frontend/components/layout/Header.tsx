@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ArrowRight, MessageCircle, X } from "lucide-react";
+import AnnouncementBar from "./AnnouncementBar";
+import { IconChevronDown, IconArrowRight, IconWhatsApp } from "@/components/icons/SalonIcons";
 import pagesData from "@/data/pages.json";
 
 interface CategoryPreview {
@@ -112,13 +113,20 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           hidden ? "-translate-y-full" : "translate-y-0"
-        } ${
-          scrolled
-            ? "bg-[var(--surface)] text-[var(--ink)] shadow-[0_4px_20px_rgba(0,0,0,0.04)] py-3"
-            : "bg-[var(--surface)]/90 backdrop-blur-md text-[var(--ink)] py-4.5"
         }`}
       >
-        <div className="max-w-[var(--max-w)] mx-auto px-6 sm:px-10 flex items-center justify-between relative">
+        {/* ─── 0. Unified Top Announcement Strip (Guaranteed never hidden behind nav) ─── */}
+        <AnnouncementBar />
+
+        {/* ─── Main Navigation Bar ─── */}
+        <div
+          className={`w-full transition-all duration-300 ${
+            scrolled
+              ? "bg-[var(--surface)] text-[var(--ink)] shadow-[0_4px_20px_rgba(0,0,0,0.04)] py-3"
+              : "bg-[var(--surface)]/95 backdrop-blur-md text-[var(--ink)] py-4"
+          }`}
+        >
+          <div className="max-w-[var(--max-w)] mx-auto px-6 sm:px-10 flex items-center justify-between relative">
           {/* ─── LEFT: 5 Nav Links (Siella structure) ─── */}
           <nav className="hidden lg:flex items-center gap-1.5 text-xs font-sans tracking-wider uppercase font-medium">
             {navLinks.map((link) => {
@@ -141,8 +149,9 @@ export default function Header() {
                       }`}
                     >
                       <span>{link.name}</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      <IconChevronDown
+                        size={14}
+                        className={`transition-transform duration-200 ${
                           megaOpen ? "rotate-180 text-[var(--primary)]" : "text-[var(--accent)]"
                         }`}
                       />
@@ -195,22 +204,22 @@ export default function Header() {
 
             {/* WhatsApp Icon Link */}
             <a
-              href="https://wa.me/971501234567"
+              href="https://wa.me/971505088827"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Book on WhatsApp"
-              className="w-8 h-8 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent)] transition-colors"
+              className="w-8 h-8 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <IconWhatsApp size={16} />
             </a>
 
             {/* Primary Filled Pill Button (NO OUTLINE) */}
             <Link
               href="/book"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] text-xs font-sans uppercase tracking-[0.2em] font-medium shadow-sm hover:bg-[var(--primary-hover)] transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[var(--primary)] text-white text-xs font-sans uppercase tracking-[0.2em] font-medium shadow-sm hover:opacity-90 transition-all duration-300"
             >
               <span>Book</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <IconArrowRight size={14} />
             </Link>
           </div>
 
@@ -218,7 +227,7 @@ export default function Header() {
           <div className="flex lg:hidden items-center gap-3 ml-auto">
             <Link
               href="/book"
-              className="px-4 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] text-xs font-sans uppercase tracking-widest font-medium"
+              className="px-4 py-1.5 rounded-full bg-[var(--primary)] text-white text-xs font-sans uppercase tracking-widest font-medium"
             >
               Book
             </Link>
@@ -229,6 +238,7 @@ export default function Header() {
               Menu
             </button>
           </div>
+        </div>
         </div>
 
         {/* ─── SERVICES MEGA-MENU DROPDOWN (4px Radius, NO BORDERS) ─── */}
@@ -279,7 +289,7 @@ export default function Header() {
                                 {cat.name}
                               </span>
                               {isHovered && (
-                                <ArrowRight className="w-3.5 h-3.5 text-[var(--primary)]" />
+                                <IconArrowRight size={14} className="text-[var(--primary)]" />
                               )}
                             </div>
                             <span className="text-[11px] text-[var(--ink-soft)] font-sans mt-0.5">
@@ -358,7 +368,10 @@ export default function Header() {
                 className="p-2 text-[var(--primary-ink)]/80 hover:text-[var(--primary-ink)]"
                 aria-label="Close Menu"
               >
-                <X className="w-6 h-6" />
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
               </button>
             </div>
 

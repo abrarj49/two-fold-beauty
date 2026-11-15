@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { IconArrowRight } from "@/components/icons/SalonIcons";
 
 interface BlogPost {
   title: string;
@@ -55,7 +55,7 @@ export default function HomeBlogTeaser() {
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-sans text-[var(--primary)] font-semibold hover:underline"
           >
             <span>Explore All Stories</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <IconArrowRight size={14} className="text-[var(--accent)]" />
           </Link>
         </div>
 

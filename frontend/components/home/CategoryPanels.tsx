@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import SectionLabel from "@/components/ui/SectionLabel";
 
 interface CategoryPanel {
@@ -113,7 +112,10 @@ export default function CategoryPanels() {
                     {panel.priceFrom}
                   </span>
                   <div className="w-10 h-10 rounded-full border border-current/30 flex items-center justify-center transition-transform group-hover:scale-110">
-                    <ArrowUpRight className="w-5 h-5" />
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
                   </div>
                 </div>
 
@@ -135,7 +137,10 @@ export default function CategoryPanels() {
                       className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold underline underline-offset-4 hover:opacity-80 transition-opacity"
                     >
                       <span>Explore Category</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
                     </Link>
                   </div>
                 </div>

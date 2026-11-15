@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { IconChevronLeft, IconChevronRight, IconStarJewel } from "@/components/icons/SalonIcons";
 
 interface Testimonial {
   name: string;
@@ -81,9 +81,9 @@ export default function HomeTestimonials() {
             {/* Testimonial Quote & Navigation (8 cols) */}
             <div className="md:col-span-8 space-y-6">
               {/* Stars */}
-              <div className="flex items-center gap-1 text-[var(--accent-2)]">
+              <div className="flex items-center gap-1.5 text-[var(--accent)]">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current" />
+                  <IconStarJewel key={i} size={15} filled={true} />
                 ))}
               </div>
 
@@ -106,16 +106,16 @@ export default function HomeTestimonials() {
                   <button
                     onClick={prev}
                     aria-label="Previous review"
-                    className="w-9 h-9 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent)] transition-colors"
+                    className="w-9 h-9 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white transition-colors"
                   >
-                    <ChevronLeft className="w-4 h-4" />
+                    <IconChevronLeft size={16} />
                   </button>
                   <button
                     onClick={next}
                     aria-label="Next review"
-                    className="w-9 h-9 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent)] transition-colors"
+                    className="w-9 h-9 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white transition-colors"
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    <IconChevronRight size={16} />
                   </button>
                 </div>
               </div>

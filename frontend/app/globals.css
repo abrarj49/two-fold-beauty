@@ -21,9 +21,9 @@
   --radius-card: 4px;
   --radius-pill: 999px;
 
-  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  --font-body: var(--font-body), "Jost", -apple-system, sans-serif;
-  --font-script: var(--font-script), "Mrs Saint Delafield", cursive;
+  --font-serif: var(--font-serif), "Playfair Display", Didot, Georgia, serif;
+  --font-body: var(--font-body), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: var(--font-script), "Pinyon Script", "Alex Brush", cursive;
 }
 
 /* Base resets & typography */

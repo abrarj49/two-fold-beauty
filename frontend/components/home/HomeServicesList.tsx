@@ -3,7 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Sparkles } from "lucide-react";
+import {
+  IconArrowRight,
+  IconSparkle,
+  IconLipstick,
+  IconShears,
+  IconHennaBloom,
+  IconNailPolish,
+  IconFacialDrop,
+} from "@/components/icons/SalonIcons";
 
 interface ServiceItem {
   id: string;
@@ -101,7 +109,7 @@ export default function HomeServicesList() {
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-sans text-[var(--primary)] font-semibold hover:underline"
           >
             <span>View All Services</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <IconArrowRight size={14} className="text-[var(--accent)]" />
           </Link>
         </div>
 
@@ -141,11 +149,11 @@ export default function HomeServicesList() {
                         aria-label={`Explore ${svc.name}`}
                         className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                           isActive
-                            ? "bg-[var(--primary)] text-[var(--primary-ink)]"
+                            ? "bg-[var(--primary)] text-white"
                             : "bg-[var(--bg-soft)] text-[var(--ink)]"
                         }`}
                       >
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <IconArrowRight size={13} />
                       </Link>
                     </div>
                   </div>

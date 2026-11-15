@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { IconArrowRight } from "@/components/icons/SalonIcons";
 
 export default function HomeCtaStrip() {
   const photos = [
@@ -35,7 +35,7 @@ export default function HomeCtaStrip() {
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] text-xs uppercase tracking-widest font-semibold hover:bg-[var(--primary-hover)] transition-all shadow-md"
           >
             <span>Book Your Look</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <IconArrowRight size={14} />
           </Link>
           <a
             href="https://wa.me/971501234567"

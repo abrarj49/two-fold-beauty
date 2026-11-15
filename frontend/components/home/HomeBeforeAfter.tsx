@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { IconArrowRight, IconChevronLeft, IconChevronRight } from "@/components/icons/SalonIcons";
 
 export default function HomeBeforeAfter() {
   const [sliderPos, setSliderPos] = useState(50);
@@ -78,8 +78,8 @@ export default function HomeBeforeAfter() {
               style={{ left: `${sliderPos}%` }}
             >
               <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-[var(--primary)] flex items-center justify-center shadow-lg pointer-events-auto cursor-ew-resize">
-                <ChevronLeft className="w-3.5 h-3.5 -mr-1" />
-                <ChevronRight className="w-3.5 h-3.5" />
+                <IconChevronLeft size={14} className="-mr-0.5" />
+                <IconChevronRight size={14} />
               </div>
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function HomeBeforeAfter() {
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] text-xs uppercase tracking-widest font-semibold hover:bg-[var(--primary-hover)] transition-all"
             >
               <span>Explore Full Portfolio</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <IconArrowRight size={14} />
             </Link>
           </div>
         </div>
