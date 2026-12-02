@@ -73,6 +73,18 @@ app.use(cookieParser());
 // Static file serving for uploads
 app.use("/uploads", express.static(config.uploadDir));
 
+// Root route (prevents default Express "Cannot GET /")
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    service: "Two Fold Beauty Salon API",
+    status: "running",
+    frontend: "https://adored-rosybrown-lapwing-52.hostingersite.com",
+    health: "/health",
+    apiBase: "/api/v1",
+  });
+});
+
 // Health check
 app.get("/health", (req, res) => {
   res.json({ status: "healthy", timestamp: new Date().toISOString() });
