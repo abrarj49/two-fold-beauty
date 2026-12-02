@@ -22,9 +22,9 @@ export default function MarqueeBand({
   speed = "normal",
 }: MarqueeBandProps) {
   const variantStyles = {
-    blush: "bg-[#F5E3DE] text-[#4D0E13] border-y border-[#C8A49F]/30",
-    burgundy: "bg-[#4D0E13] text-[#FBF1EE] border-y border-[#C8A49F]/20",
-    rose: "bg-[#C8A49F] text-[#4D0E13] border-y border-[#4D0E13]/20",
+    blush: "bg-[#F5E3DE] text-[#942548] border-y border-[#C8A49F]/30",
+    burgundy: "bg-[#942548] text-[#FBF1EE] border-y border-[#C8A49F]/20",
+    rose: "bg-[#C8A49F] text-[#942548] border-y border-[#942548]/20",
   };
 
   return (

@@ -18,7 +18,7 @@ export async function getCategoryBySlug(req: Request, res: Response) {
   try {
     const slug = String(req.params.slug);
     const category = await db.query.categories.findFirst({
-      where: (cat, { eq }) => eq(cat.slug, slug),
+      where: eq(categories.slug, slug),
     });
 
     if (!category) {
@@ -27,7 +27,7 @@ export async function getCategoryBySlug(req: Request, res: Response) {
 
     // Attach services belonging to this category
     const catServices = await db.query.services.findMany({
-      where: (svc, { eq }) => eq(svc.categoryId, category.id),
+      where: eq(services.categoryId, category.id),
       orderBy: [asc(services.sortOrder)],
     });
 

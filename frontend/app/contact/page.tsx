@@ -174,13 +174,13 @@ export default function ContactPage() {
                 Direct Contacts
               </h3>
 
-              <div className="space-y-4 text-xs font-sans text-[#2A0A0D]/80">
+              <div className="space-y-4 text-xs font-sans text-black font-medium">
                 <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-[#C8A49F] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold block text-[#4D0E13]">Phone Direct</span>
-                    <a href="tel:+971505088827" className="hover:text-[#4D0E13]">
-                      +971 50 508 8827
+                    <a href="tel:+971527605106" className="hover:text-[#4D0E13]">
+                      +971 52 760 5106
                     </a>
                   </div>
                 </div>
@@ -190,7 +190,7 @@ export default function ContactPage() {
                   <div>
                     <span className="font-semibold block text-[#4D0E13]">WhatsApp Fast Response</span>
                     <a
-                      href="https://wa.me/971505088827"
+                      href="https://wa.me/971527605106"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#4D0E13] font-medium underline"
@@ -231,7 +231,7 @@ export default function ContactPage() {
                 Connect directly with our master stylists on WhatsApp for immediate date verification, photos, or inquiries.
               </p>
               <Button
-                href="https://wa.me/971505088827?text=Hello%20Two%20Fold%2C%20I%20would%20like%20to%20inquire"
+                href="https://wa.me/971527605106?text=Hello%20Two%20Fold%2C%20I%20would%20like%20to%20inquire"
                 variant="secondary"
                 size="md"
                 className="w-full"
@@ -265,9 +265,8 @@ export default function ContactPage() {
                 >
                   <span>{faq.question}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#C8A49F] transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-[#C8A49F] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 

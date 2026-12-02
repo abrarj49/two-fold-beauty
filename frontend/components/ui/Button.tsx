@@ -53,13 +53,13 @@ export default function Button({
 
   const variantStyles = {
     primary:
-      "bg-[#4D0E13] text-[#FFF9F6] hover:bg-[#64151C] shadow-sm border border-transparent",
+      "bg-[#942548] text-[#FFF9F6] hover:bg-[#64151C] shadow-sm border border-transparent",
     secondary:
-      "bg-[#C8A49F] text-[#4D0E13] hover:bg-[#D9BBB7] shadow-sm border border-transparent",
+      "bg-[#C8A49F] text-[#942548] hover:bg-[#D9BBB7] shadow-sm border border-transparent",
     outline:
-      "bg-transparent text-[#4D0E13] border border-[#4D0E13]/40 hover:border-[#4D0E13] hover:bg-[#4D0E13]/5",
+      "bg-transparent text-[#942548] border border-[#942548]/40 hover:border-[#942548] hover:bg-[#942548]/5",
     white:
-      "bg-[#FFF9F6] text-[#4D0E13] hover:bg-[#FBF1EE] shadow-md border border-transparent",
+      "bg-[#FFF9F6] text-[#942548] hover:bg-[#FBF1EE] shadow-md border border-transparent",
     ghost:
       "bg-transparent text-inherit hover:text-[#C8A49F] border border-transparent",
   };

@@ -88,17 +88,17 @@ export default function AdminDashboardPage() {
         {/* Pending Bookings */}
         <div className="bg-[#FFF9F6] p-6 rounded-2xl border border-[#C8A49F]/30 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-sans font-semibold">
+            <span className="text-[11px] uppercase tracking-wider text-[#942548] font-sans font-semibold">
               Pending Bookings
             </span>
             <span className="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center">
               <Clock className="w-4 h-4" />
             </span>
           </div>
-          <p className="font-serif text-4xl text-[#4D0E13] font-light mt-3">
+          <p className="font-serif text-4xl text-[#942548] font-light mt-3">
             {stats.pendingBookings}
           </p>
-          <p className="text-[11px] text-[#2A0A0D]/60 font-sans mt-2">
+          <p className="text-[11px] text-black font-medium font-sans mt-2">
             Awaiting concierge review
           </p>
           <div className="absolute -bottom-4 -right-4 w-16 h-16 rounded-full bg-[#C8A49F]/10 -z-0" />
@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
         {/* Confirmed Bookings */}
         <div className="bg-[#FFF9F6] p-6 rounded-2xl border border-[#C8A49F]/30 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-sans font-semibold">
+            <span className="text-[11px] uppercase tracking-wider text-[#942548] font-sans font-semibold">
               Confirmed
             </span>
             <span className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center">
@@ -117,7 +117,7 @@ export default function AdminDashboardPage() {
           <p className="font-serif text-4xl text-emerald-900 font-light mt-3">
             {stats.confirmedBookings}
           </p>
-          <p className="text-[11px] text-[#2A0A0D]/60 font-sans mt-2">
+          <p className="text-[11px] text-black font-medium font-sans mt-2">
             Scheduled on salon artist calendar
           </p>
         </div>
@@ -125,17 +125,17 @@ export default function AdminDashboardPage() {
         {/* New Inquiries */}
         <div className="bg-[#FFF9F6] p-6 rounded-2xl border border-[#C8A49F]/30 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-sans font-semibold">
+            <span className="text-[11px] uppercase tracking-wider text-[#942548] font-sans font-semibold">
               New Inquiries
             </span>
-            <span className="w-8 h-8 rounded-full bg-rose-100 text-[#4D0E13] flex items-center justify-center">
+            <span className="w-8 h-8 rounded-full bg-rose-100 text-[#942548] flex items-center justify-center">
               <Mail className="w-4 h-4" />
             </span>
           </div>
-          <p className="font-serif text-4xl text-[#4D0E13] font-light mt-3">
+          <p className="font-serif text-4xl text-[#942548] font-light mt-3">
             {stats.newInquiries}
           </p>
-          <p className="text-[11px] text-[#2A0A0D]/60 font-sans mt-2">
+          <p className="text-[11px] text-black font-medium font-sans mt-2">
             Messages from contact forms
           </p>
         </div>
@@ -143,17 +143,17 @@ export default function AdminDashboardPage() {
         {/* Active Treatments */}
         <div className="bg-[#FFF9F6] p-6 rounded-2xl border border-[#C8A49F]/30 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-sans font-semibold">
+            <span className="text-[11px] uppercase tracking-wider text-[#942548] font-sans font-semibold">
               Live Services & Pkgs
             </span>
-            <span className="w-8 h-8 rounded-full bg-[#4D0E13] text-[#C8A49F] flex items-center justify-center">
+            <span className="w-8 h-8 rounded-full bg-[#942548] text-[#C8A49F] flex items-center justify-center">
               <Sparkles className="w-4 h-4" />
             </span>
           </div>
-          <p className="font-serif text-4xl text-[#4D0E13] font-light mt-3">
+          <p className="font-serif text-4xl text-[#942548] font-light mt-3">
             {stats.activeServices}
           </p>
-          <p className="text-[11px] text-[#2A0A0D]/60 font-sans mt-2">
+          <p className="text-[11px] text-black font-medium font-sans mt-2">
             {stats.activePackages} signature packages published
           </p>
         </div>
@@ -162,8 +162,8 @@ export default function AdminDashboardPage() {
       {/* ─── Quick Actions Band ─── */}
       <div className="bg-[#FFF9F6] p-6 rounded-3xl border border-[#C8A49F]/30 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h3 className="font-serif text-xl text-[#4D0E13]">Quick Actions</h3>
-          <p className="text-xs text-[#2A0A0D]/70 font-sans mt-0.5">
+          <h3 className="font-serif text-xl text-[#942548]">Quick Actions</h3>
+          <p className="text-xs text-black font-medium font-sans mt-0.5">
             Instant shortcuts for salon owner updates
           </p>
         </div>
@@ -171,7 +171,7 @@ export default function AdminDashboardPage() {
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
           <Link
             href="/admin/services"
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-colors shadow-sm"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-colors shadow-sm"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Service</span>
@@ -179,20 +179,20 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/admin/reels"
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#C8A49F] text-[#4D0E13] text-xs font-sans font-semibold hover:bg-[#d6b5b1] transition-colors shadow-sm"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#C8A49F] text-[#942548] text-xs font-sans font-semibold hover:bg-[#d6b5b1] transition-colors shadow-sm"
           >
             <Film className="w-3.5 h-3.5" />
             <span>Upload Reel</span>
           </Link>
 
           <a
-            href="https://wa.me/971505088827"
+            href="https://wa.me/971527605106"
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emerald-800 text-white text-xs font-sans font-medium hover:bg-emerald-900 transition-colors shadow-sm"
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            <span>Open WhatsApp (+971 50 508 8827)</span>
+            <span>Open WhatsApp (+971 52 760 5106)</span>
           </a>
         </div>
       </div>
@@ -201,17 +201,17 @@ export default function AdminDashboardPage() {
       <div className="bg-[#FFF9F6] rounded-3xl border border-[#C8A49F]/30 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-[#C8A49F]/20 flex items-center justify-between">
           <div>
-            <h3 className="font-serif text-2xl text-[#4D0E13] font-light">
+            <h3 className="font-serif text-2xl text-[#942548] font-light">
               Recent Appointment Requests
             </h3>
-            <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+            <p className="text-xs text-black font-medium font-sans mt-0.5">
               Live submissions received through the website booking wizard
             </p>
           </div>
 
           <Link
             href="/admin/bookings"
-            className="text-xs uppercase tracking-wider font-sans font-semibold text-[#4D0E13] hover:underline flex items-center gap-1"
+            className="text-xs uppercase tracking-wider font-sans font-semibold text-[#942548] hover:underline flex items-center gap-1"
           >
             <span>View All ({stats.totalBookings})</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -219,14 +219,14 @@ export default function AdminDashboardPage() {
         </div>
 
         {recentBookings.length === 0 ? (
-          <div className="p-12 text-center text-xs font-sans text-[#2A0A0D]/60">
+          <div className="p-12 text-center text-xs font-sans text-black font-medium">
             No booking requests recorded yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs font-sans">
               <thead>
-                <tr className="border-b border-[#C8A49F]/20 bg-[#FBF1EE]/60 text-[#4D0E13] uppercase tracking-wider text-[10px]">
+                <tr className="border-b border-[#C8A49F]/20 bg-[#FBF1EE]/60 text-[#942548] uppercase tracking-wider text-[10px]">
                   <th className="py-3 px-6">Client</th>
                   <th className="py-3 px-6">Date & Time</th>
                   <th className="py-3 px-6">Location</th>
@@ -240,24 +240,24 @@ export default function AdminDashboardPage() {
                   <tr key={b.id} className="hover:bg-[#FBF1EE]/40 transition-colors">
                     <td className="py-4 px-6 font-medium text-[#2A0A0D]">
                       <div>{b.name}</div>
-                      <div className="text-[11px] text-[#2A0A0D]/60 font-normal">
+                      <div className="text-[11px] text-black font-medium font-normal">
                         {b.phone}
                       </div>
                     </td>
                     <td className="py-4 px-6">
-                      <div className="font-medium text-[#4D0E13]">
+                      <div className="font-medium text-[#942548]">
                         {b.date || "TBD"}
                       </div>
-                      <div className="text-[11px] text-[#2A0A0D]/60">{b.time}</div>
+                      <div className="text-[11px] text-black font-medium">{b.time}</div>
                     </td>
                     <td className="py-4 px-6">
                       <div className="font-medium">{b.area}</div>
-                      <div className="text-[11px] text-[#2A0A0D]/60 truncate max-w-[140px]">
+                      <div className="text-[11px] text-black font-medium truncate max-w-[140px]">
                         {b.address || "Standard Villa / Suite"}
                       </div>
                     </td>
                     <td className="py-4 px-6">
-                      <span className="font-medium text-[#4D0E13]">
+                      <span className="font-medium text-[#942548]">
                         {b.package || (b.services && b.services[0]) || "Custom Suite Services"}
                       </span>
                     </td>

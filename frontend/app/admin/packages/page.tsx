@@ -108,17 +108,17 @@ export default function AdminPackagesPage() {
       {/* ─── Header ─── */}
       <div className="bg-[#FFF9F6] p-6 rounded-3xl border border-[#C8A49F]/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl text-[#4D0E13]">
+          <h2 className="font-serif text-2xl text-[#942548]">
             Curated Packages & Bundles ({packages.length})
           </h2>
-          <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+          <p className="text-xs text-black font-medium font-sans mt-0.5">
             Configure all-inclusive bridal and celebration packages displayed on the public site
           </p>
         </div>
 
         <button
           onClick={openNewModal}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Package</span>
@@ -131,17 +131,16 @@ export default function AdminPackagesPage() {
           const featuresList: string[] = Array.isArray(pkg.features)
             ? pkg.features
             : typeof pkg.features === "string"
-            ? pkg.features.split(",")
-            : [];
+              ? pkg.features.split(",")
+              : [];
 
           return (
             <div
               key={pkg.id}
-              className={`p-6 rounded-3xl border transition-all flex flex-col justify-between ${
-                pkg.popular
-                  ? "bg-[#4D0E13] text-[#FFF9F6] border-[#C8A49F]"
-                  : "bg-[#FFF9F6] text-[#2A0A0D] border-[#C8A49F]/30"
-              }`}
+              className={`p-6 rounded-3xl border transition-all flex flex-col justify-between ${pkg.popular
+                ? "bg-[#942548] text-[#FFF9F6] border-[#C8A49F]"
+                : "bg-[#FFF9F6] text-[#2A0A0D] border-[#C8A49F]/30"
+                }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-3">
@@ -152,7 +151,7 @@ export default function AdminPackagesPage() {
                         Most Requested
                       </span>
                     )}
-                    <h3 className="font-serif text-2xl font-light leading-snug">
+                    <h3 className="font-serif text-2xl font-normal leading-snug">
                       {pkg.name}
                     </h3>
                   </div>
@@ -179,11 +178,10 @@ export default function AdminPackagesPage() {
 
               <div className="pt-4 flex items-center justify-between">
                 <span
-                  className={`text-[10px] uppercase px-2.5 py-0.5 rounded-full font-semibold ${
-                    pkg.isActive
-                      ? "bg-emerald-100 text-emerald-800"
-                      : "bg-gray-100 text-gray-600"
-                  }`}
+                  className={`text-[10px] uppercase px-2.5 py-0.5 rounded-full font-semibold ${pkg.isActive
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-gray-100 text-gray-600"
+                    }`}
                 >
                   {pkg.isActive ? "Published" : "Hidden"}
                 </span>
@@ -210,120 +208,126 @@ export default function AdminPackagesPage() {
         })}
       </div>
 
-      {/* ─── Modal ─── */}
+      {/* ─── Modal (Screen-fitted with sticky header & footer) ─── */}
       {isModalOpen && (
         <div
           onClick={() => setIsModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-xl w-full bg-[#FFF9F6] rounded-3xl p-8 border border-[#C8A49F]/40 shadow-2xl space-y-6"
+            className="relative max-w-xl w-full bg-[#FFF9F6] rounded-2xl border border-[#C8A49F]/40 shadow-2xl flex flex-col max-h-[90vh] my-auto overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b pb-4 border-[#C8A49F]/20">
-              <h3 className="font-serif text-2xl text-[#4D0E13]">
+            {/* Sticky Header */}
+            <div className="px-6 py-4.5 border-b border-[#C8A49F]/20 flex items-center justify-between shrink-0 bg-[#FFF9F6]">
+              <h3 className="font-serif text-2xl text-[#942548]">
                 {editingId ? "Edit Package" : "Create New Package"}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-[#FBF1EE] hover:bg-[#C8A49F]/30 flex items-center justify-center text-[#4D0E13]"
+                className="w-8 h-8 rounded-full bg-[#FBF1EE] hover:bg-[#C8A49F]/30 flex items-center justify-center text-[#942548] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4 text-xs font-sans">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                    Package Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={(e) => {
-                      const name = e.target.value;
-                      setForm({
-                        ...form,
-                        name,
-                        slug: name
-                          .toLowerCase()
-                          .replace(/[^a-z0-9]+/g, "-")
-                          .replace(/(^-|-$)/g, ""),
-                      });
-                    }}
-                    placeholder="e.g. Desert Sunset Bridal"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                  />
+            <form onSubmit={handleSave} className="flex-1 flex flex-col overflow-hidden">
+              {/* Scrollable Body */}
+              <div className="p-6 overflow-y-auto space-y-4 text-xs font-sans flex-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                      Package Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => {
+                        const name = e.target.value;
+                        setForm({
+                          ...form,
+                          name,
+                          slug: name
+                            .toLowerCase()
+                            .replace(/[^a-z0-9]+/g, "-")
+                            .replace(/(^-|-$)/g, ""),
+                        });
+                      }}
+                      placeholder="e.g. Desert Sunset Bridal"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                      Price (AED) *
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      value={form.price}
+                      onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                    Price (AED) *
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                    Features (comma separated)
                   </label>
-                  <input
-                    type="number"
-                    required
-                    value={form.price}
-                    onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  <textarea
+                    rows={3}
+                    value={form.features}
+                    onChange={(e) => setForm({ ...form, features: e.target.value })}
+                    placeholder="Bridal makeup, Hairstyling, Henna, Trial session, Lashes included"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                   />
+                </div>
+
+                <div className="pt-2 space-y-2">
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      id="popular"
+                      checked={form.popular}
+                      onChange={(e) => setForm({ ...form, popular: e.target.checked })}
+                      className="w-4 h-4 rounded text-[#942548]"
+                    />
+                    <label htmlFor="popular" className="font-medium text-[#2A0A0D] cursor-pointer">
+                      Mark as &quot;Most Requested&quot; (highlighted dark card with badge)
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      id="isActive"
+                      checked={form.isActive}
+                      onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
+                      className="w-4 h-4 rounded text-[#942548]"
+                    />
+                    <label htmlFor="isActive" className="font-medium text-[#2A0A0D] cursor-pointer">
+                      Published on website
+                    </label>
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                  Features (comma separated)
-                </label>
-                <textarea
-                  rows={3}
-                  value={form.features}
-                  onChange={(e) => setForm({ ...form, features: e.target.value })}
-                  placeholder="Bridal makeup, Hairstyling, Henna, Trial session, Lashes included"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                />
-              </div>
-
-              <div className="pt-2 space-y-2">
-                <div className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    id="popular"
-                    checked={form.popular}
-                    onChange={(e) => setForm({ ...form, popular: e.target.checked })}
-                    className="w-4 h-4 rounded text-[#4D0E13]"
-                  />
-                  <label htmlFor="popular" className="font-medium text-[#2A0A0D] cursor-pointer">
-                    Mark as &quot;Most Requested&quot; (highlighted dark card with badge)
-                  </label>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    id="isActive"
-                    checked={form.isActive}
-                    onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-                    className="w-4 h-4 rounded text-[#4D0E13]"
-                  />
-                  <label htmlFor="isActive" className="font-medium text-[#2A0A0D] cursor-pointer">
-                    Published on website
-                  </label>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[#C8A49F]/20 flex items-center justify-end gap-3">
+              {/* Sticky Footer */}
+              <div className="px-6 py-4 border-t border-[#C8A49F]/20 flex items-center justify-end gap-3 shrink-0 bg-[#FFF9F6]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-full border border-[#C8A49F]/50 text-[#4D0E13] hover:bg-[#FBF1EE] transition-colors"
+                  className="px-5 py-2.5 rounded-full border border-[#C8A49F]/50 text-[#942548] hover:bg-[#FBF1EE] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] font-medium hover:bg-[#64151C] transition-colors shadow-sm"
+                  className="px-6 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] font-medium hover:bg-[#64151C] transition-colors shadow-sm"
                 >
                   {editingId ? "Save Changes" : "Create Package"}
                 </button>

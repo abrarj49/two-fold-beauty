@@ -24,7 +24,7 @@ const panels: CategoryPanel[] = [
     priceFrom: "From AED 250",
     image: "/media/makeup_service_close_up_shot.webp",
     href: "/services/makeup",
-    bgTone: "bg-[#4D0E13]",
+    bgTone: "bg-[#942548]",
     textTone: "text-[#FFF9F6]",
   },
   {
@@ -35,7 +35,7 @@ const panels: CategoryPanel[] = [
     image: "/media/bridal_hair_styling_updo.webp",
     href: "/services/hair",
     bgTone: "bg-[#C8A49F]",
-    textTone: "text-[#4D0E13]",
+    textTone: "text-[#942548]",
   },
   {
     id: "henna",
@@ -45,7 +45,7 @@ const panels: CategoryPanel[] = [
     image: "/media/arabic_bridal_henna_design.webp",
     href: "/services/henna",
     bgTone: "bg-[#F5E3DE]",
-    textTone: "text-[#4D0E13]",
+    textTone: "text-[#942548]",
   },
   {
     id: "nails",
@@ -54,7 +54,7 @@ const panels: CategoryPanel[] = [
     priceFrom: "From AED 120",
     image: "/media/nails_manicure_pedicure_hero.webp",
     href: "/services/manicure-pedicure",
-    bgTone: "bg-[#4D0E13]",
+    bgTone: "bg-[#942548]",
     textTone: "text-[#FFF9F6]",
   },
 ];
@@ -63,16 +63,16 @@ export default function CategoryPanels() {
   const [activePanel, setActivePanel] = useState<string>("makeup");
 
   return (
-    <section className="py-20 sm:py-32 px-6 sm:px-8 bg-[#FBF1EE] border-t border-[#C8A49F]/20">
+    <section className="py-12 sm:py-32 px-6 sm:px-8 bg-[#FBF1EE] border-t border-[#C8A49F]/20">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
           <div>
             <SectionLabel text="Core Disciplines" alignment="left" />
-            <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#4D0E13] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#942548] tracking-tight">
               Tailored Rituals, <span className="italic">Elevated</span>
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#2A0A0D]/70 max-w-md font-sans leading-relaxed">
+          <p className="text-xs sm:text-sm text-black font-medium max-w-md font-sans leading-relaxed">
             Every service is conducted with meticulous hygiene protocols and custom beauty preparations in your private setting.
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function CategoryPanels() {
                     {panel.name}
                   </h3>
                   <p
-                    className={`text-xs sm:text-sm font-sans font-light leading-relaxed max-w-sm transition-all duration-500 ${
+                    className={`text-xs sm:text-sm font-sans font-normal leading-relaxed max-w-sm transition-all duration-500 ${
                       isHovered ? "opacity-90 max-h-24" : "opacity-75 max-h-16 lg:line-clamp-2"
                     }`}
                   >

@@ -59,7 +59,7 @@ export default async function CategoryPage({ params }: Props) {
               {category.name}
             </h1>
 
-            <p className="text-sm sm:text-base text-[var(--ink-soft)] font-sans leading-relaxed font-light max-w-xl">
+            <p className="text-sm sm:text-base text-black font-medium font-sans leading-relaxed font-normal max-w-xl">
               {category.description}
             </p>
 
@@ -90,10 +90,10 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Sticky Categories Quick Nav (Tonal strip, 4px pills) */}
-      <div className="sticky top-20 z-30 bg-[var(--surface)]/90 backdrop-blur-md py-3.5 mb-16 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border-0 overflow-x-auto">
-        <div className="max-w-[var(--max-w)] mx-auto px-6 sm:px-10 flex items-center gap-2 w-max">
-          <span className="text-[10px] uppercase tracking-widest text-[var(--accent)] font-sans font-semibold mr-2">
+      {/* Disciplines Navigation (Stationary in-page, rounded-[4px] border-0) */}
+      <div className="bg-[#FFF9F6] py-4 px-6 mb-14 rounded-[4px] border-0 max-w-[var(--max-w)] mx-auto shadow-sm">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="text-[10px] uppercase tracking-widest text-[#942548] font-sans font-bold mr-2">
             DISCIPLINES:
           </span>
           {allCategories.map((cat) => {
@@ -102,10 +102,10 @@ export default async function CategoryPage({ params }: Props) {
               <Link
                 key={cat.slug}
                 href={`/services/${cat.slug}`}
-                className={`px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all shrink-0 ${
+                className={`px-4 py-2 rounded-[4px] text-xs font-sans tracking-wide transition-all border-0 ${
                   isCurrent
-                    ? "bg-[var(--primary)] text-[var(--primary-ink)] font-semibold shadow-sm"
-                    : "bg-[var(--bg-soft)] text-[var(--ink)] hover:bg-[var(--accent)]/15"
+                    ? "bg-[#942548] text-white font-semibold shadow-sm"
+                    : "bg-white text-black font-medium hover:bg-[#942548] hover:text-white"
                 }`}
               >
                 {cat.name}
@@ -147,7 +147,7 @@ export default async function CategoryPage({ params }: Props) {
                   )}
                 </div>
 
-                <p className="text-xs sm:text-sm text-[var(--ink-soft)] font-sans leading-relaxed font-light max-w-xl">
+                <p className="text-xs sm:text-sm text-black font-medium font-sans leading-relaxed font-normal max-w-xl">
                   {svc.shortDescription}
                 </p>
 
@@ -181,14 +181,14 @@ export default async function CategoryPage({ params }: Props) {
                 <div className="flex items-center gap-2.5">
                   <Link
                     href={`/services/${category.slug}/${svc.slug}`}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] text-xs uppercase tracking-wider font-semibold hover:bg-[var(--accent)]/20 transition-all"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[4px] border-0 bg-[#FBF1EE] text-[#942548] text-xs uppercase tracking-wider font-semibold hover:bg-[#942548] hover:text-white transition-all"
                   >
                     <span>Details</span>
                   </Link>
 
                   <Link
                     href={`/book?service=${encodeURIComponent(svc.name)}`}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] text-xs uppercase tracking-wider font-semibold hover:bg-[var(--primary-hover)] transition-all shadow-sm"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-[4px] border-0 bg-[#942548] text-white text-xs uppercase tracking-wider font-semibold hover:opacity-90 transition-all shadow-sm"
                   >
                     <span>Reserve</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -39,8 +39,15 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-x: clip;
   min-height: 100vh;
+}
+
+p {
+  line-height: 1.65;
 }
 
 /* Strict V3 Card & Component Rule */
@@ -49,13 +56,56 @@ body {
   border-radius: 4px !important;
   border: 0 !important;
   outline: 0 !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Filled Pill Buttons: 999px radius, NO outlines */
+.card-v3:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px -10px rgba(148, 37, 72, 0.09);
+}
+
+/* Filled Pill Buttons: 999px radius, NO outlines, smooth luxury feel */
 .btn-pill {
   border-radius: 999px !important;
   border: 0 !important;
   outline: 0 !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -6px rgba(148, 37, 72, 0.25);
+}
+
+.btn-pill:active {
+  transform: scale(0.97);
+}
+
+/* Luxury Image Hover Zoom */
+.img-zoom-parent {
+  overflow: hidden;
+}
+
+.img-zoom-parent img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.img-zoom-parent:hover img {
+  transform: scale(1.04) !important;
+}
+
+/* Floating Slow for Script Words & Luxury Motifs */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
 }
 
 /* Selection Color */
@@ -64,19 +114,23 @@ body {
   color: var(--primary);
 }
 
-/* CSS-First Marquee (Section 4.4) */
+/* CSS-First Marquee (Continuous smooth running, never stops on hover) */
 .marquee {
   overflow: hidden;
   white-space: nowrap;
 }
+
 .marquee__track {
   display: inline-flex;
   gap: 2.5rem;
-  animation: mq 32s linear infinite;
+  animation: mq 30s linear infinite;
+  will-change: transform;
 }
+
 .marquee:hover .marquee__track {
-  animation-play-state: paused;
+  animation-play-state: running !important;
 }
+
 @keyframes mq {
   to {
     transform: translateX(-50%);
@@ -88,22 +142,28 @@ body {
   from {
     clip-path: inset(0 100% 0 0);
   }
+
   to {
     clip-path: inset(0 0 0 0);
   }
 }
+
 .animate-script-reveal {
   animation: scriptWrite 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .marquee__track {
     animation: none !important;
   }

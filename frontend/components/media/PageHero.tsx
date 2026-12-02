@@ -1,13 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import MediaBackground, { MediaItem } from "@/components/media/MediaBackground";
 
 interface Props {
-  media?: MediaItem;
+  media?: MediaItem | string;
   scriptTitle: string;
   subtitle?: string;
   statement?: string;
+  lightText?: boolean;
+  compact?: boolean;
 }
 
 export default function PageHero({
@@ -15,58 +18,79 @@ export default function PageHero({
   scriptTitle,
   subtitle,
   statement,
+  lightText = true, // Default to rich, legible dark aesthetic
+  compact = false,
 }: Props) {
+  const minHeightClass = compact
+    ? "min-h-[38svh] sm:min-h-[44svh]"
+    : "min-h-[46svh] sm:min-h-[52svh]";
+
+  const imageSrc =
+    typeof media === "string"
+      ? media
+      : media?.src || "/media/luxury_bridal_makeup_application_hero.webp";
+
   return (
-    <section className="relative min-h-[70svh] w-full flex flex-col justify-end overflow-hidden pt-36 pb-16 bg-[var(--bg)]">
-      {/* ─── Layer 1: Background Video / Image with Bottom Dissolve ─── */}
+    <section
+      className={`relative ${minHeightClass} w-full flex flex-col justify-end overflow-hidden pt-12 sm:pt-16 pb-12 sm:pb-14 bg-[#25060A] text-white`}
+    >
+      {/* ─── Layer 1: Atmospheric Background Photo ─── */}
       <div className="absolute inset-0 z-0">
-        <MediaBackground
-          media={media}
-          priority={true}
+        <Image
+          src={imageSrc}
           alt={scriptTitle}
-          className="w-full h-full"
+          fill
+          priority
+          className="object-cover object-[center_35%]"
+          sizes="100vw"
         />
+        {/* Rich Dark Gradient Scrim for 100% Contrast & Legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#200508] via-[#2A0A0D]/85 to-black/60" />
       </div>
 
-      {/* ─── Layer 2: Editorial Script Title & Statement (Siella About Reference) ─── */}
+      {/* ─── Layer 2: Content Stage (Clean, High Contrast, Human) ─── */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-10 text-center flex flex-col items-center">
-        {/* Giant Hand-Brushed Script Title (Siella Reference #3) */}
+        
+        {/* Subtitle / Category Label Badge */}
+        {subtitle && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-2"
+          >
+            <span className="inline-block text-[10px] sm:text-xs font-sans uppercase tracking-[0.25em] font-semibold px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#F7D8E0] shadow-sm">
+              {subtitle}
+            </span>
+          </motion.div>
+        )}
+
+        {/* Hand-Brushed Script Title in Elegant Champagne / Soft Rose */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-2"
+          initial={{ opacity: 0, scale: 0.95, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-2 relative"
         >
-          <h1 className="font-script text-[clamp(4.2rem,13vw,10.5rem)] text-[var(--primary-ink)] leading-[0.85] filter drop-shadow-md select-none">
+          <h1 className="font-script text-[clamp(3.8rem,10vw,7.5rem)] text-[#FFF2F5] leading-[0.9] select-none filter drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
             {scriptTitle}
           </h1>
         </motion.div>
 
-        {/* Subtitle / Category Label */}
-        {subtitle && (
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs sm:text-sm font-sans uppercase tracking-[0.28em] text-[var(--accent-2)] font-medium mb-6"
-          >
-            {subtitle}
-          </motion.p>
-        )}
-
-        {/* Centered Statement Paragraph below (Siella Reference #3) */}
+        {/* Clear, Readable Statement Text */}
         {statement && (
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="text-sm sm:text-base text-[var(--ink)] font-sans leading-relaxed max-w-2xl mx-auto font-light pt-4 border-t border-[var(--ink-soft)]/20"
+            transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl mx-auto pt-1"
           >
-            {statement}
-          </motion.p>
+            <p className="text-sm sm:text-base font-sans text-white/90 leading-relaxed font-normal drop-shadow-sm">
+              {statement}
+            </p>
+          </motion.div>
         )}
       </div>
     </section>
   );
 }
-

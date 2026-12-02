@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function ScrollProgress() {
+  const pathname = usePathname();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -17,10 +19,14 @@ export default function ScrollProgress() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <div className="fixed top-0 left-0 right-0 h-[2px] z-[9999] pointer-events-none bg-transparent">
       <div
-        className="h-full bg-gradient-to-r from-[#C8A49F] to-[#B88A6A] transition-all duration-75"
+        className="h-full bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] transition-all duration-75"
         style={{ width: `${progress}%` }}
       />
     </div>

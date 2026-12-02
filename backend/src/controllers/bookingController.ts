@@ -5,13 +5,21 @@ import { bookings } from "../db/schema.js";
 
 export async function createBooking(req: Request, res: Response) {
   try {
-    const { name, phone, email, serviceIds, package: pkg, date, time, area, address, notes } =
-      req.body;
+    const name = (req.body.name || "").trim();
+    const phone = (req.body.phone || "").trim();
+    const email = req.body.email || null;
+    const pkg = req.body.package || null;
+    const serviceIds = req.body.serviceIds || [];
+    const date = req.body.date || new Date().toISOString().split("T")[0];
+    const time = req.body.time || "10:00 AM";
+    const area = req.body.area || "Dubai";
+    const address = req.body.address || req.body.area || "Dubai Residence (Confirmed via WhatsApp)";
+    const notes = req.body.notes || null;
 
-    if (!name || !phone || !date || !time || !area || !address) {
+    if (!name || !phone) {
       return res.status(400).json({
         success: false,
-        error: "Missing required booking fields (name, phone, date, time, area, address).",
+        error: "Please provide both client name and phone number.",
       });
     }
 
@@ -21,14 +29,14 @@ export async function createBooking(req: Request, res: Response) {
       .values({
         name,
         phone,
-        email: email || null,
-        serviceIds: serviceIds || [],
-        package: pkg || null,
+        email,
+        serviceIds,
+        package: pkg,
         date,
         time,
         area,
         address,
-        notes: notes || null,
+        notes,
         status: "new",
         createdAt: now,
         updatedAt: now,
@@ -46,7 +54,7 @@ export async function createBooking(req: Request, res: Response) {
       `💄 *Package:* ${created.package || "Custom Services"}\n` +
       `📝 *Notes:* ${created.notes || "None"}`
     );
-    const whatsappLink = `https://wa.me/971505088827?text=${waText}`;
+    const whatsappLink = `https://wa.me/971527605106?text=${waText}`;
 
     res.status(201).json({
       success: true,

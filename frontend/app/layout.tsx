@@ -3,13 +3,16 @@ import { playfair, jakarta, pinyon } from "@/lib/fonts";
 import "@/app/globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import AnnouncementBar from "@/components/layout/AnnouncementBar";
-import ThemeSwitcher from "@/components/layout/ThemeSwitcher";
 import ScrollProgress from "@/components/layout/ScrollProgress";
+import SmoothScroll from "@/components/motion/SmoothScroll";
+import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 import { BeautySalonJsonLd } from "@/components/seo/JsonLd";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://adored-rosybrown-lapwing-52.hostingersite.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://twofoldbeauty.ae"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Two Fold Beauty Salon | Luxury Mobile Beauty Care Dubai",
     template: "%s | Two Fold Beauty Salon",
@@ -35,23 +38,28 @@ export const metadata: Metadata = {
     address: true,
   },
   icons: {
-    icon: "/brand/favicon.svg",
-    apple: "/brand/favicon.svg",
+    icon: [
+      { url: "/brand/favicon/favicon.ico", sizes: "any" },
+      { url: "/brand/favicon/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/brand/app-icons/apple-touch-icon.png",
+    shortcut: "/brand/favicon/favicon.ico",
   },
+  manifest: "/site.webmanifest",
   alternates: {
-    canonical: "https://twofoldbeauty.ae",
+    canonical: SITE_URL,
   },
   openGraph: {
     title: "Two Fold Beauty Salon | Luxury Mobile Beauty Care Dubai",
     description:
       "Luxury mobile beauty services delivered to your doorstep in Dubai. Bridal, Hair, Henna, Nails & Facials with complimentary trial sessions.",
-    url: "https://twofoldbeauty.ae",
+    url: SITE_URL,
     siteName: "Two Fold Beauty Salon",
     locale: "en_AE",
     type: "website",
     images: [
       {
-        url: "/media/close_up_editorial.webp",
+        url: "/brand/app-icons/og-image-1200x630.png",
         width: 1200,
         height: 630,
         alt: "Two Fold Beauty Salon Dubai Luxury Artistry",
@@ -63,7 +71,7 @@ export const metadata: Metadata = {
     title: "Two Fold Beauty Salon | Luxury Mobile Beauty Care Dubai",
     description:
       "Bespoke mobile beauty care delivered to your residence or hotel suite across Dubai.",
-    images: ["/media/close_up_editorial.webp"],
+    images: ["/brand/app-icons/og-image-1200x630.png"],
   },
   robots: {
     index: true,
@@ -86,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="rosewood"
+      data-theme="pink"
       className={`${playfair.variable} ${jakarta.variable} ${pinyon.variable} antialiased`}
     >
       <head>
@@ -96,17 +104,19 @@ export default function RootLayout({
         {/* Scroll Progress indicator */}
         <ScrollProgress />
 
-        {/* Global Layout */}
-        <div className="flex flex-col min-h-screen">
-          <Header />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <Footer />
-        </div>
+        {/* Global Layout with Lenis Luxury Smooth Momentum Scroll */}
+        <SmoothScroll>
+          <div className="flex flex-col min-h-screen">
+            <Header />
+            <main className="flex-grow">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </SmoothScroll>
 
-        {/* Development & Preview Theme Switcher (Owner Preview Tool) */}
-        <ThemeSwitcher />
+        {/* Global Floating WhatsApp Concierge Button */}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

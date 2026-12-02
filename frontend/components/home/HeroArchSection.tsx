@@ -28,7 +28,7 @@ export default function HeroArchSection() {
     <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-28 pb-16 bg-transparent">
       {/* ─── Layer 0: Giant Background Wordmark Crossing Behind ─── */}
       <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center pointer-events-none select-none z-0">
-        <h1 className="font-serif text-[clamp(4.5rem,14vw,20rem)] font-light tracking-[-0.04em] text-[#4D0E13]/12 leading-none whitespace-nowrap">
+        <h1 className="font-serif text-[clamp(4.5rem,14vw,20rem)] font-light tracking-[-0.04em] text-[#942548]/12 leading-none whitespace-nowrap">
           Two Fold
         </h1>
       </div>
@@ -44,13 +44,13 @@ export default function HeroArchSection() {
           {/* Tracked Atelier Label */}
           <div className="inline-flex items-center gap-2.5">
             <span className="w-6 h-[1px] bg-[#C8A49F]" />
-            <span className="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#4D0E13] font-sans font-semibold">
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#942548] font-sans font-semibold">
               {heroData.headline?.label || "BEAUTY ATELIER — DUBAI"}
             </span>
           </div>
 
           {/* Main Headline with Cormorant Italic Emphasis Word */}
-          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-light text-[#4D0E13] tracking-tight leading-[1.06]">
+          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-light text-[#942548] tracking-tight leading-[1.06]">
             Luxury beauty, <br />
             <span className="italic font-normal text-[#74201F]">folded</span> into
             you.
@@ -66,7 +66,7 @@ export default function HeroArchSection() {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/book"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs uppercase tracking-[0.2em] font-medium shadow-lg hover:bg-[#64151C] transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs uppercase tracking-[0.2em] font-medium shadow-lg hover:bg-[#64151C] transition-all duration-300"
             >
               <span>Reserve Session</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -74,7 +74,7 @@ export default function HeroArchSection() {
 
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-4 py-3.5 text-xs font-sans text-[#4D0E13] font-medium tracking-wide hover:underline transition-all"
+              className="inline-flex items-center gap-2 px-4 py-3.5 text-xs font-sans text-[#942548] font-medium tracking-wide hover:underline transition-all"
             >
               <span>Explore Services</span>
               <ChevronRight className="w-3.5 h-3.5 text-[#C8A49F]" />
@@ -82,7 +82,7 @@ export default function HeroArchSection() {
           </div>
 
           {/* Trust Attributes */}
-          <div className="pt-4 flex items-center gap-6 text-[11px] text-[#2A0A0D]/60 font-sans">
+          <div className="pt-4 flex items-center gap-6 text-[11px] text-black font-medium font-sans">
             <span className="flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#C8A49F]" />
               Complimentary Bridal Trials
@@ -142,14 +142,14 @@ export default function HeroArchSection() {
                     <span className="text-[9px] uppercase tracking-widest text-[#C8A49F] font-sans font-semibold block">
                       {activeChip.category}
                     </span>
-                    <h5 className="font-serif text-sm font-medium text-[#4D0E13] truncate">
+                    <h5 className="font-serif text-sm font-medium text-[#942548] truncate">
                       {activeChip.name}
                     </h5>
                     <div className="flex items-center justify-between mt-1 text-[11px] font-sans">
                       <span className="font-semibold text-[#2A0A0D]">
                         {activeChip.price}
                       </span>
-                      <span className="text-[#4D0E13] group-hover:translate-x-0.5 transition-transform flex items-center">
+                      <span className="text-[#942548] group-hover:translate-x-0.5 transition-transform flex items-center">
                         Book →
                       </span>
                     </div>
@@ -170,7 +170,7 @@ export default function HeroArchSection() {
           <motion.div
             animate={{ y: ["-100%", "100%"] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-full h-1/2 bg-[#4D0E13]"
+            className="w-full h-1/2 bg-[#942548]"
           />
         </div>
       </div>

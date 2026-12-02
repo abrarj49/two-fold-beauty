@@ -1,26 +1,29 @@
 /* ==========================================================================
-   TWO FOLD BEAUTY SALON — THEME SYSTEM (V3 "Parlour Soft")
-   Single source of truth for all colours across all themes.
+   TWO FOLD BEAUTY SALON — SIGNATURE PINK ATELIER THEME
+   Single luxury palette: Soft Petal Blush, Deep Couture Berry Rose,
+   Chic Peony Accents, and Warm Champagne Highlights.
    ========================================================================== */
 
-/* THEME A — "Rosewood" (Default, matches current Two Fold logo) */
 :root,
-[data-theme="rosewood"] {
-  --bg: #FBF3F0;          /* page cream-blush */
-  --bg-soft: #F5E4DF;     /* alternate band */
-  --surface: #FFFFFF;     /* cards on soft bands */
-  --surface-warm: #FFF9F6;/* cards on page bg */
-  --primary: #4D0E13;     /* deep wine: buttons, dark bands */
-  --primary-hover: #64151C;
-  --primary-ink: #FBF3F0; /* text on primary */
-  --accent: #C8A49F;      /* dusty rose: highlights, tickers */
-  --accent-2: #D9B99B;    /* champagne: stats, small accents on dark */
-  --ink: #2A0A0D;         /* body text */
-  --ink-soft: rgba(42, 10, 13, 0.62);
-  --script: #4D0E13;      /* giant script colour on light */
-  --script-on-dark: #D9B99B;
-  --footer-bg: #3A0B0F;
-  --footer-ink: #F5E4DF;
+[data-theme="pink"] {
+  --bg: #FFF5F7;          /* soft powdery petal blush */
+  --bg-soft: #FDE2E8;     /* pastel rose alternate band */
+  --surface: #FFFFFF;     /* clean white cards */
+  --surface-warm: #FFF8FA;/* warm blush cards */
+  --primary: #942548;     /* rich berry rose / couture pink wine */
+  --primary-hover: #AB3055;
+  --primary-ink: #FFF5F7; /* text on primary */
+  --accent: #E598AC;      /* soft peony pink */
+  --accent-2: #F8CAD5;    /* champagne petal */
+  --ink: #000000;         /* full black text for maximum readability */
+  --ink-soft: #1A1A1A;    /* deep dark text */
+  --script: #942548;      /* script text */
+  --script-on-dark: #F8CAD5;
+  --footer-bg: #942548;   /* signature couture dark pink */
+  --footer-ink: #FFFFFF;
+
+  --card-bg: #FFFFFF;     /* card background */
+  --text: #000000;        /* base full black text */
 
   /* Strict V3 Tokens */
   --r-card: 4px;
@@ -28,64 +31,19 @@
   --max-w: 1440px;
 }
 
-/* THEME B — "Plum Atelier" (matches the plum Story reference) */
-[data-theme="plum"] {
-  --bg: #FBF4F6;
-  --bg-soft: #F1E3EA;
-  --surface: #FFFFFF;
-  --surface-warm: #FFF9FB;
-  --primary: #4B2A4E;
-  --primary-hover: #5E3661;
-  --primary-ink: #FBF4F6;
-  --accent: #B98FB0;
-  --accent-2: #E2C9A8;
-  --ink: #2B1530;
-  --ink-soft: rgba(43, 21, 48, 0.62);
-  --script: #4B2A4E;
-  --script-on-dark: #E2C9A8;
-  --footer-bg: #37203A;
-  --footer-ink: #F1E3EA;
-
-  --r-card: 4px;
-  --r-pill: 999px;
-  --max-w: 1440px;
-}
-
-/* THEME C — "Olive Studio" (matches the Omila footer reference) */
-[data-theme="olive"] {
-  --bg: #F9F6EF;
-  --bg-soft: #EFE9DC;
-  --surface: #FFFFFF;
-  --surface-warm: #FDFBF6;
-  --primary: #43362C;
-  --primary-hover: #554639;
-  --primary-ink: #F9F6EF;
-  --accent: #98A152;
-  --accent-2: #C9B79A;
-  --ink: #2C241D;
-  --ink-soft: rgba(44, 36, 29, 0.62);
-  --script: #8E9B4E;
-  --script-on-dark: #98A152;
-  --footer-bg: #43362C;
-  --footer-ink: #EFE9DC;
-
-  --r-card: 4px;
-  --r-pill: 999px;
-  --max-w: 1440px;
-}
-
-/* ─── Non-negotiable V3 Card and Button Rules ─── */
-/* Every card, panel, tile, chip, input: 4px radius, NO borders, NO outlines */
-.v3-card {
+/* Strict V3 Card & Component Rule */
+/* Cards: 4px radius, NO borders, NO outlines anywhere */
+.v3-card,
+.card-v3 {
   border-radius: var(--r-card) !important;
   border: 0 !important;
   outline: 0 !important;
 }
 
-/* Solid Pill Buttons: 999px radius, filled, NO borders, NO ghost outlines */
-.v3-pill {
+/* Filled Pill Buttons: 999px radius, NO outlines */
+.v3-pill,
+.btn-pill {
   border-radius: var(--r-pill) !important;
   border: 0 !important;
   outline: 0 !important;
 }
-

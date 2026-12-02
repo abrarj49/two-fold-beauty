@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
 import { getApiCategories, getApiServices } from "@/lib/api";
 
-const BASE_URL = "https://twofoldbeauty.ae";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://adored-rosybrown-lapwing-52.hostingersite.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, services] = await Promise.all([

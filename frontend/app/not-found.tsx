@@ -18,7 +18,7 @@ export default function NotFound() {
         404 — Page Not Found
       </span>
 
-      <h1 className="font-serif text-4xl sm:text-6xl font-light text-[#4D0E13] tracking-tight max-w-lg mb-4">
+      <h1 className="font-serif text-4xl sm:text-6xl font-light text-[#942548] tracking-tight max-w-lg mb-4">
         A Graceful <span className="italic">Detour</span>
       </h1>
 

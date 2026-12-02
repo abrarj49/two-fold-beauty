@@ -19,7 +19,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
       <motion.div key={pathname} className="min-h-screen">
         {/* Transition Curtain Overlay */}
         <motion.div
-          className="fixed inset-0 z-[9990] bg-[#4D0E13] pointer-events-none flex flex-col items-center justify-center text-[#FBF1EE]"
+          className="fixed inset-0 z-[9990] bg-[#942548] pointer-events-none flex flex-col items-center justify-center text-[#FBF1EE]"
           initial={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
           animate={{
             clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)",

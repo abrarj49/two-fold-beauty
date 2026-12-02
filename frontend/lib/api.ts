@@ -15,7 +15,7 @@ import {
 } from "./data";
 
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
+  process.env.NEXT_PUBLIC_API_URL || "https://planetary-brown-rhinoceros-15.hostingersite.com/api/v1";
 
 // ─── Generic Fetch Helper with ISR & Fallback ───────────────────────────
 async function fetchWithFallback<T>(
@@ -23,20 +23,26 @@ async function fetchWithFallback<T>(
   fallbackFn: () => T,
   revalidateSeconds = 60
 ): Promise<T> {
-  // If running on Vercel build environment without a custom production backend URL,
-  // return local static data directly to prevent prerendering network failure.
-  if (
-    process.env.VERCEL ||
-    (!process.env.NEXT_PUBLIC_API_URL && process.env.NODE_ENV === "production")
-  ) {
+  // Only skip remote fetch during Vercel static build prerendering on the server.
+  // In the browser, always fetch live data from the production API.
+  const isServer = typeof window === "undefined";
+  if (isServer && process.env.VERCEL) {
     return fallbackFn();
   }
 
   try {
-    const res = await fetch(`${API_BASE}${endpoint}`, {
-      next: { revalidate: revalidateSeconds },
-      headers: { "Content-Type": "application/json" },
-    });
+    const fetchOptions: RequestInit & { next?: { revalidate: number } } = isServer
+      ? {
+        next: { revalidate: revalidateSeconds },
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(5000),
+      }
+      : {
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+      };
+
+    const res = await fetch(`${API_BASE}${endpoint}`, fetchOptions);
 
     if (!res.ok) {
       console.warn(`[API] Endpoint ${endpoint} returned ${res.status}, using fallback.`);
@@ -45,6 +51,10 @@ async function fetchWithFallback<T>(
 
     const json = await res.json();
     if (json.success && json.data) {
+      // If the API returns an empty array, gracefully fall back to rich local data
+      if (Array.isArray(json.data) && json.data.length === 0) {
+        return fallbackFn();
+      }
       return json.data as T;
     }
     return fallbackFn();
@@ -96,6 +106,7 @@ export interface Reel {
   title: string;
   caption: string;
   posterUrl: string;
+  videoUrl?: string;
   views: string;
   category?: string;
 }
@@ -104,43 +115,39 @@ export async function getApiReels(): Promise<Reel[]> {
   const localReels: Reel[] = [
     {
       id: 1,
-      title: "Golden Hour Bridal Glam",
-      caption: "Smokey eyes with champagne foil leaf finish for a Dubai desert sunset wedding.",
-      posterUrl: "/media/glamorous_bridal_makeup_portfolio.webp",
-      views: "18.4K",
+      title: "Vanity Bridal Glam",
+      caption: "",
+      posterUrl: "",
+      videoUrl: "/media/reels/reel-1.mp4",
+      views: "",
       category: "Bridal",
     },
     {
       id: 2,
-      title: "Arabic Floral Henna Flow",
-      caption: "Freehand floral wrist-to-fingertip intricate stain process.",
-      posterUrl: "/media/arabic_bridal_henna_design.webp",
-      views: "24.2K",
-      category: "Henna",
+      title: "Penthouse Bridal Reveal",
+      caption: "",
+      posterUrl: "",
+      videoUrl: "/media/reels/reel-2.mp4",
+      views: "",
+      category: "Bridal",
     },
     {
       id: 3,
-      title: "Editorial Textured Updo",
-      caption: "Securing pearl pins into romantic waves for the grand reception.",
-      posterUrl: "/media/bridal_updo_hairstyle_portfolio.webp",
-      views: "12.8K",
-      category: "Hair",
-    },
-    {
-      id: 4,
-      title: "Party Glow Transformation",
-      caption: "Sculpted contours and glossy berry lip for an evening celebration at DIFC.",
-      posterUrl: "/media/dramatic_party_makeup.webp",
-      views: "31.5K",
+      title: "Signature Glam Artistry",
+      caption: "",
+      posterUrl: "",
+      videoUrl: "/media/reels/reel-3.mp4",
+      views: "",
       category: "Makeup",
     },
     {
-      id: 5,
-      title: "Russian Gel Manicure Finish",
-      caption: "Flawless cuticle cleanup and high-shine blush neutral polish.",
-      posterUrl: "/media/nails_manicure_pedicure_hero.webp",
-      views: "9.6K",
-      category: "Nails",
+      id: 4,
+      title: "Evening Gown Radiance",
+      caption: "",
+      posterUrl: "",
+      videoUrl: "/media/reels/reel-4.mp4",
+      views: "",
+      category: "Glam",
     },
   ];
 
@@ -149,7 +156,16 @@ export async function getApiReels(): Promise<Reel[]> {
 
 // ─── 5. Gallery ─────────────────────────────────────────────────────────
 export async function getApiGallery(): Promise<PortfolioItem[]> {
-  return fetchWithFallback<PortfolioItem[]>("/gallery", getLocalPortfolio);
+  const items = await fetchWithFallback<PortfolioItem[]>("/gallery", getLocalPortfolio);
+  return (items || []).filter((item) => {
+    const text = `${item.title || ""} ${item.caption || ""} ${item.image || ""}`.toLowerCase();
+    return (
+      !text.includes("rowda") &&
+      !text.includes("sultan") &&
+      !text.includes("rora") &&
+      !text.includes("owner_rowda")
+    );
+  });
 }
 
 // ─── 6. Testimonials ────────────────────────────────────────────────────
@@ -200,7 +216,7 @@ export async function submitApiBooking(payload: BookingPayload): Promise<{
     );
     return {
       success: true,
-      whatsappLink: `https://wa.me/971505088827?text=${waText}`,
+      whatsappLink: `https://wa.me/971527605106?text=${waText}`,
     };
   }
 }

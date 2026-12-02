@@ -29,7 +29,7 @@ export async function getServiceBySlug(req: Request, res: Response) {
   try {
     const slug = String(req.params.slug);
     const service = await db.query.services.findFirst({
-      where: (s, { eq }) => eq(s.slug, slug),
+      where: eq(services.slug, slug),
     });
 
     if (!service) {

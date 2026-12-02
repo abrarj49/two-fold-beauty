@@ -19,7 +19,7 @@ function ThemeSwitcherContent() {
     document.documentElement.setAttribute("data-theme", active);
   }, [searchParams]);
 
-  const switchTheme = (theme: "rosewood" | "plum" | "olive") => {
+  const switchTheme = (theme: "rosewood" | "plum" | "pink") => {
     setCurrentTheme(theme);
     localStorage.setItem("tf_theme", theme);
     document.documentElement.setAttribute("data-theme", theme);
@@ -32,7 +32,7 @@ function ThemeSwitcherContent() {
       aria-label="Theme Preview Controls"
       className="fixed bottom-4 right-4 z-[9990] flex items-center gap-1.5 p-1.5 rounded-full bg-[var(--surface)] shadow-[0_8px_24px_rgba(0,0,0,0.14)] text-[11px] font-sans font-medium"
     >
-      <span className="text-[9px] uppercase tracking-wider text-[var(--ink-soft)] px-2 font-semibold">
+      <span className="text-[9px] uppercase tracking-wider text-black font-medium px-2 font-semibold">
         Theme
       </span>
       <button
@@ -56,14 +56,14 @@ function ThemeSwitcherContent() {
         Plum
       </button>
       <button
-        onClick={() => switchTheme("olive")}
+        onClick={() => switchTheme("pink")}
         className={`px-3 py-1 rounded-full transition-all ${
-          currentTheme === "olive"
+          currentTheme === "pink"
             ? "bg-[var(--primary)] text-[var(--primary-ink)] font-semibold shadow-sm"
             : "text-[var(--ink)] hover:bg-[var(--bg-soft)]"
         }`}
       >
-        Olive
+        Pink
       </button>
     </aside>
   );

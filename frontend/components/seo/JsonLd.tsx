@@ -9,13 +9,16 @@ interface BeautySalonSchemaProps {
   image?: string;
 }
 
+const DEFAULT_SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://adored-rosybrown-lapwing-52.hostingersite.com";
+
 export function BeautySalonJsonLd({
   name = "Two Fold Beauty Salon",
   description = "Luxury mobile beauty and wellness services delivered directly to your home or hotel suite across Dubai: couture bridal makeup, hair styling, intricate Arabic henna, manicures, pedicures, and bespoke facial treatments.",
-  url = "https://twofoldbeauty.ae",
-  telephone = "+971505088827",
+  url = DEFAULT_SITE_URL,
+  telephone = "+971527605106",
   priceRange = "AED 120 - 3000",
-  image = "https://twofoldbeauty.ae/media/hero_beauty_salon_woman_face.webp",
+  image = `${DEFAULT_SITE_URL}/media/hero_beauty_salon_woman_face.webp`,
 }: BeautySalonSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
@@ -27,7 +30,7 @@ export function BeautySalonJsonLd({
     telephone,
     priceRange,
     image,
-    logo: "https://twofoldbeauty.ae/brand/logo-primary.svg",
+    logo: `${DEFAULT_SITE_URL}/brand/logo-primary.svg`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Al Meydan Rd, Nad Al Sheba 1",
@@ -94,8 +97,8 @@ export function BeautySalonJsonLd({
       ],
     },
     sameAs: [
-      "https://www.instagram.com/twofoldbeauty.ae",
-      "https://wa.me/971505088827",
+      "https://www.instagram.com/hajraw",
+      "https://wa.me/971527605106",
     ],
   };
 
@@ -133,8 +136,8 @@ export function ServiceJsonLd({
     provider: {
       "@type": "BeautySalon",
       name: "Two Fold Beauty Salon",
-      url: "https://twofoldbeauty.ae",
-      telephone: "+971505088827",
+      url: DEFAULT_SITE_URL,
+      telephone: "+971527605106",
     },
     areaServed: {
       "@type": "City",

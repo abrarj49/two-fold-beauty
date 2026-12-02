@@ -20,7 +20,7 @@ export default function IntroStatement() {
       words,
       { color: "rgba(200, 164, 159, 0.35)" },
       {
-        color: "#4D0E13",
+        color: "#942548",
         stagger: 0.05,
         scrollTrigger: {
           trigger: textRef.current,
@@ -42,7 +42,7 @@ export default function IntroStatement() {
   return (
     <section
       ref={containerRef}
-      className="py-24 sm:py-36 px-6 sm:px-8 bg-[#FBF1EE] relative overflow-hidden"
+      className="py-14 sm:py-36 px-6 sm:px-8 bg-[#FBF1EE] relative overflow-hidden"
     >
       <div className="max-w-5xl mx-auto text-center">
         <SectionLabel text="The Two Fold Philosophy" alignment="center" />
@@ -67,7 +67,7 @@ export default function IntroStatement() {
         </p>
 
         {/* Small Supporting Detail / Seal */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-xs text-[#2A0A0D]/70 font-sans tracking-widest uppercase">
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-xs text-black font-medium font-sans tracking-widest uppercase">
           <span>Licensed by DED Dubai</span>
           <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A49F]" />
           <span>Hotel, Home & Suite Care</span>

@@ -32,7 +32,7 @@ export default function Preloader() {
             y: "-100%",
             transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] as const },
           }}
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#4D0E13] text-[#FBF1EE]"
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#942548] text-[#FBF1EE]"
         >
           {/* Animated TF Monogram */}
           <div className="relative w-28 h-28 mb-6">

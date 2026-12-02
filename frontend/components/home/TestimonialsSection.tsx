@@ -59,15 +59,15 @@ export default function TestimonialsSection() {
   };
 
   return (
-    <section className="py-24 sm:py-36 px-6 sm:px-8 bg-[#FBF1EE] border-t border-[#C8A49F]/20 relative overflow-hidden">
+    <section className="py-14 sm:py-36 px-6 sm:px-8 bg-[#FBF1EE] border-t border-[#C8A49F]/20 relative overflow-hidden">
       {/* Subtle Background Quote Mark Accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-5 text-[#4D0E13]">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-5 text-[#942548]">
         <Quote className="w-80 h-80" />
       </div>
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <SectionLabel text="Client Praise" alignment="center" />
-        <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#4D0E13] tracking-tight mb-16">
+        <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#942548] tracking-tight mb-16">
           Words of Appreciation
         </h2>
 
@@ -96,7 +96,7 @@ export default function TestimonialsSection() {
             ))}
           </div>
 
-          <h4 className="font-serif text-lg font-medium text-[#4D0E13]">
+          <h4 className="font-serif text-lg font-medium text-[#942548]">
             {current.name}
           </h4>
           <p className="text-xs uppercase tracking-widest text-[#C8A49F] font-sans mt-0.5">
@@ -109,7 +109,7 @@ export default function TestimonialsSection() {
           <button
             onClick={handlePrev}
             aria-label="Previous testimonial"
-            className="w-10 h-10 rounded-full border border-[#C8A49F]/40 flex items-center justify-center text-[#4D0E13] hover:bg-[#4D0E13] hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full border border-[#C8A49F]/40 flex items-center justify-center text-[#942548] hover:bg-[#942548] hover:text-white transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -122,7 +122,7 @@ export default function TestimonialsSection() {
                 aria-label={`Go to testimonial ${i + 1}`}
                 className={`transition-all duration-300 rounded-full ${
                   currentIndex === i
-                    ? "w-8 h-2 bg-[#4D0E13]"
+                    ? "w-8 h-2 bg-[#942548]"
                     : "w-2 h-2 bg-[#C8A49F]/50 hover:bg-[#C8A49F]"
                 }`}
               />
@@ -132,7 +132,7 @@ export default function TestimonialsSection() {
           <button
             onClick={handleNext}
             aria-label="Next testimonial"
-            className="w-10 h-10 rounded-full border border-[#C8A49F]/40 flex items-center justify-center text-[#4D0E13] hover:bg-[#4D0E13] hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full border border-[#C8A49F]/40 flex items-center justify-center text-[#942548] hover:bg-[#942548] hover:text-white transition-colors"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

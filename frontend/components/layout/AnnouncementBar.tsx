@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { BeautyTickerIcon } from "@/components/icons/SalonIcons";
 
 import pagesData from "@/data/pages.json";
 
@@ -27,8 +28,8 @@ export default function AnnouncementBar() {
   const tickerItems = [
     "Bridal makeup 20% off",
     "Home service across Dubai",
-    "Complimentary bridal trial",
-    "Book on WhatsApp",
+    "Free bridal trial session",
+    "Chat on WhatsApp",
   ];
 
   return (
@@ -48,7 +49,11 @@ export default function AnnouncementBar() {
                       <span className="font-medium tracking-wide">
                         {item}
                       </span>
-                      <span className="text-[var(--accent)] font-serif">✦</span>
+                      <BeautyTickerIcon
+                        index={idx}
+                        size={13}
+                        className="text-[var(--accent)] shrink-0"
+                      />
                     </span>
                   ))}
                 </div>
@@ -63,12 +68,12 @@ export default function AnnouncementBar() {
             href={announcement.link || "/book"}
             className="hidden sm:inline-block text-[11px] uppercase tracking-wider text-[var(--primary)] font-semibold hover:underline"
           >
-            Reserve Now →
+            Book Now →
           </Link>
           <button
             onClick={handleDismiss}
             aria-label="Dismiss Announcement"
-            className="text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors p-1"
+            className="text-black font-medium hover:text-[var(--ink)] transition-colors p-1"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18" />

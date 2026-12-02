@@ -24,7 +24,7 @@ export default function SectionLabel({
       />
       <span
         className={`text-[10px] sm:text-xs uppercase tracking-[0.3em] font-medium font-sans ${
-          light ? "text-[#C8A49F]" : "text-[#4D0E13]"
+          light ? "text-[#C8A49F]" : "text-[#942548]"
         }`}
       >
         {text}

@@ -2,12 +2,14 @@
   "brand": {
     "name": "Two Fold Beauty Salon",
     "tagline": "Luxury Home Beauty Services",
-    "owner": "Rowda Sultan",
-    "phone": "+971 50 508 8827",
-    "email": "TODO_CONTENT_NEW_EMAIL",
-    "whatsapp": "https://wa.me/TODO_CONTENT_NEW_PHONE",
-    "whatsappNumber": "TODO_CONTENT_NEW_PHONE",
-    "website": "https://TODO_CONTENT_NEW_DOMAIN",
+    "owner": "Farzana Maqbool Waheed Akhtar",
+    "tradeName": "TWOFOLD MAKEUP SERVICES",
+    "licenseNumber": "1654268",
+    "phone": "+971 52 760 5106",
+    "email": "farzanawaheed1984@gmail.com",
+    "whatsapp": "https://wa.me/971527605106",
+    "whatsappNumber": "+971 52 760 5106",
+    "website": "https://adored-rosybrown-lapwing-52.hostingersite.com",
     "workingHours": "7 Days a Week · 9:00 AM - 9:00 PM (Flexible for events)",
     "location": "Dubai, UAE",
     "serviceType": "Home Beauty Services (mobile, come to your home/hotel/venue)",
@@ -82,7 +84,7 @@
     "title": "Luxury Home Beauty Services in Dubai",
     "subtitle": "Pedicure & manicure, hair styling, waxing, facials, henna, kids services, and curated beauty packages delivered to your home with a premium, hotel-spa experience.",
     "ctaLabel": "Book on WhatsApp",
-    "ctaLink": "https://wa.me/TODO_CONTENT_NEW_PHONE?text=Hello%2C%20I%20would%20like%20to%20book%20a%20beauty%20service",
+    "ctaLink": "https://wa.me/971527605106?text=Hello%2C%20I%20would%20like%20to%20book%20a%20beauty%20service",
     "heroImage": "media/luxury_bridal_makeup_application_hero.webp"
   },
   "about": {
@@ -103,8 +105,8 @@
         "description": "Genuine love for beauty artistry and client satisfaction"
       }
     ],
-    "ownerImage": "media/owner_rowda_sultan_portrait.webp",
-    "interiorImage": "media/salon_ambiance_interior_shot.webp"
+    "ownerImage": "media/twofold_founder_portrait.webp",
+    "interiorImage": "media/luxury_salon_sanctuary.webp"
   },
   "categories": [
     {
@@ -1110,10 +1112,10 @@
     },
     {
       "id": "15",
-      "title": "Owner Portrait",
+      "title": "Couture Bridal Glow",
       "category": "Makeup",
-      "caption": "Signature beauty look on owner Rowda Sultan, showcasing refined makeup artistry and brand personality.",
-      "image": "media/owner_rowda_sultan_portrait.webp"
+      "caption": "Signature couture bridal artistry with sculpted contouring, radiant dewy skin, and bespoke lip shade.",
+      "image": "media/glamorous_bridal_makeup_portfolio.webp"
     },
     {
       "id": "16",
@@ -1154,7 +1156,7 @@
   "faqs": [
     {
       "question": "How do I book an appointment?",
-      "answer": "Booking is easy! You can book directly through WhatsApp by clicking any 'Book on WhatsApp' button on our website, call us at +971 50 508 8827, or email us at TODO_CONTENT_NEW_EMAIL. We recommend booking at least 2-3 weeks in advance for bridal services and 1 week for other services."
+      "answer": "Booking is easy! You can book directly through WhatsApp by clicking any 'Book on WhatsApp' button on our website, call us at +971 52 760 5106, or email us at farzanawaheed1984@gmail.com. We recommend booking at least 2-3 weeks in advance for bridal services and 1 week for other services."
     },
     {
       "question": "What is your cancellation policy?",
@@ -1239,23 +1241,23 @@
     "type": "BeautySalon",
     "name": "Two Fold Beauty Salon",
     "description": "Luxury home beauty services in Dubai including bridal and party makeup, manicure, pedicure, hair styling, henna, waxing, facials, kids services, and curated beauty packages.",
-    "telephone": "+TODO_CONTENT_NEW_PHONE",
-    "email": "TODO_CONTENT_NEW_EMAIL",
+    "telephone": "+971527605106",
+    "email": "farzanawaheed1984@gmail.com",
     "priceRange": "AED 200 - AED 3000",
-    "url": "https://TODO_CONTENT_NEW_DOMAIN"
+    "url": "https://adored-rosybrown-lapwing-52.hostingersite.com"
   },
   "sitemapUrls": [
-    "https://TODO_CONTENT_NEW_DOMAIN/",
-    "https://TODO_CONTENT_NEW_DOMAIN/services",
-    "https://TODO_CONTENT_NEW_DOMAIN/services/makeup",
-    "https://TODO_CONTENT_NEW_DOMAIN/services/hair",
-    "https://TODO_CONTENT_NEW_DOMAIN/services/henna",
-    "https://TODO_CONTENT_NEW_DOMAIN/portfolio",
-    "https://TODO_CONTENT_NEW_DOMAIN/about",
-    "https://TODO_CONTENT_NEW_DOMAIN/pricing",
-    "https://TODO_CONTENT_NEW_DOMAIN/faq",
-    "https://TODO_CONTENT_NEW_DOMAIN/contact",
-    "https://TODO_CONTENT_NEW_DOMAIN/terms",
-    "https://TODO_CONTENT_NEW_DOMAIN/privacy"
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/services",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/services/makeup",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/services/hair",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/services/henna",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/gallery",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/about",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/packages",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/blog",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/contact",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/terms",
+    "https://adored-rosybrown-lapwing-52.hostingersite.com/privacy"
   ]
 }

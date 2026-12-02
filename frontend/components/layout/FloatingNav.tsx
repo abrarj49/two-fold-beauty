@@ -125,11 +125,11 @@ export default function FloatingNav() {
                 className="flex items-center gap-2.5 group"
                 aria-label="Two Fold Beauty Salon Home"
               >
-                <div className="w-8 h-8 rounded-full bg-[#4D0E13] text-[#C8A49F] flex items-center justify-center font-serif text-sm font-semibold tracking-wider transition-transform duration-300 group-hover:scale-105 shadow-sm">
+                <div className="w-8 h-8 rounded-full bg-[#942548] text-[#C8A49F] flex items-center justify-center font-serif text-sm font-semibold tracking-wider transition-transform duration-300 group-hover:scale-105 shadow-sm">
                   TF
                 </div>
                 <div className="hidden sm:block">
-                  <span className="font-serif text-base tracking-wide text-[#4D0E13] block leading-none">
+                  <span className="font-serif text-base tracking-wide text-[#942548] block leading-none">
                     Two Fold
                   </span>
                   <span className="text-[8px] uppercase tracking-[0.25em] text-[#C8A49F] font-sans font-semibold block mt-0.5">
@@ -155,14 +155,14 @@ export default function FloatingNav() {
                           onClick={() => setMegaOpen(!megaOpen)}
                           className={`flex items-center gap-1 transition-colors ${
                             megaOpen || isActive
-                              ? "text-[#4D0E13] font-semibold"
-                              : "text-[#2A0A0D]/75 hover:text-[#4D0E13]"
+                              ? "text-[#942548] font-semibold"
+                              : "text-[#2A0A0D]/75 hover:text-[#942548]"
                           }`}
                         >
                           <span>{link.name}</span>
                           <ChevronDown
                             className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                              megaOpen ? "rotate-180 text-[#4D0E13]" : "text-[#C8A49F]"
+                              megaOpen ? "rotate-180 text-[#942548]" : "text-[#C8A49F]"
                             }`}
                           />
                         </button>
@@ -176,15 +176,15 @@ export default function FloatingNav() {
                       href={link.href}
                       className={`relative py-2 transition-colors ${
                         isActive
-                          ? "text-[#4D0E13] font-semibold"
-                          : "text-[#2A0A0D]/75 hover:text-[#4D0E13]"
+                          ? "text-[#942548] font-semibold"
+                          : "text-[#2A0A0D]/75 hover:text-[#942548]"
                       }`}
                     >
                       {link.name}
                       {isActive && (
                         <motion.span
                           layoutId="navIndicator"
-                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#4D0E13] rounded-full"
+                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#942548] rounded-full"
                         />
                       )}
                     </Link>
@@ -198,16 +198,16 @@ export default function FloatingNav() {
                 <Link
                   href="/book"
                   title="View Selected Treatments"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5E3DE] text-[#4D0E13] text-[11px] font-sans font-medium hover:bg-[#ebd5cf] transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5E3DE] text-[#942548] text-[11px] font-sans font-medium hover:bg-[#ebd5cf] transition-colors"
                 >
-                  <Heart className="w-3.5 h-3.5 text-[#4D0E13] fill-current/20" />
+                  <Heart className="w-3.5 h-3.5 text-[#942548] fill-current/20" />
                   <span>Selection (0)</span>
                 </Link>
 
                 {/* Primary Solid Wine Pill Button (NO OUTLINE) */}
                 <Link
                   href="/book"
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs font-sans uppercase tracking-[0.18em] font-medium shadow-md hover:bg-[#64151C] transition-all duration-300"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs font-sans uppercase tracking-[0.18em] font-medium shadow-md hover:bg-[#64151C] transition-all duration-300"
                 >
                   <span>Book Now</span>
                 </Link>
@@ -216,7 +216,7 @@ export default function FloatingNav() {
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                   aria-label="Toggle Navigation Menu"
-                  className="md:hidden p-2 rounded-full text-[#4D0E13] hover:bg-[#F5E3DE] transition-colors"
+                  className="md:hidden p-2 rounded-full text-[#942548] hover:bg-[#F5E3DE] transition-colors"
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
@@ -244,7 +244,7 @@ export default function FloatingNav() {
                         </span>
                         <Link
                           href="/services"
-                          className="text-[11px] font-sans text-[#4D0E13] font-medium hover:underline flex items-center gap-1"
+                          className="text-[11px] font-sans text-[#942548] font-medium hover:underline flex items-center gap-1"
                         >
                           <span>Explore All Treatments</span>
                           <ArrowRight className="w-3 h-3 text-[#C8A49F]" />
@@ -261,8 +261,8 @@ export default function FloatingNav() {
                               onMouseEnter={() => setActiveCategory(cat)}
                               className={`p-3 rounded-[4px] transition-all flex flex-col justify-between ${
                                 isHovered
-                                  ? "bg-[#F5E3DE] text-[#4D0E13]"
-                                  : "bg-transparent text-[#2A0A0D]/80 hover:bg-[#FBF1EE]"
+                                  ? "bg-[#F5E3DE] text-[#942548]"
+                                  : "bg-transparent text-black font-medium hover:bg-[#FBF1EE]"
                               }`}
                             >
                               <div className="flex items-center justify-between">
@@ -270,10 +270,10 @@ export default function FloatingNav() {
                                   {cat.name}
                                 </span>
                                 {isHovered && (
-                                  <ArrowRight className="w-3.5 h-3.5 text-[#4D0E13]" />
+                                  <ArrowRight className="w-3.5 h-3.5 text-[#942548]" />
                                 )}
                               </div>
-                              <span className="text-[10px] text-[#2A0A0D]/60 font-sans mt-0.5">
+                              <span className="text-[10px] text-black font-medium font-sans mt-0.5">
                                 {cat.priceFrom}
                               </span>
                             </Link>
@@ -325,7 +325,7 @@ export default function FloatingNav() {
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#4D0E13] text-[#C8A49F] flex items-center justify-center font-serif text-sm font-semibold">
+                <div className="w-8 h-8 rounded-full bg-[#942548] text-[#C8A49F] flex items-center justify-center font-serif text-sm font-semibold">
                   TF
                 </div>
                 <span className="font-serif text-lg tracking-wide text-white">
@@ -357,7 +357,7 @@ export default function FloatingNav() {
               <Link
                 href="/book"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center py-3.5 rounded-full bg-[#4D0E13] text-white text-xs uppercase tracking-widest font-semibold"
+                className="w-full flex items-center justify-center py-3.5 rounded-full bg-[#942548] text-white text-xs uppercase tracking-widest font-semibold"
               >
                 Reserve Appointment
               </Link>

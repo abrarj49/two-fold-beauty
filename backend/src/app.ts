@@ -1,37 +1,60 @@
 import express from "express";
 import cors from "cors";
+// @ts-ignore
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import rateLimit from "express-rate-limit";
+// @ts-ignore
+import { rateLimit } from "express-rate-limit";
 import path from "path";
 import { config } from "./config/index.js";
 import routes from "./routes/index.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import { initDatabase } from "./db/migrate.js";
+
+// Ensure tables exist on boot (both standalone and serverless)
+await initDatabase().catch((err) => {
+  console.warn("DB init warning:", err);
+});
 
 const app = express();
 
-// Security Headers
-app.use(
-  helmet({
-    crossOriginResourcePolicy: { policy: "cross-origin" },
-  })
-);
+// Security Headers (compatible across CJS & ESM runtimes)
+const helmetFn: any = typeof helmet === "function" ? helmet : (helmet as any)?.default;
+if (typeof helmetFn === "function") {
+  app.use(
+    helmetFn({
+      crossOriginResourcePolicy: { policy: "cross-origin" },
+    })
+  );
+}
 
 // CORS configuration
 app.use(
   cors({
-    origin: [config.clientOrigin, "http://localhost:3000", "http://127.0.0.1:3000"],
+    origin: [
+      config.clientOrigin,
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "https://adored-rosybrown-lapwing-52.hostingersite.com",
+      "https://planetary-brown-rhinoceros-15.hostingersite.com",
+      /\.hostingersite\.com$/,
+      "https://twofold-salon.vercel.app",
+      /\.vercel\.app$/,
+    ],
     credentials: true,
   })
 );
 
-// Rate Limiter for public APIs
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 mins
-  max: 300, // 300 requests per window
-  message: { success: false, error: "Too many requests, please try again later." },
-});
-app.use("/api/", apiLimiter);
+// Rate Limiter for public APIs (compatible across CJS & ESM runtimes)
+const rateLimitFn: any = typeof rateLimit === "function" ? rateLimit : (rateLimit as any)?.default;
+if (typeof rateLimitFn === "function") {
+  const apiLimiter = rateLimitFn({
+    windowMs: 15 * 60 * 1000, // 15 mins
+    max: 300, // 300 requests per window
+    message: { success: false, error: "Too many requests, please try again later." },
+  });
+  app.use("/api/", apiLimiter);
+}
 
 // Parsers
 app.use(express.json({ limit: "10mb" }));

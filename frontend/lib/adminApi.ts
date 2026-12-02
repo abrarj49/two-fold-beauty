@@ -1,7 +1,7 @@
 // Admin API client for Two Fold Beauty Salon Dashboard
 
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
+  process.env.NEXT_PUBLIC_API_URL || "https://planetary-brown-rhinoceros-15.hostingersite.com/api/v1";
 
 export function getAdminToken(): string | null {
   if (typeof window === "undefined") return null;

@@ -35,15 +35,20 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-[#FBF1EE] flex flex-col justify-center items-center px-6 py-12">
-      {/* Brand Monogram Header */}
-      <div className="text-center mb-8 space-y-3">
-        <div className="w-16 h-16 rounded-3xl bg-[#4D0E13] border border-[#C8A49F]/50 flex items-center justify-center mx-auto shadow-2xl font-serif text-2xl font-normal text-[#C8A49F]">
-          TF
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl text-[#4D0E13] tracking-tight">
-          Two Fold Beauty Salon
-        </h1>
-        <p className="text-xs uppercase tracking-[0.25em] text-[#C8A49F] font-sans font-semibold">
+      {/* Official Brand Logo Header */}
+      <div className="text-center mb-8 space-y-3 flex flex-col items-center">
+        <Link href="/" className="inline-block transition-opacity hover:opacity-80">
+          <Image
+            src="/brand/svg/wine/logo-stacked_wine.svg"
+            alt="Two Fold Beauty Salon"
+            width={160}
+            height={142}
+            unoptimized
+            priority
+            className="h-20 sm:h-24 w-auto object-contain mx-auto"
+          />
+        </Link>
+        <p className="text-[11px] uppercase tracking-[0.25em] text-[#C8A49F] font-sans font-semibold">
           Concierge & Management System
         </p>
       </div>
@@ -54,7 +59,7 @@ export default function AdminLoginPage() {
           <h2 className="font-serif text-2xl text-[#2A0A0D] font-light">
             Salon Staff Sign In
           </h2>
-          <p className="text-xs text-[#2A0A0D]/70 font-sans mt-1">
+          <p className="text-xs text-black font-medium font-sans mt-1">
             Access client bookings, update services, and manage media content.
           </p>
         </div>
@@ -68,7 +73,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-sans font-semibold block mb-1.5">
+            <label className="text-[11px] uppercase tracking-wider text-[#942548] font-sans font-semibold block mb-1.5">
               Email Address
             </label>
             <div className="relative">
@@ -78,14 +83,14 @@ export default function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@twofoldbeauty.ae"
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-xs text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-xs text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
               />
               <Mail className="w-4 h-4 text-[#C8A49F] absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <div>
-            <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-sans font-semibold block mb-1.5">
+            <label className="text-[11px] uppercase tracking-wider text-[#942548] font-sans font-semibold block mb-1.5">
               Password
             </label>
             <div className="relative">
@@ -95,7 +100,7 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-xs text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-xs text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
               />
               <Lock className="w-4 h-4 text-[#C8A49F] absolute left-3.5 top-3.5" />
             </div>
@@ -105,7 +110,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs uppercase tracking-[0.2em] font-medium shadow-xl hover:bg-[#64151C] transition-all disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs uppercase tracking-[0.2em] font-medium shadow-xl hover:bg-[#64151C] transition-all disabled:opacity-50"
             >
               <span>{loading ? "Authenticating..." : "Open Concierge"}</span>
               <ArrowRight className="w-4 h-4" />
@@ -113,12 +118,12 @@ export default function AdminLoginPage() {
           </div>
         </form>
 
-        <div className="pt-4 border-t border-[#C8A49F]/20 flex items-center justify-between text-[11px] text-[#2A0A0D]/60 font-sans">
+        <div className="pt-4 border-t border-[#C8A49F]/20 flex items-center justify-between text-[11px] text-black font-medium font-sans">
           <span className="flex items-center gap-1">
             <ShieldCheck className="w-3.5 h-3.5 text-[#C8A49F]" />
             Dubai Encrypted Session
           </span>
-          <Link href="/" className="hover:text-[#4D0E13] underline">
+          <Link href="/" className="hover:text-[#942548] underline">
             Return to public site
           </Link>
         </div>

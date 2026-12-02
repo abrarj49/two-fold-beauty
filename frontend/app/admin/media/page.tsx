@@ -16,10 +16,11 @@ import {
   adminUploadFiles,
   adminDeleteMedia,
 } from "@/lib/adminApi";
+import { toMediaUrl } from "@/lib/media";
 
 // Pre-seeded brand media library from Rora scraping
+// Pre-seeded brand media library
 const defaultAssets = [
-  { id: "hero-1", name: "hero_beauty_salon_woman_face.webp", url: "/media/hero_beauty_salon_woman_face.webp", sizeKB: 145 },
   { id: "bridal-1", name: "luxury_bridal_makeup_application_hero.webp", url: "/media/luxury_bridal_makeup_application_hero.webp", sizeKB: 69 },
   { id: "bridal-2", name: "glamorous_bridal_makeup_portfolio.webp", url: "/media/glamorous_bridal_makeup_portfolio.webp", sizeKB: 88 },
   { id: "henna-1", name: "arabic_bridal_henna_design.webp", url: "/media/arabic_bridal_henna_design.webp", sizeKB: 92 },
@@ -103,17 +104,17 @@ export default function AdminMediaPage() {
       {/* ─── Header ─── */}
       <div className="bg-[#FFF9F6] p-6 rounded-3xl border border-[#C8A49F]/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl text-[#4D0E13]">
+          <h2 className="font-serif text-2xl text-[#942548]">
             Salon Media Library ({allAssets.length} assets)
           </h2>
-          <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+          <p className="text-xs text-black font-medium font-sans mt-0.5">
             Upload high-resolution photography, copy asset URLs, and attach them to services or stories
           </p>
         </div>
 
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
         >
           <UploadCloud className="w-4 h-4" />
           <span>Upload Image Files</span>
@@ -135,7 +136,7 @@ export default function AdminMediaPage() {
         onClick={() => fileInputRef.current?.click()}
         className={`p-10 border-2 border-dashed rounded-3xl text-center cursor-pointer transition-all ${
           dragActive
-            ? "border-[#4D0E13] bg-[#FBF1EE]"
+            ? "border-[#942548] bg-[#FBF1EE]"
             : "border-[#C8A49F]/50 bg-[#FFF9F6] hover:bg-[#FBF1EE]/60"
         }`}
       >
@@ -148,14 +149,14 @@ export default function AdminMediaPage() {
           onChange={(e) => handleFiles(e.target.files)}
         />
 
-        <div className="w-14 h-14 rounded-full bg-[#FBF1EE] border border-[#C8A49F]/40 flex items-center justify-center mx-auto text-[#4D0E13] mb-3">
+        <div className="w-14 h-14 rounded-full bg-[#FBF1EE] border border-[#C8A49F]/40 flex items-center justify-center mx-auto text-[#942548] mb-3">
           <UploadCloud className="w-7 h-7" />
         </div>
 
-        <h4 className="font-serif text-lg text-[#4D0E13]">
+        <h4 className="font-serif text-lg text-[#942548]">
           {loading ? "Uploading files to Two Fold storage..." : "Drag & drop photos or reels here"}
         </h4>
-        <p className="text-xs text-[#2A0A0D]/60 font-sans mt-1">
+        <p className="text-xs text-black font-medium font-sans mt-1">
           Supports WebP, JPEG, PNG, MP4 up to 25MB per file
         </p>
       </div>
@@ -169,7 +170,7 @@ export default function AdminMediaPage() {
           >
             <div className="relative aspect-square bg-black/5 overflow-hidden">
               <Image
-                src={asset.url}
+                src={toMediaUrl(asset.url)}
                 alt={asset.name}
                 fill
                 sizes="(max-width: 640px) 50vw, 20vw"
@@ -195,7 +196,7 @@ export default function AdminMediaPage() {
                   className={`inline-flex items-center gap-1 text-[10px] uppercase font-sans font-semibold px-2 py-1 rounded transition-colors ${
                     copiedUrl === asset.url
                       ? "bg-emerald-100 text-emerald-800"
-                      : "bg-[#FBF1EE] text-[#4D0E13] hover:bg-[#C8A49F]/30"
+                      : "bg-[#FBF1EE] text-[#942548] hover:bg-[#C8A49F]/30"
                   }`}
                 >
                   {copiedUrl === asset.url ? (

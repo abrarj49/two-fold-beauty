@@ -88,7 +88,7 @@ export default function CustomCursor() {
             scale: isHovered ? 0 : 1,
           }}
           transition={{ type: "spring", stiffness: 600, damping: 40 }}
-          className="w-1.5 h-1.5 rounded-full bg-[#4D0E13]"
+          className="w-1.5 h-1.5 rounded-full bg-[#942548]"
         />
       )}
     </div>

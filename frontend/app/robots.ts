@@ -1,5 +1,8 @@
 import { MetadataRoute } from "next";
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://adored-rosybrown-lapwing-52.hostingersite.com";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -9,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/admin/*", "/api/*"],
       },
     ],
-    sitemap: "https://twofoldbeauty.ae/sitemap.xml",
+    sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }
 

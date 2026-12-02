@@ -73,7 +73,7 @@ export default function HeroSection() {
         />
         {/* Editorial Gradients & Tint (never pure black, burgundy tinted) */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#2A0A0D] via-[#2A0A0D]/50 to-[#2A0A0D]/70" />
-        <div className="absolute inset-0 bg-[#4D0E13]/25 mix-blend-color" />
+        <div className="absolute inset-0 bg-[#942548]/25 mix-blend-color" />
       </div>
 
       {/* Main Content Container */}
@@ -135,7 +135,7 @@ export default function HeroSection() {
           </Button>
 
           <Button
-            href="https://wa.me/971505088827?text=Hello%20Two%20Fold%2C%20I%20would%20like%20to%20book%20a%20home%20beauty%20service"
+            href="https://wa.me/971527605106?text=Hello%20Two%20Fold%2C%20I%20would%20like%20to%20book%20a%20home%20beauty%20service"
             variant="outline"
             size="lg"
             className="!text-[#FFF9F6] !border-white/30 hover:!bg-white/10"
@@ -168,11 +168,11 @@ export default function HeroSection() {
               <div className="text-left">
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 text-[#B88A6A]" />
-                  <span className="text-[9px] uppercase tracking-[0.2em] text-[#4D0E13]/70 font-semibold font-sans">
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-[#942548]/70 font-semibold font-sans">
                     {currentChip.category}
                   </span>
                 </div>
-                <h4 className="font-serif text-sm font-medium text-[#2A0A0D] leading-tight mt-0.5 group-hover:text-[#4D0E13] transition-colors">
+                <h4 className="font-serif text-sm font-medium text-[#2A0A0D] leading-tight mt-0.5 group-hover:text-[#942548] transition-colors">
                   {currentChip.name}
                 </h4>
                 <p className="text-[11px] text-[#C8A49F] font-sans font-medium mt-0.5">

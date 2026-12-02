@@ -23,14 +23,14 @@ const steps = [
 
 export default function ProcessSteps() {
   return (
-    <section className="py-24 sm:py-36 px-6 sm:px-8 bg-[#FBF1EE] relative overflow-hidden">
+    <section className="py-14 sm:py-36 px-6 sm:px-8 bg-[#FBF1EE] relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-16 sm:mb-24">
           <SectionLabel text="The Ritual Experience" alignment="left" />
-          <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#4D0E13] tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#942548] tracking-tight">
             Seamless Elegance, Delivered
           </h2>
-          <p className="text-xs sm:text-sm text-[#2A0A0D]/70 font-sans mt-4 leading-relaxed">
+          <p className="text-xs sm:text-sm text-black font-medium font-sans mt-4 leading-relaxed">
             From the initial consultation to the final set-spray touch, our mobile beauty experience is designed for uninterrupted serenity.
           </p>
         </div>
@@ -55,7 +55,7 @@ export default function ProcessSteps() {
                 <span className="h-[1px] flex-grow bg-[#C8A49F]/30" />
               </div>
 
-              <h3 className="font-serif text-2xl font-normal text-[#4D0E13] mb-3">
+              <h3 className="font-serif text-2xl font-normal text-[#942548] mb-3">
                 {step.title}
               </h3>
               <p className="text-xs sm:text-sm text-[#2A0A0D]/75 font-sans leading-relaxed font-light">

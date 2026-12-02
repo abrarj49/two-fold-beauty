@@ -23,6 +23,8 @@ import {
   adminUpdateService,
   adminDeleteService,
 } from "@/lib/adminApi";
+import { toMediaUrl } from "@/lib/media";
+import DirectImageUploader from "@/components/admin/DirectImageUploader";
 
 export default function AdminServicesPage() {
   const [services, setServices] = useState<any[]>([]);
@@ -163,17 +165,17 @@ export default function AdminServicesPage() {
       {/* ─── Top Controls ─── */}
       <div className="bg-[#FFF9F6] p-6 rounded-3xl border border-[#C8A49F]/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl text-[#4D0E13]">
+          <h2 className="font-serif text-2xl text-[#942548]">
             Treatment & Service Catalog ({services.length})
           </h2>
-          <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+          <p className="text-xs text-black font-medium font-sans mt-0.5">
             Add new treatments, modify durations, or adjust AED prices instantly
           </p>
         </div>
 
         <button
           onClick={openNewModal}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Service</span>
@@ -188,8 +190,8 @@ export default function AdminServicesPage() {
             onClick={() => setSelectedCat("ALL")}
             className={`px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all shrink-0 ${
               selectedCat === "ALL"
-                ? "bg-[#4D0E13] text-white font-medium shadow-sm"
-                : "bg-[#FFF9F6] text-[#2A0A0D]/70 border border-[#C8A49F]/30 hover:bg-[#FBF1EE]"
+                ? "bg-[#942548] text-white font-medium shadow-sm"
+                : "bg-[#FFF9F6] text-black font-medium border border-[#C8A49F]/30 hover:bg-[#FBF1EE]"
             }`}
           >
             All Categories ({services.length})
@@ -200,8 +202,8 @@ export default function AdminServicesPage() {
               onClick={() => setSelectedCat(c.slug)}
               className={`px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all shrink-0 ${
                 selectedCat === c.slug
-                  ? "bg-[#4D0E13] text-white font-medium shadow-sm"
-                  : "bg-[#FFF9F6] text-[#2A0A0D]/70 border border-[#C8A49F]/30 hover:bg-[#FBF1EE]"
+                  ? "bg-[#942548] text-white font-medium shadow-sm"
+                  : "bg-[#FFF9F6] text-black font-medium border border-[#C8A49F]/30 hover:bg-[#FBF1EE]"
               }`}
             >
               {c.name}
@@ -216,7 +218,7 @@ export default function AdminServicesPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search treatments..."
-            className="w-full pl-9 pr-4 py-2 rounded-full bg-[#FFF9F6] border border-[#C8A49F]/30 text-xs text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+            className="w-full pl-9 pr-4 py-2 rounded-full bg-[#FFF9F6] border border-[#C8A49F]/30 text-xs text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
           />
           <Search className="w-3.5 h-3.5 text-[#C8A49F] absolute left-3.5 top-3" />
         </div>
@@ -225,18 +227,18 @@ export default function AdminServicesPage() {
       {/* ─── Services Table ─── */}
       <div className="bg-[#FFF9F6] rounded-3xl border border-[#C8A49F]/30 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="p-16 text-center text-xs font-sans text-[#4D0E13]">
+          <div className="p-16 text-center text-xs font-sans text-[#942548]">
             Loading treatment catalog...
           </div>
         ) : filtered.length === 0 ? (
-          <div className="p-16 text-center text-xs font-sans text-[#2A0A0D]/60">
+          <div className="p-16 text-center text-xs font-sans text-black font-medium">
             No services found matching your criteria.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs font-sans">
               <thead>
-                <tr className="border-b border-[#C8A49F]/20 bg-[#FBF1EE]/60 text-[#4D0E13] uppercase tracking-wider text-[10px]">
+                <tr className="border-b border-[#C8A49F]/20 bg-[#FBF1EE]/60 text-[#942548] uppercase tracking-wider text-[10px]">
                   <th className="py-3 px-6">Service</th>
                   <th className="py-3 px-6">Category</th>
                   <th className="py-3 px-6">Duration</th>
@@ -247,12 +249,7 @@ export default function AdminServicesPage() {
               </thead>
               <tbody className="divide-y divide-[#C8A49F]/15">
                 {filtered.map((s) => {
-                  const imageSrc =
-                    s.images && s.images[0]
-                      ? s.images[0].startsWith("/")
-                        ? s.images[0]
-                        : `/${s.images[0]}`
-                      : "/media/makeup_service_close_up_shot.webp";
+                  const imageSrc = toMediaUrl(s.images?.[0] || "/media/makeup_service_close_up_shot.webp");
 
                   return (
                     <tr key={s.id} className="hover:bg-[#FBF1EE]/40 transition-colors">
@@ -270,12 +267,12 @@ export default function AdminServicesPage() {
                             <div className="font-medium text-[#2A0A0D] flex items-center gap-2">
                               <span>{s.name}</span>
                               {s.badge && (
-                                <span className="text-[9px] uppercase px-2 py-0.5 rounded-full bg-[#4D0E13] text-[#C8A49F] font-semibold">
+                                <span className="text-[9px] uppercase px-2 py-0.5 rounded-full bg-[#942548] text-[#C8A49F] font-semibold">
                                   {s.badge}
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-[#2A0A0D]/60 truncate max-w-xs font-normal">
+                            <div className="text-[11px] text-black font-medium truncate max-w-xs font-normal">
                               {s.shortDescription || "No short description"}
                             </div>
                           </div>
@@ -283,12 +280,12 @@ export default function AdminServicesPage() {
                       </td>
 
                       <td className="py-4 px-6">
-                        <span className="px-2.5 py-1 rounded-full bg-[#FBF1EE] text-[#4D0E13] font-medium text-[11px] border border-[#C8A49F]/30 uppercase tracking-wider">
+                        <span className="px-2.5 py-1 rounded-full bg-[#FBF1EE] text-[#942548] font-medium text-[11px] border border-[#C8A49F]/30 uppercase tracking-wider">
                           {s.categorySlug}
                         </span>
                       </td>
 
-                      <td className="py-4 px-6 text-[#2A0A0D]/70">
+                      <td className="py-4 px-6 text-black font-medium">
                         <span className="flex items-center gap-1">
                           <Clock className="w-3 h-3 text-[#C8A49F]" />
                           {s.duration || "60 mins"}
@@ -303,12 +300,12 @@ export default function AdminServicesPage() {
                               type="number"
                               value={inlinePriceVal}
                               onChange={(e) => setInlinePriceVal(Number(e.target.value))}
-                              className="w-20 px-2 py-1 bg-white border border-[#4D0E13] rounded text-xs font-bold text-[#4D0E13]"
+                              className="w-20 px-2 py-1 bg-white border border-[#942548] rounded text-xs font-bold text-[#942548]"
                               autoFocus
                             />
                             <button
                               onClick={() => saveInlinePrice(s)}
-                              className="p-1 rounded bg-[#4D0E13] text-white hover:bg-[#64151C]"
+                              className="p-1 rounded bg-[#942548] text-white hover:bg-[#64151C]"
                               title="Save Price"
                             >
                               <Check className="w-3 h-3" />
@@ -330,7 +327,7 @@ export default function AdminServicesPage() {
                             className="group cursor-pointer flex items-baseline gap-1"
                             title="Click to edit price instantly"
                           >
-                            <span className="font-serif text-base font-semibold text-[#4D0E13]">
+                            <span className="font-serif text-base font-semibold text-[#942548]">
                               AED {s.priceFrom || 0}
                             </span>
                             <span className="text-[10px] text-[#C8A49F] group-hover:underline">
@@ -356,7 +353,7 @@ export default function AdminServicesPage() {
                         <button
                           onClick={() => openEditModal(s)}
                           title="Edit Service"
-                          className="p-1.5 rounded-lg bg-[#FBF1EE] hover:bg-[#C8A49F]/30 text-[#4D0E13] transition-colors"
+                          className="p-1.5 rounded-lg bg-[#FBF1EE] hover:bg-[#C8A49F]/30 text-[#942548] transition-colors"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
@@ -377,32 +374,36 @@ export default function AdminServicesPage() {
         )}
       </div>
 
-      {/* ─── Create / Edit Modal (Under 2 Minutes) ─── */}
+      {/* ─── Create / Edit Modal (Screen-fitted with sticky header & footer) ─── */}
       {isModalOpen && (
         <div
           onClick={() => setIsModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-2xl w-full bg-[#FFF9F6] rounded-3xl p-8 border border-[#C8A49F]/40 shadow-2xl my-8 space-y-6"
+            className="relative max-w-2xl w-full bg-[#FFF9F6] rounded-2xl border border-[#C8A49F]/40 shadow-2xl flex flex-col max-h-[90vh] my-auto overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b pb-4 border-[#C8A49F]/20">
-              <h3 className="font-serif text-2xl text-[#4D0E13]">
+            {/* Sticky Header */}
+            <div className="px-6 py-4.5 border-b border-[#C8A49F]/20 flex items-center justify-between shrink-0 bg-[#FFF9F6]">
+              <h3 className="font-serif text-2xl text-[#942548]">
                 {editingId ? "Edit Treatment" : "Add New Treatment"}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-[#FBF1EE] hover:bg-[#C8A49F]/30 flex items-center justify-center text-[#4D0E13]"
+                className="w-8 h-8 rounded-full bg-[#FBF1EE] hover:bg-[#C8A49F]/30 flex items-center justify-center text-[#942548] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4 text-xs font-sans">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form onSubmit={handleSave} className="flex-1 flex flex-col overflow-hidden">
+              {/* Scrollable Body */}
+              <div className="p-6 overflow-y-auto space-y-4 text-xs font-sans flex-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                     Service Name *
                   </label>
                   <input
@@ -421,12 +422,12 @@ export default function AdminServicesPage() {
                       });
                     }}
                     placeholder="e.g. Royal Glow Facial"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                     Slug (Auto-generated) *
                   </label>
                   <input
@@ -434,20 +435,20 @@ export default function AdminServicesPage() {
                     required
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                     Category *
                   </label>
                   <select
                     value={form.categorySlug}
                     onChange={(e) => setForm({ ...form, categorySlug: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                   >
                     {categories.map((c) => (
                       <option key={c.slug} value={c.slug}>
@@ -458,7 +459,7 @@ export default function AdminServicesPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                     Starting Price (AED) *
                   </label>
                   <input
@@ -466,12 +467,12 @@ export default function AdminServicesPage() {
                     required
                     value={form.priceFrom}
                     onChange={(e) => setForm({ ...form, priceFrom: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                     Duration
                   </label>
                   <input
@@ -479,13 +480,13 @@ export default function AdminServicesPage() {
                     value={form.duration}
                     onChange={(e) => setForm({ ...form, duration: e.target.value })}
                     placeholder="e.g. 60 mins"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+                <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                   Short Editorial Description
                 </label>
                 <textarea
@@ -493,12 +494,12 @@ export default function AdminServicesPage() {
                   value={form.shortDescription}
                   onChange={(e) => setForm({ ...form, shortDescription: e.target.value })}
                   placeholder="Bespoke luxury service summary for card preview..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+                <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                   Feature Highlights (comma separated)
                 </label>
                 <input
@@ -506,36 +507,31 @@ export default function AdminServicesPage() {
                   value={form.features}
                   onChange={(e) => setForm({ ...form, features: e.target.value })}
                   placeholder="Complimentary trial session, Long-wear waterproof seal, Private artist arrival"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                    Photo URL / Media Path
-                  </label>
-                  <input
-                    type="text"
-                    value={form.image}
-                    onChange={(e) => setForm({ ...form, image: e.target.value })}
-                    placeholder="/media/hero_beauty_salon_woman_face.webp"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                  />
-                </div>
+              <div>
+                <DirectImageUploader
+                  label="Treatment Photograph"
+                  value={form.image}
+                  onChange={(url) => setForm({ ...form, image: url })}
+                  aspectRatio="landscape"
+                  helperText="Select or drag a treatment showcase image from your device."
+                />
+              </div>
 
-                <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                    Optional Badge
-                  </label>
-                  <input
-                    type="text"
-                    value={form.badge}
-                    onChange={(e) => setForm({ ...form, badge: e.target.value })}
-                    placeholder="e.g. Most Requested, Signature"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                  />
-                </div>
+              <div>
+                <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                  Optional Badge
+                </label>
+                <input
+                  type="text"
+                  value={form.badge}
+                  onChange={(e) => setForm({ ...form, badge: e.target.value })}
+                  placeholder="e.g. Most Requested, Signature"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
+                />
               </div>
 
               <div className="pt-2 flex items-center gap-3">
@@ -544,24 +540,26 @@ export default function AdminServicesPage() {
                   id="isActive"
                   checked={form.isActive}
                   onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-                  className="w-4 h-4 rounded text-[#4D0E13] focus:ring-[#4D0E13]"
+                  className="w-4 h-4 rounded text-[#942548] focus:ring-[#942548]"
                 />
                 <label htmlFor="isActive" className="text-xs text-[#2A0A0D] font-medium cursor-pointer">
                   Display this treatment publicly on the website
                 </label>
+                </div>
               </div>
 
-              <div className="pt-4 border-t border-[#C8A49F]/20 flex items-center justify-end gap-3">
+              {/* Sticky Footer */}
+              <div className="px-6 py-4 border-t border-[#C8A49F]/20 flex items-center justify-end gap-3 shrink-0 bg-[#FFF9F6]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-full border border-[#C8A49F]/50 text-[#4D0E13] hover:bg-[#FBF1EE] transition-colors"
+                  className="px-5 py-2.5 rounded-full border border-[#C8A49F]/50 text-[#942548] hover:bg-[#FBF1EE] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] font-medium hover:bg-[#64151C] transition-colors shadow-sm"
+                  className="px-6 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] font-medium hover:bg-[#64151C] transition-colors shadow-sm"
                 >
                   {editingId ? "Save Changes" : "Publish Treatment"}
                 </button>

@@ -71,7 +71,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       />
 
       {/* Breadcrumb Navigation */}
-      <div className="max-w-[var(--max-w)] mx-auto px-6 sm:px-10 mb-8 pt-4 text-xs font-sans text-[var(--ink-soft)] flex items-center gap-2">
+      <div className="max-w-[var(--max-w)] mx-auto px-6 sm:px-10 mb-8 pt-4 text-xs font-sans text-black font-medium flex items-center gap-2">
         <Link href="/" className="hover:text-[var(--primary)] transition-colors">
           Home
         </Link>
@@ -153,7 +153,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-[var(--ink-soft)] font-sans">
+                <div className="flex items-center gap-2 text-xs text-black font-medium font-sans">
                   <Clock className="w-4 h-4 text-[var(--accent)]" />
                   <span>Private Mobile Care in Dubai</span>
                 </div>
@@ -165,7 +165,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <h3 className="font-serif text-xl font-medium text-[var(--primary)]">
                 About the Treatment
               </h3>
-              <p className="text-xs sm:text-sm text-[var(--ink-soft)] font-sans leading-relaxed font-light">
+              <p className="text-xs sm:text-sm text-black font-medium font-sans leading-relaxed font-light">
                 {service.description}
               </p>
             </div>
@@ -196,7 +196,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <ShieldCheck className="w-5 h-5 text-[var(--accent)]" />
                 <span>The Two Fold Quality Standard</span>
               </div>
-              <p className="text-xs text-[var(--ink-soft)] font-sans leading-relaxed font-light">
+              <p className="text-xs text-black font-medium font-sans leading-relaxed font-light">
                 Hospital-grade sanitized brushes, single-use disposables where applicable, and authentic international cosmetic formulations.
               </p>
             </div>
@@ -212,7 +212,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               </Link>
 
               <Link
-                href={`https://wa.me/971505088827?text=${encodeURIComponent(
+                href={`https://wa.me/971527605106?text=${encodeURIComponent(
                   `Hello Two Fold Beauty, I would like to inquire about ${service.name}.`
                 )}`}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[var(--bg-soft)] text-[var(--primary)] text-xs uppercase tracking-widest font-semibold hover:bg-[var(--accent)]/20 transition-all"
@@ -247,7 +247,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <h3 className="font-serif text-xl font-normal text-[var(--primary)] transition-colors">
                   {item.name}
                 </h3>
-                <p className="text-xs text-[var(--ink-soft)] font-sans mt-2 line-clamp-2 font-light">
+                <p className="text-xs text-black font-medium font-sans mt-2 line-clamp-2 font-light">
                   {item.shortDescription}
                 </p>
                 <div className="mt-4 flex items-center justify-between text-xs font-sans pt-2">

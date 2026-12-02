@@ -1,195 +1,233 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  IconArrowRight,
-  IconWhatsApp,
-  IconInstagram,
-  IconMail,
-  IconPhone,
-} from "@/components/icons/SalonIcons";
+import { usePathname } from "next/navigation";
+import { ArrowUp, ArrowRight, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { IconWhatsApp } from "@/components/icons/SalonIcons";
 
 export default function Footer() {
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  const pathname = usePathname();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 600);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // Never render customer footer on admin routes
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const services = [
+    { name: "Bridal Couture Makeup", href: "/services/makeup" },
+    { name: "Hollywood Waves & Updos", href: "/services/hair" },
+    { name: "Organic Dark-Stain Henna", href: "/services/henna" },
+    { name: "Russian Gel Manicure", href: "/services/manicure-pedicure" },
+    { name: "Hydra-Glow Facial Care", href: "/services/facial" },
+    { name: "Silk Waxing & Threading", href: "/services/waxing-threading" },
+  ];
+
+  const quickLinks = [
+    { name: "Home", href: "/" },
+    { name: "About Us", href: "/about" },
+    { name: "Packages", href: "/packages" },
+    { name: "Gallery", href: "/gallery" },
+    { name: "Journal", href: "/blog" },
+    { name: "Book Appointment", href: "/book" },
+    { name: "Contact Desk", href: "/contact" },
+  ];
+
   return (
-    <footer className="relative bg-[var(--bg)] pt-28 pb-12 overflow-hidden">
-      {/* ─── Background Grayscale Blurred Salon Photo (Omila Reference) ─── */}
-      <div className="absolute inset-0 pointer-events-none opacity-20 filter grayscale blur-sm overflow-hidden">
-        <Image
-          src="/media/salon_ambiance_interior_shot.webp"
-          alt="Two Fold Beauty Salon Atmosphere"
-          fill
-          className="object-cover"
-          loading="lazy"
-        />
-      </div>
+    <footer className="relative bg-[#942548] text-white pt-14 pb-8 overflow-hidden">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10">
 
-      <div className="max-w-[var(--max-w)] mx-auto px-6 sm:px-10 relative z-10">
-        {/* ─── Giant Signature Script Word Overlapping Top Edge of Footer Card ─── */}
-        <div className="relative w-full flex items-center justify-center -mb-8 sm:-mb-14 select-none pointer-events-none z-20">
-          <span className="font-script text-[clamp(4.5rem,14vw,11rem)] text-[var(--accent-2)]/85 leading-none filter drop-shadow-md">
-            Beauty Salon
-          </span>
+        {/* ─── Clean Header: Script Name ─── */}
+        <div className="text-center max-w-2xl mx-auto pb-8 mb-10 border-b border-white/15">
+          <h2 className="font-script text-[clamp(3.8rem,9vw,6rem)] text-white leading-none drop-shadow-md select-none">
+            Two Fold Beauty
+          </h2>
         </div>
 
-        {/* ─── Floating Footer Card: 4px Radius, NO Border (Omila Reference 7&8) ─── */}
-        <div className="rounded-[4px] bg-[var(--footer-bg)] text-[var(--footer-ink)] p-8 sm:p-14 shadow-[0_24px_60px_rgba(0,0,0,0.14)] relative z-10 border-0">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Col 1: Contact & Working Hours (4 cols) */}
-            <div className="md:col-span-4 space-y-4">
-              <span className="text-[10px] uppercase tracking-[0.26em] text-[var(--accent)] font-sans font-semibold block">
-                ATELIER CONCIERGE
-              </span>
-              <h4 className="font-serif text-2xl font-light text-[var(--footer-ink)]">
-                Direct Mobile Booking
-              </h4>
-              <p className="text-xs text-[var(--footer-ink)]/75 font-sans leading-relaxed">
-                Operating 7 days a week delivering bespoke private sessions to suites, villas, and residences across Dubai.
-              </p>
+        {/* ─── Clean 4-Column Layout (Spacious, Zero Clutter) ─── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/15">
 
-              <div className="space-y-2 pt-2 text-xs font-sans">
-                <div className="flex items-center gap-2.5 text-[var(--footer-ink)]/90">
-                  <IconPhone size={15} className="text-[var(--accent)]" />
-                  <span>+971 50 508 8827</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-[var(--footer-ink)]/90">
-                  <IconMail size={15} className="text-[var(--accent)]" />
-                  <span>concierge@twofoldbeauty.ae</span>
-                </div>
-              </div>
-            </div>
+          {/* Column 1: Brand (4 cols) */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link href="/" aria-label="Two Fold Beauty Salon" className="inline-block">
+              <Image
+                src="/brand/svg/white/logo-horizontal_white.svg"
+                alt="Two Fold Beauty Salon"
+                width={260}
+                height={70}
+                unoptimized
+                className="h-14 sm:h-16 w-auto object-contain hover:opacity-95 transition-opacity"
+              />
+            </Link>
 
-            {/* Col 2: Brand, Blurb & Social Filled Circles (4 cols) */}
-            <div className="md:col-span-4 space-y-4 text-center md:border-x md:border-[var(--footer-ink)]/10 md:px-6">
-              <div className="w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--accent)] flex items-center justify-center font-serif text-base font-semibold mx-auto shadow-sm">
-                TF
-              </div>
-              <h3 className="font-serif text-2xl font-light tracking-wide text-[var(--footer-ink)]">
-                Two Fold Beauty Salon
-              </h3>
-              <p className="text-xs text-[var(--footer-ink)]/70 font-sans leading-relaxed max-w-xs mx-auto">
-                Bespoke parlour artistry folded into your personal sanctuary. Paris-grade cosmetics, organic henna, and couture hair.
-              </p>
+            <p className="text-sm font-sans text-white/95 leading-relaxed font-medium max-w-xs">
+              Mobile beauty salon bringing top stylists and bridal makeup artists directly to your door in Dubai.
+            </p>
 
-              {/* Social Circles (Filled, NO OUTLINES) */}
-              <div className="flex items-center justify-center gap-3 pt-2">
+            {/* Social Icons */}
+            <div className="flex items-center gap-2 pt-2">
+              {[
+                {
+                  name: "Instagram",
+                  href: "https://www.instagram.com/hajraw",
+                  icon: (
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                  ),
+                },
+                {
+                  name: "WhatsApp",
+                  href: "https://wa.me/971527605106",
+                  icon: (
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                    </svg>
+                  ),
+                },
+                {
+                  name: "TikTok",
+                  href: "https://tiktok.com/@twofoldbeauty",
+                  icon: (
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .59.043.87.128V9.4a6.33 6.33 0 0 0-.87-.06 6.34 6.34 0 1 0 6.34 6.34V8.41a8.27 8.27 0 0 0 4.77 1.72V6.69z" />
+                    </svg>
+                  ),
+                },
+                {
+                  name: "Facebook",
+                  href: "https://facebook.com/twofoldbeauty",
+                  icon: (
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    </svg>
+                  ),
+                },
+              ].map((s) => (
                 <a
-                  href="https://wa.me/971505088827"
+                  key={s.name}
+                  href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--footer-ink)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white transition-all"
+                  aria-label={s.name}
+                  className="w-8 h-8 rounded-[4px] border-0 bg-white/15 text-white flex items-center justify-center hover:bg-white hover:text-[#942548] transition-all"
                 >
-                  <IconWhatsApp size={16} />
+                  {s.icon}
                 </a>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--footer-ink)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white transition-all text-xs font-semibold"
-                >
-                  <IconInstagram size={16} />
-                </a>
-              </div>
+              ))}
             </div>
+          </div>
 
-            {/* Col 3: Quick Navigation Pages (4 cols) */}
-            <div className="md:col-span-4 space-y-4">
-              <span className="text-[10px] uppercase tracking-[0.26em] text-[var(--accent)] font-sans font-semibold block">
-                EXPLORE ATELIER
-              </span>
-              <div className="grid grid-cols-2 gap-2 text-xs font-sans">
-                <Link href="/" className="hover:text-[var(--accent-2)] transition-colors py-1">
-                  Home
-                </Link>
-                <Link href="/services" className="hover:text-[var(--accent-2)] transition-colors py-1">
-                  Services
-                </Link>
-                <Link href="/packages" className="hover:text-[var(--accent-2)] transition-colors py-1">
-                  Packages
-                </Link>
-                <Link href="/about" className="hover:text-[var(--accent-2)] transition-colors py-1">
-                  About Us
-                </Link>
-                <Link href="/gallery" className="hover:text-[var(--accent-2)] transition-colors py-1">
-                  Gallery
-                </Link>
-                <Link href="/book" className="hover:text-[var(--accent-2)] transition-colors py-1 font-semibold text-[var(--accent-2)]">
-                  Book Session
-                </Link>
-              </div>
-
-              {/* Newsletter Single Filled Input + Arrow */}
-              <div className="pt-3">
-                <span className="text-[10px] uppercase tracking-wider text-[var(--accent)] block mb-1.5 font-semibold">
-                  Privé Newsletter
-                </span>
-                <form
-                  onSubmit={(e) => e.preventDefault()}
-                  className="flex items-center gap-1.5"
-                >
-                  <input
-                    type="email"
-                    placeholder="Enter your email"
-                    aria-label="Your email address"
-                    className="flex-1 bg-[var(--primary)] text-[var(--footer-ink)] text-xs px-3.5 py-2.5 rounded-[4px] border-0 outline-0 placeholder:text-[var(--footer-ink)]/40 focus:ring-1 focus:ring-[var(--accent)]"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Subscribe"
-                    className="w-9 h-9 rounded-[4px] bg-[var(--accent)] text-[var(--primary)] flex items-center justify-center hover:bg-[var(--accent-2)] transition-colors shrink-0"
+          {/* Column 2: Services (3 cols) */}
+          <div className="lg:col-span-3">
+            <h4 className="font-serif text-xl sm:text-2xl text-white font-semibold mb-5 sm:mb-6 tracking-wide">
+              Popular Services
+            </h4>
+            <ul className="space-y-3.5 sm:space-y-4 text-sm font-sans">
+              {services.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-white/90 hover:text-[#FDE2E8] transition-all font-medium inline-block hover:translate-x-1"
                   >
-                    <IconArrowRight size={14} />
-                  </button>
-                </form>
-              </div>
-            </div>
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Bottom Copyright & Legal Links */}
-          <div className="mt-10 pt-6 border-t border-[var(--footer-ink)]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[var(--footer-ink)]/55 font-sans">
-            <p>© 2026 Two Fold Beauty Salon LLC. Licensed by DED Dubai. All rights reserved.</p>
-            <div className="flex items-center gap-4">
-              <Link href="/terms" className="hover:text-[var(--footer-ink)] transition-colors">
-                Terms of Service
-              </Link>
-              <Link href="/privacy" className="hover:text-[var(--footer-ink)] transition-colors">
-                Privacy Policy
-              </Link>
-            </div>
+          {/* Column 3: Quick Links (2 cols) */}
+          <div className="lg:col-span-2">
+            <h4 className="font-serif text-xl sm:text-2xl text-white font-semibold mb-5 sm:mb-6 tracking-wide">
+              Explore
+            </h4>
+            <ul className="space-y-3.5 sm:space-y-4 text-sm font-sans">
+              {quickLinks.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-white/90 hover:text-[#FDE2E8] transition-all font-medium inline-block hover:translate-x-1"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          {/* Column 4: Contact & Hours (3 cols) */}
+          <div className="lg:col-span-3">
+            <h4 className="font-serif text-xl sm:text-2xl text-white font-semibold mb-5 sm:mb-6 tracking-wide">
+              Contact Desk
+            </h4>
+
+            <div className="space-y-3.5 sm:space-y-4 text-sm font-sans text-white/95 font-medium">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#FDE2E8] shrink-0 mt-0.5" />
+                <p>Delivered across Dubai, UAE</p>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#FDE2E8] shrink-0" />
+                <a
+                  href="tel:+971527605106"
+                  className="font-semibold text-white hover:text-[#FDE2E8] transition-colors"
+                >
+                  +971 52 760 5106
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#FDE2E8] shrink-0" />
+                <a
+                  href="mailto:farzanawaheed1984@gmail.com"
+                  className="text-white/95 hover:text-[#FDE2E8] transition-colors font-medium"
+                >
+                  farzanawaheed1984@gmail.com
+                </a>
+              </div>
+            </div>
+
+        {/* Hours Box: 4px roundness, zero outline */}
+        <div className="p-3.5 rounded-[4px] border-0 bg-white/12 mt-5">
+          <div className="flex items-center gap-2 mb-1">
+            <Clock className="w-4 h-4 text-[#FDE2E8]" />
+            <span className="text-xs font-sans font-bold text-white uppercase tracking-wider">
+              8:00 AM – 10:00 PM Daily
+            </span>
+          </div>
+          <p className="text-xs font-sans text-white/90 font-medium">
+            Early 6:00 AM bridal slots available.
+          </p>
         </div>
       </div>
 
-      {/* ─── Back to Top Filled Round Button (appears after 600px scroll) ─── */}
-      {showBackToTop && (
-        <button
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          className="fixed bottom-16 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 rounded-full bg-[var(--primary)] text-white shadow-lg flex items-center justify-center hover:opacity-90 transition-all"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="12" y1="19" x2="12" y2="5" />
-            <polyline points="5 12 12 5 19 12" />
-          </svg>
-        </button>
-      )}
-    </footer>
+    </div>
+
+        {/* ─── Bottom Bar ─── */ }
+  <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm font-sans text-white/90 font-medium">
+    <p>
+      © 2023–2026 Two Fold Beauty Salon LLC. All Rights Reserved.
+    </p>
+    <div className="flex items-center gap-4">
+      <span>Dubai, UAE</span>
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Back to top"
+        className="w-8 h-8 rounded-[4px] border-0 bg-white text-[#942548] flex items-center justify-center hover:bg-[#FDE2E8] transition-all shadow-md font-bold"
+      >
+        <ArrowUp className="w-4 h-4 stroke-[3]" />
+      </button>
+    </div>
+  </div>
+
+      </div >
+    </footer >
   );
 }

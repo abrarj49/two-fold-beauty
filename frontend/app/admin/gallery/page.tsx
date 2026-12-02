@@ -15,6 +15,8 @@ import {
   adminCreateGalleryItem,
   adminDeleteGalleryItem,
 } from "@/lib/adminApi";
+import { toMediaUrl } from "@/lib/media";
+import DirectImageUploader from "@/components/admin/DirectImageUploader";
 
 export default function AdminGalleryPage() {
   const [items, setItems] = useState<any[]>([]);
@@ -26,7 +28,7 @@ export default function AdminGalleryPage() {
     title: "",
     caption: "",
     category: "Makeup",
-    image: "/media/hero_beauty_salon_woman_face.webp",
+    image: "",
   });
 
   const loadGallery = async () => {
@@ -53,7 +55,7 @@ export default function AdminGalleryPage() {
       title: "",
       caption: "",
       category: "Makeup",
-      image: "/media/hero_beauty_salon_woman_face.webp",
+      image: "",
     });
     loadGallery();
   };
@@ -76,17 +78,17 @@ export default function AdminGalleryPage() {
       {/* ─── Header ─── */}
       <div className="bg-[#FFF9F6] p-6 rounded-3xl border border-[#C8A49F]/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl text-[#4D0E13]">
+          <h2 className="font-serif text-2xl text-[#942548]">
             Visual Anthology & Portfolio ({items.length})
           </h2>
-          <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+          <p className="text-xs text-black font-medium font-sans mt-0.5">
             Manage photography exhibited on the main gallery wall
           </p>
         </div>
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Add Photo</span>
@@ -99,11 +101,10 @@ export default function AdminGalleryPage() {
           <button
             key={c}
             onClick={() => setSelectedCat(c)}
-            className={`px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all ${
-              selectedCat === c
-                ? "bg-[#4D0E13] text-white font-medium shadow-sm"
-                : "bg-[#FFF9F6] text-[#2A0A0D]/70 border border-[#C8A49F]/30 hover:bg-[#FBF1EE]"
-            }`}
+            className={`px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all ${selectedCat === c
+              ? "bg-[#942548] text-white font-medium shadow-sm"
+              : "bg-[#FFF9F6] text-black font-medium border border-[#C8A49F]/30 hover:bg-[#FBF1EE]"
+              }`}
           >
             {c}
           </button>
@@ -113,9 +114,7 @@ export default function AdminGalleryPage() {
       {/* ─── Gallery Grid ─── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {filtered.map((item) => {
-          const imgSrc = item.image?.startsWith("/")
-            ? item.image
-            : `/${item.image || "media/hero_beauty_salon_woman_face.webp"}`;
+          const imgSrc = toMediaUrl(item.image || "/media/hero_beauty_salon_woman_face.webp");
 
           return (
             <div
@@ -136,10 +135,10 @@ export default function AdminGalleryPage() {
 
               <div className="p-4 flex items-center justify-between">
                 <div>
-                  <h4 className="font-serif text-sm text-[#4D0E13] font-medium leading-tight">
+                  <h4 className="font-serif text-sm text-[#942548] font-medium leading-tight">
                     {item.title}
                   </h4>
-                  <p className="text-[11px] text-[#2A0A0D]/60 font-sans line-clamp-1 mt-0.5">
+                  <p className="text-[11px] text-black font-medium font-sans line-clamp-1 mt-0.5">
                     {item.caption}
                   </p>
                 </div>
@@ -157,98 +156,101 @@ export default function AdminGalleryPage() {
         })}
       </div>
 
-      {/* ─── Add Photo Modal ─── */}
+      {/* ─── Add Photo Modal (Screen-fitted with sticky header & footer) ─── */}
       {isModalOpen && (
         <div
           onClick={() => setIsModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-lg w-full bg-[#FFF9F6] rounded-3xl p-8 border border-[#C8A49F]/40 shadow-2xl space-y-6"
+            className="relative max-w-lg w-full bg-[#FFF9F6] rounded-2xl border border-[#C8A49F]/40 shadow-2xl flex flex-col max-h-[90vh] my-auto overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b pb-4 border-[#C8A49F]/20">
-              <h3 className="font-serif text-2xl text-[#4D0E13]">
+            {/* Sticky Header */}
+            <div className="px-6 py-4.5 border-b border-[#C8A49F]/20 flex items-center justify-between shrink-0 bg-[#FFF9F6]">
+              <h3 className="font-serif text-2xl text-[#942548]">
                 Add Photo to Anthology
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-[#FBF1EE] hover:bg-[#C8A49F]/30 flex items-center justify-center text-[#4D0E13]"
+                className="w-8 h-8 rounded-full bg-[#FBF1EE] hover:bg-[#C8A49F]/30 flex items-center justify-center text-[#942548] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4 text-xs font-sans">
-              <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                  Title / Subject *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={form.title}
-                  onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  placeholder="e.g. Royal Arabic Henna Garland"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                />
+            <form onSubmit={handleSave} className="flex-1 flex flex-col overflow-hidden">
+              {/* Scrollable Body */}
+              <div className="p-6 overflow-y-auto space-y-4 text-xs font-sans flex-1">
+                <div>
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                    Title / Subject *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.title}
+                    onChange={(e) => setForm({ ...form, title: e.target.value })}
+                    placeholder="e.g. Royal Arabic Henna Garland"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                    Category *
+                  </label>
+                  <select
+                    value={form.category}
+                    onChange={(e) => setForm({ ...form, category: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
+                  >
+                    <option value="Makeup">Makeup</option>
+                    <option value="Hair">Hair</option>
+                    <option value="Henna">Henna</option>
+                    <option value="Pedicure & Manicure">Pedicure & Manicure</option>
+                    <option value="Studio">Studio</option>
+                  </select>
+                </div>
+
+                <div>
+                  <DirectImageUploader
+                    label="Portfolio Photograph"
+                    value={form.image}
+                    onChange={(url) => setForm({ ...form, image: url })}
+                    required
+                    aspectRatio="portrait"
+                    helperText="Select or drag a beauty transformation photograph from your device."
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                    Caption
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={form.caption}
+                    onChange={(e) => setForm({ ...form, caption: e.target.value })}
+                    placeholder="Artistry description displayed in lightbox..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                  Category *
-                </label>
-                <select
-                  value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                >
-                  <option value="Makeup">Makeup</option>
-                  <option value="Hair">Hair</option>
-                  <option value="Henna">Henna</option>
-                  <option value="Pedicure & Manicure">Pedicure & Manicure</option>
-                  <option value="Studio">Studio</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                  Image URL / Asset Path *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  placeholder="/media/arabic_bridal_henna_design.webp"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                />
-              </div>
-
-              <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                  Caption
-                </label>
-                <textarea
-                  rows={2}
-                  value={form.caption}
-                  onChange={(e) => setForm({ ...form, caption: e.target.value })}
-                  placeholder="Artistry description displayed in lightbox..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                />
-              </div>
-
-              <div className="pt-4 border-t border-[#C8A49F]/20 flex items-center justify-end gap-3">
+              {/* Sticky Footer */}
+              <div className="px-6 py-4 border-t border-[#C8A49F]/20 flex items-center justify-end gap-3 shrink-0 bg-[#FFF9F6]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-full border border-[#C8A49F]/50 text-[#4D0E13] hover:bg-[#FBF1EE] transition-colors"
+                  className="px-5 py-2.5 rounded-full border border-[#C8A49F]/50 text-[#942548] hover:bg-[#FBF1EE] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] font-medium hover:bg-[#64151C] transition-colors shadow-sm"
+                  className="px-6 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] font-medium hover:bg-[#64151C] transition-colors shadow-sm"
                 >
                   Add Photo
                 </button>

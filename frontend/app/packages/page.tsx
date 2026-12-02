@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { Check, Star, MessageCircle, ArrowRight } from "lucide-react";
-import { getFAQs } from "@/lib/data";
+import Image from "next/image";
+import { Check, Star, ArrowRight } from "lucide-react";
+import { IconWhatsApp } from "@/components/icons/SalonIcons";
 import { getApiPackages } from "@/lib/api";
-import SectionLabel from "@/components/ui/SectionLabel";
+import { getFAQs } from "@/lib/data";
 import { FAQJsonLd } from "@/components/seo/JsonLd";
+import SectionLabel from "@/components/ui/SectionLabel";
+import PackagesFaq from "@/components/packages/PackagesFaq";
 
 export const metadata = {
   title: "Curated Packages & Bundles | Two Fold Beauty Salon Dubai",
@@ -11,148 +14,148 @@ export const metadata = {
     "Explore luxury bridal, party, and henna beauty packages in Dubai. Transparent pricing with complimentary trial sessions for brides.",
 };
 
+const PACKAGE_IMAGES: Record<string, string> = {
+  "bridal-gold": "/media/bridal_makeup_with_gold_details.webp",
+  "bridal-platinum": "/media/luxury_bridal_makeup_application_hero.webp",
+  "party-glam": "/media/dramatic_party_makeup.webp",
+  "henna-bridal": "/media/arabic_bridal_henna_design.webp",
+};
+
 export default async function PackagesPage() {
   const packages = await getApiPackages();
   const faqs = getFAQs().slice(0, 4);
 
   return (
-    <div className="pt-32 pb-24 bg-[var(--bg)] min-h-screen">
+    <div className="pt-28 sm:pt-32 pb-24 bg-[#FFF9F6] min-h-screen text-[#200508]">
       <FAQJsonLd faqs={faqs} />
+
       {/* Hero Banner */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 mb-20 text-center">
+      <section className="max-w-6xl mx-auto px-6 sm:px-8 mb-14 text-center">
         <SectionLabel text="Bespoke Collections" alignment="center" />
-        <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-light text-[var(--primary)] tracking-tight mt-4">
+        <h1 className="font-serif text-4xl sm:text-6xl font-semibold text-[#942548] tracking-tight mt-4">
           Curated Beauty <span className="italic font-normal">Packages</span>
         </h1>
-        <p className="max-w-2xl mx-auto text-xs sm:text-sm text-[var(--text)]/75 font-sans mt-6 leading-relaxed">
+        <p className="max-w-2xl mx-auto text-sm sm:text-base text-black font-medium font-sans mt-4 leading-relaxed">
           Comprehensive transformations curated for weddings, royal gala evenings, and special celebrations. All bridal packages include complimentary personalized trial consultations.
         </p>
       </section>
 
-      {/* Package Cards Grid (Strictly 4px radius, ZERO borders) */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 mb-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {packages.map((pkg) => (
-            <div
-              key={pkg.id}
-              className={`p-8 sm:p-12 rounded-[4px] transition-all duration-300 relative flex flex-col justify-between shadow-sm ${
-                pkg.popular
-                  ? "bg-[var(--primary)] text-white"
-                  : "bg-[var(--card-bg)] text-[var(--text)]"
-              }`}
-            >
-              {pkg.popular && (
-                <div className="absolute -top-3.5 right-8 bg-[#C8A49F] text-[var(--primary)] text-[10px] uppercase tracking-widest font-sans font-bold px-4 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
-                  <Star className="w-3 h-3 fill-current" />
-                  <span>Most Requested</span>
-                </div>
-              )}
+      {/* ─── Curated Package Cards: Left Picture + Right Headings, Bullets, CTA ─── */}
+      <section className="max-w-6xl mx-auto px-6 sm:px-8 mb-24">
+        <div className="space-y-8">
+          {packages.map((pkg) => {
+            const imageSrc =
+              PACKAGE_IMAGES[pkg.slug] ||
+              "/media/luxury_bridal_makeup_application_hero.webp";
 
-              <div>
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6">
+            return (
+              <div
+                key={pkg.id}
+                className="bg-white rounded-[4px] border-0 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch"
+              >
+                {/* ─── Left Side: Package Photograph ─── */}
+                <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] overflow-hidden bg-[#FDE2E8]">
+                  <Image
+                    src={imageSrc}
+                    alt={pkg.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+
+                  {pkg.popular && (
+                    <div className="absolute top-4 left-4 bg-[#942548] text-white text-[10px] uppercase tracking-widest font-sans font-bold px-3 py-1.5 rounded-[4px] flex items-center gap-1.5 shadow-md">
+                      <Star className="w-3 h-3 fill-current text-[#E8A9BA]" />
+                      <span>Most Requested</span>
+                    </div>
+                  )}
+
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <span className="text-[10px] uppercase tracking-widest font-sans font-semibold text-[#E8A9BA] block">
+                      All-Inclusive Mobile Service
+                    </span>
+                    <span className="font-serif text-lg font-medium drop-shadow-sm">
+                      Delivered Across Dubai
+                    </span>
+                  </div>
+                </div>
+
+                {/* ─── Right Side: Top Headings & Price, Middle Bullets, Bottom CTA ─── */}
+                <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
                   <div>
-                    <span
-                      className={`text-[10px] uppercase tracking-widest font-sans block mb-1 ${
-                        pkg.popular ? "text-[#E8C4B8]" : "text-[var(--primary)]"
-                      }`}
-                    >
-                      Two Fold Collection
-                    </span>
-                    <h3 className="font-serif text-3xl font-normal leading-tight">
-                      {pkg.name}
-                    </h3>
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pb-4 border-b border-[#942548]/15">
+                      <div>
+                        <span className="text-[10px] uppercase tracking-[0.25em] font-sans font-bold text-[#942548] block mb-1">
+                          Two Fold Collection
+                        </span>
+                        <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#942548] leading-tight">
+                          {pkg.name}
+                        </h3>
+                      </div>
+
+                      <div className="text-left sm:text-right shrink-0">
+                        <span className="text-[10px] uppercase font-sans tracking-widest text-black/60 font-semibold block">
+                          AED
+                        </span>
+                        <span className="font-serif text-3xl sm:text-4xl font-semibold text-[#942548]">
+                          {pkg.price.toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Middle: Bullet points */}
+                    <div className="pt-4">
+                      <span className="text-[11px] uppercase tracking-wider font-sans font-bold text-black/70 block mb-3">
+                        Included In This Package:
+                      </span>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {pkg.features.map((feature, i) => (
+                          <li
+                            key={i}
+                            className="flex items-center gap-2.5 text-xs sm:text-sm font-sans font-medium text-black"
+                          >
+                            <span className="w-4 h-4 rounded-full bg-[#942548] text-white flex items-center justify-center shrink-0">
+                              <Check className="w-2.5 h-2.5 stroke-[3]" />
+                            </span>
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
-                  <div className="text-left sm:text-right">
-                    <span className="text-xs uppercase font-sans tracking-widest opacity-80 block">
-                      AED
-                    </span>
-                    <span className="font-serif text-4xl sm:text-5xl font-light">
-                      {pkg.price.toLocaleString()}
-                    </span>
+                  {/* Bottom: CTA Action Buttons */}
+                  <div className="pt-5 border-t border-[#942548]/10 flex flex-wrap items-center gap-3.5">
+                    <Link
+                      href={`/book?package=${encodeURIComponent(pkg.name)}`}
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[4px] text-xs font-sans tracking-widest uppercase font-semibold transition-all border-0 bg-[#942548] text-white hover:bg-[#68141b] shadow-md hover:shadow-lg"
+                    >
+                      <span>Reserve Package</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+
+                    <a
+                      href={`https://wa.me/971527605106?text=${encodeURIComponent(
+                        `Hello Two Fold Beauty, I would like to inquire about the ${pkg.name} package.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[4px] text-xs font-sans tracking-widest uppercase font-semibold transition-all border-0 bg-[#25D366] text-white hover:bg-[#20ba59] shadow-sm hover:shadow-md"
+                    >
+                      <IconWhatsApp size={16} />
+                      <span>WhatsApp Inquire</span>
+                    </a>
                   </div>
                 </div>
-
-                {/* Features List */}
-                <ul className="py-6 space-y-4">
-                  {pkg.features.map((feature, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-3.5 text-xs sm:text-sm font-sans font-light leading-relaxed"
-                    >
-                      <span
-                        className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                          pkg.popular
-                            ? "bg-[#E8C4B8] text-[var(--primary)]"
-                            : "bg-[var(--primary)] text-white"
-                        }`}
-                      >
-                        <Check className="w-2.5 h-2.5" />
-                      </span>
-                      <span className="opacity-90">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-
-              {/* Booking Actions (Filled pills, zero borders) */}
-              <div className="pt-6 flex flex-col sm:flex-row items-center gap-4">
-                <Link
-                  href={`/book?package=${encodeURIComponent(pkg.name)}`}
-                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs font-sans tracking-widest uppercase font-medium transition-all ${
-                    pkg.popular
-                      ? "bg-white text-[var(--primary)] hover:bg-[#FBF1EE]"
-                      : "bg-[var(--primary)] text-white hover:opacity-90"
-                  }`}
-                >
-                  <span>Reserve Package</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                <a
-                  href={`https://wa.me/971505088827?text=${encodeURIComponent(
-                    `Hello Two Fold Beauty, I would like to inquire about the ${pkg.name} package.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-sans tracking-widest uppercase font-medium transition-all ${
-                    pkg.popular
-                      ? "bg-white/15 text-white hover:bg-white/25"
-                      : "bg-[#25D366] text-white hover:opacity-95"
-                  }`}
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Inquire</span>
-                </a>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      {/* Package FAQs (Strictly 4px radius, ZERO borders) */}
-      <section className="max-w-4xl mx-auto px-6 sm:px-8 pt-16">
-        <SectionLabel text="Package Queries" alignment="center" />
-        <h2 className="font-serif text-3xl font-light text-[var(--primary)] text-center mb-12">
-          Frequently Asked Questions
-        </h2>
-
-        <div className="space-y-4">
-          {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="p-6 rounded-[4px] bg-[var(--card-bg)] space-y-2 shadow-sm"
-            >
-              <h3 className="font-serif text-lg font-medium text-[var(--primary)]">
-                {faq.question}
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--text)]/75 font-sans leading-relaxed font-light">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* ─── Interactive Luxury Package FAQs (Accordion + Concierge Desk) ─── */}
+      <PackagesFaq />
     </div>
   );
 }

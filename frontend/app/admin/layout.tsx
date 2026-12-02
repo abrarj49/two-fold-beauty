@@ -97,8 +97,8 @@ export default function AdminLayout({
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FBF1EE] flex flex-col items-center justify-center space-y-4">
-        <div className="w-12 h-12 rounded-full border-2 border-[#4D0E13] border-t-transparent animate-spin" />
-        <p className="text-xs uppercase tracking-widest font-sans text-[#4D0E13]">
+        <div className="w-12 h-12 rounded-full border-2 border-[#942548] border-t-transparent animate-spin" />
+        <p className="text-xs uppercase tracking-widest font-sans text-[#942548]">
           Authenticating Two Fold Concierge...
         </p>
       </div>
@@ -114,19 +114,16 @@ export default function AdminLayout({
     <div className="min-h-screen bg-[#F8EFEA] flex flex-col lg:flex-row text-[#2A0A0D]">
       {/* ─── Mobile Top Header ─── */}
       <div className="lg:hidden bg-[#2A0A0D] text-[#FFF9F6] px-6 py-4 flex items-center justify-between border-b border-white/10 sticky top-0 z-50">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-[#4D0E13] border border-[#C8A49F]/40 flex items-center justify-center font-serif text-sm font-bold text-[#C8A49F]">
-            TF
-          </div>
-          <div>
-            <h1 className="font-serif text-base tracking-wide text-[#FFF9F6]">
-              Two Fold
-            </h1>
-            <p className="text-[9px] uppercase tracking-widest text-[#C8A49F]">
-              Admin Concierge
-            </p>
-          </div>
-        </div>
+        <Link href="/admin" className="flex items-center">
+          <Image
+            src="/brand/svg/white/logo-horizontal_white.svg"
+            alt="Two Fold Beauty Salon"
+            width={130}
+            height={34}
+            unoptimized
+            className="h-6 w-auto object-contain"
+          />
+        </Link>
 
         <button
           onClick={() => setMobileNavOpen(!mobileNavOpen)}
@@ -144,18 +141,20 @@ export default function AdminLayout({
       >
         <div>
           {/* Brand Monogram & Title */}
-          <div className="p-6 border-b border-white/10 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#4D0E13] border border-[#C8A49F]/50 flex items-center justify-center shadow-lg font-serif text-lg font-medium text-[#C8A49F]">
-              TF
-            </div>
-            <div>
-              <span className="font-serif text-lg tracking-wide block leading-none">
-                Two Fold
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#C8A49F] font-sans font-medium block mt-1">
-                Beauty Concierge
-              </span>
-            </div>
+          <div className="p-6 border-b border-white/10 flex items-center justify-between">
+            <Link href="/" target="_blank" title="View live website" className="transition-opacity hover:opacity-80">
+              <Image
+                src="/brand/svg/white/logo-horizontal_white.svg"
+                alt="Two Fold Beauty Salon"
+                width={150}
+                height={40}
+                unoptimized
+                className="h-7 w-auto object-contain"
+              />
+            </Link>
+            <span className="text-[9px] uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-[#C8A49F] font-sans font-medium">
+              Admin
+            </span>
           </div>
 
           {/* Navigation Links */}
@@ -173,7 +172,7 @@ export default function AdminLayout({
                   href={item.href}
                   className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs font-sans tracking-wide transition-all ${
                     isActive
-                      ? "bg-[#4D0E13] text-[#FFF9F6] shadow-md font-medium border border-[#C8A49F]/40"
+                      ? "bg-[#942548] text-[#FFF9F6] shadow-md font-medium border border-[#C8A49F]/40"
                       : "text-[#FFF9F6]/75 hover:bg-white/5 hover:text-[#FFF9F6]"
                   }`}
                 >
@@ -201,7 +200,7 @@ export default function AdminLayout({
                 {adminUser?.email || "admin@twofoldbeauty.ae"}
               </span>
             </div>
-            <span className="text-[9px] uppercase tracking-wider bg-[#4D0E13] text-[#C8A49F] px-2 py-0.5 rounded font-medium">
+            <span className="text-[9px] uppercase tracking-wider bg-[#942548] text-[#C8A49F] px-2 py-0.5 rounded font-medium">
               Owner
             </span>
           </div>
@@ -242,7 +241,7 @@ export default function AdminLayout({
             <span className="text-[10px] uppercase tracking-[0.2em] text-[#C8A49F] font-sans font-semibold">
               Management Portal
             </span>
-            <h2 className="font-serif text-2xl text-[#4D0E13] font-light">
+            <h2 className="font-serif text-2xl text-[#942548] font-light">
               {navItems.find((n) =>
                 n.href === "/admin"
                   ? pathname === "/admin"
@@ -255,9 +254,9 @@ export default function AdminLayout({
             <Link
               href="/"
               target="_blank"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C8A49F]/50 text-xs font-sans text-[#4D0E13] hover:bg-[#FBF1EE] transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C8A49F]/50 text-xs font-sans text-[#942548] hover:bg-[#FBF1EE] transition-colors"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-[#4D0E13]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#942548]" />
               <span>Open Public Site</span>
             </Link>
           </div>

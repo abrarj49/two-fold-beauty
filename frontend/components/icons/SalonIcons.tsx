@@ -39,6 +39,137 @@ export function IconLipstick({ size = 20, className = "", strokeWidth = 1.3, ...
   );
 }
 
+// 1b. Haute Perfumery Glass Flacon Bottle
+export function IconPerfumeFlacon({ size = 18, className = "", strokeWidth = 1.3, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+    >
+      {/* Faceted emerald-cut stopper */}
+      <rect x="9.5" y="2" width="5" height="3" rx="0.5" />
+      {/* Spray collar */}
+      <rect x="10.5" y="5" width="3" height="2" />
+      {/* Bottle body */}
+      <rect x="5.5" y="7" width="13" height="15" rx="2" />
+      {/* Fragrance liquid level */}
+      <path d="M6 14.5c2.5-.5 5.5.5 8 0s3-.5 4 0" strokeDasharray="1.5 1.5" />
+      {/* Central luxury atelier label plaque */}
+      <rect x="8.5" y="10" width="7" height="7.5" rx="0.5" />
+    </svg>
+  );
+}
+
+// 1c. Haute Couture Powder / Contour Makeup Brush
+export function IconCosmeticBrush({ size = 18, className = "", strokeWidth = 1.3, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+    >
+      {/* Handle */}
+      <path d="M19 21l-7-7" />
+      {/* Metal ferrule collar */}
+      <path d="M12 14l-2-2 2-2 2 2z" />
+      {/* Fluffy angled brush head */}
+      <path d="M10 12c-2-2-5.5-5.5-5.5-8.5a3 3 0 0 1 3-3c3 0 6.5 3.5 8.5 5.5l-6 6z" />
+    </svg>
+  );
+}
+
+// 1d. Vanity Powder Compact & Mirror
+export function IconPowderCompact({ size = 18, className = "", strokeWidth = 1.3, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+    >
+      {/* Compact Pan Base */}
+      <ellipse cx="12" cy="15.5" rx="8" ry="5.5" />
+      {/* Inner Pressed Powder */}
+      <ellipse cx="12" cy="15.5" rx="5" ry="3.5" strokeDasharray="2 2" />
+      {/* Open Mirror Lid */}
+      <path d="M4.5 13.5c0-4 3.3-7.5 7.5-7.5s7.5 3.5 7.5 7.5" />
+      {/* Clasp */}
+      <path d="M11 21h2" />
+    </svg>
+  );
+}
+
+// 1e. Skincare Pipette Dropper Bottle
+export function IconSerumDropper({ size = 18, className = "", strokeWidth = 1.3, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+    >
+      {/* Rubber Bulb */}
+      <rect x="10" y="2" width="4" height="4" rx="1" />
+      {/* Dropper Cap */}
+      <rect x="8.5" y="6" width="7" height="2" rx="0.5" />
+      {/* Bottle Body */}
+      <rect x="6" y="8" width="12" height="14" rx="2" />
+      {/* Dropper Tube */}
+      <line x1="12" y1="8" x2="12" y2="16" />
+      <circle cx="12" cy="17" r="0.75" fill="currentColor" />
+    </svg>
+  );
+}
+
+// Helper: Single-color Beauty Ticker Icon cycling through beauty products
+export function BeautyTickerIcon({
+  index = 0,
+  size = 15,
+  className = "",
+}: {
+  index?: number;
+  size?: number;
+  className?: string;
+}) {
+  const icons = [
+    IconLipstick,
+    IconPerfumeFlacon,
+    IconNailPolish,
+    IconCosmeticBrush,
+    IconPowderCompact,
+    IconSerumDropper,
+  ];
+  const Component = icons[index % icons.length];
+  return <Component size={size} className={className} />;
+}
+
 // 2. Luxury Glass Lacquer / Nail Polish Bottle
 export function IconNailPolish({ size = 20, className = "", strokeWidth = 1.3, ...props }: IconProps) {
   return (
@@ -443,25 +574,18 @@ export function IconMail({ size = 20, className = "", strokeWidth = 1.3, ...prop
   );
 }
 
-// 19. Luxury WhatsApp Glyph
-export function IconWhatsApp({ size = 20, className = "", strokeWidth = 1.3, ...props }: IconProps) {
+// 19. Authentic Official WhatsApp Glyph
+export function IconWhatsApp({ size = 20, className = "", ...props }: IconProps) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      fill="currentColor"
       className={className}
       {...props}
     >
-      {/* Speech bubble */}
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-      {/* Miniature phone handset */}
-      <path d="M9.5 8.5c-.3 0-.6.3-.6.6 0 2.5 2 4.5 4.5 4.5.3 0 .6-.3.6-.6v-1c0-.2-.1-.4-.3-.5l-1-.5c-.2-.1-.4-.1-.6.1l-.4.4c-.2-.2-.6-.6-.8-.8l.4-.4c.2-.2.2-.4.1-.6l-.5-1c-.1-.2-.3-.3-.5-.3h-.5z" />
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.12 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.68 12.04 3.68C14.25 3.68 16.31 4.54 17.87 6.1C19.42 7.66 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15ZM16.57 14.36C16.32 14.23 15.1 13.63 14.88 13.55C14.65 13.47 14.49 13.43 14.32 13.68C14.16 13.93 13.69 14.48 13.55 14.65C13.41 14.81 13.26 14.83 13.01 14.71C12.77 14.58 11.97 14.32 11.03 13.48C10.3 12.83 9.8 12.02 9.66 11.77C9.52 11.53 9.64 11.39 9.77 11.27C9.88 11.16 10.02 10.98 10.14 10.84C10.27 10.7 10.31 10.6 10.39 10.43C10.47 10.27 10.43 10.12 10.37 10C10.31 9.88 9.82 8.67 9.62 8.17C9.42 7.69 9.21 7.75 9.06 7.75C8.92 7.74 8.75 7.74 8.59 7.74C8.42 7.74 8.16 7.8 7.93 8.05C7.71 8.3 7.07 8.9 7.07 10.12C7.07 11.34 7.96 12.52 8.08 12.68C8.21 12.85 9.83 15.34 12.3 16.41C12.89 16.66 13.35 16.82 13.71 16.93C14.3 17.12 14.84 17.09 15.26 17.03C15.73 16.96 16.71 16.44 16.91 15.86C17.12 15.29 17.12 14.8 17.05 14.69C16.99 14.59 16.82 14.49 16.57 14.36Z" />
     </svg>
   );
 }
@@ -583,6 +707,25 @@ export function IconChevronDown({ size = 16, className = "", strokeWidth = 1.4, 
       {...props}
     >
       <polyline points="6 9 12 15 18 9" />
+    </svg>
+  );
+}
+
+export function IconChevronUp({ size = 16, className = "", strokeWidth = 1.4, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+    >
+      <polyline points="18 15 12 9 6 15" />
     </svg>
   );
 }

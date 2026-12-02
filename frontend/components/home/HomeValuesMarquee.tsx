@@ -1,15 +1,17 @@
 "use client";
 
+import { BeautyTickerIcon } from "@/components/icons/SalonIcons";
+
 export default function HomeValuesMarquee() {
   const values = [
     "CRUELTY FREE",
-    "CLEAN FORMULAS",
+    "PREMIUM PRODUCTS",
     "MASTER ARTISTS",
-    "HOSPITAL-GRADE STERILIZATION",
-    "PRIVATE MOBILE SANCTUARY",
-    "COMPLIMENTARY BRIDAL TRIALS",
-    "DUBAI LICENSED DED",
-    "MADE WITH DEVOTION",
+    "HYGIENIC & SANITIZED",
+    "HOME & HOTEL SERVICE",
+    "FREE BRIDAL TRIALS",
+    "DUBAI LICENSED",
+    "100% SATISFACTION",
   ];
 
   return (
@@ -21,7 +23,11 @@ export default function HomeValuesMarquee() {
               {values.map((val, idx) => (
                 <span key={idx} className="inline-flex items-center gap-12">
                   <span>{val}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                  <BeautyTickerIcon
+                    index={idx}
+                    size={16}
+                    className="text-[var(--accent)] shrink-0"
+                  />
                 </span>
               ))}
             </div>

@@ -17,6 +17,8 @@ import {
   adminUpdateTestimonial,
   adminDeleteTestimonial,
 } from "@/lib/adminApi";
+import { toMediaUrl } from "@/lib/media";
+import DirectImageUploader from "@/components/admin/DirectImageUploader";
 
 export default function AdminTestimonialsPage() {
   const [testimonials, setTestimonials] = useState<any[]>([]);
@@ -107,17 +109,17 @@ export default function AdminTestimonialsPage() {
       {/* ─── Header ─── */}
       <div className="bg-[#FFF9F6] p-6 rounded-3xl border border-[#C8A49F]/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl text-[#4D0E13]">
+          <h2 className="font-serif text-2xl text-[#942548]">
             Client Testimonials & Words ({testimonials.length})
           </h2>
-          <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+          <p className="text-xs text-black font-medium font-sans mt-0.5">
             Manage praise and review quotes showcased in the homepage carousel
           </p>
         </div>
 
         <button
           onClick={openNewModal}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs font-sans font-medium hover:bg-[#64151C] transition-all shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Add Testimonial</span>
@@ -127,9 +129,7 @@ export default function AdminTestimonialsPage() {
       {/* ─── Cards Grid ─── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {testimonials.map((t) => {
-          const imgSrc = t.image?.startsWith("/")
-            ? t.image
-            : `/${t.image || "media/bridal_client_testimonial_portrait.webp"}`;
+          const imgSrc = toMediaUrl(t.image || "/media/bridal_client_testimonial_portrait.webp");
 
           return (
             <div
@@ -159,10 +159,10 @@ export default function AdminTestimonialsPage() {
                     />
                   </div>
                   <div>
-                    <h4 className="font-serif text-sm font-medium text-[#4D0E13]">
+                    <h4 className="font-serif text-sm font-medium text-[#942548]">
                       {t.name}
                     </h4>
-                    <span className="text-[10px] text-[#2A0A0D]/60 font-sans block">
+                    <span className="text-[10px] text-black font-medium font-sans block">
                       {t.service}
                     </span>
                   </div>
@@ -172,7 +172,7 @@ export default function AdminTestimonialsPage() {
                   <button
                     onClick={() => openEditModal(t)}
                     title="Edit Review"
-                    className="p-1.5 rounded-lg bg-[#FBF1EE] hover:bg-[#C8A49F]/30 text-[#4D0E13] transition-colors"
+                    className="p-1.5 rounded-lg bg-[#FBF1EE] hover:bg-[#C8A49F]/30 text-[#942548] transition-colors"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </button>
@@ -190,113 +190,115 @@ export default function AdminTestimonialsPage() {
         })}
       </div>
 
-      {/* ─── Modal ─── */}
+      {/* ─── Modal (Screen-fitted with sticky header & footer) ─── */}
       {isModalOpen && (
         <div
           onClick={() => setIsModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-lg w-full bg-[#FFF9F6] rounded-3xl p-8 border border-[#C8A49F]/40 shadow-2xl space-y-6"
+            className="relative max-w-lg w-full bg-[#FFF9F6] rounded-2xl border border-[#C8A49F]/40 shadow-2xl flex flex-col max-h-[90vh] my-auto overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b pb-4 border-[#C8A49F]/20">
-              <h3 className="font-serif text-2xl text-[#4D0E13]">
+            {/* Sticky Header */}
+            <div className="px-6 py-4.5 border-b border-[#C8A49F]/20 flex items-center justify-between shrink-0 bg-[#FFF9F6]">
+              <h3 className="font-serif text-2xl text-[#942548]">
                 {editingId ? "Edit Review" : "Add Client Review"}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-[#FBF1EE] hover:bg-[#C8A49F]/30 flex items-center justify-center text-[#4D0E13]"
+                className="w-8 h-8 rounded-full bg-[#FBF1EE] hover:bg-[#C8A49F]/30 flex items-center justify-center text-[#942548] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4 text-xs font-sans">
-              <div className="grid grid-cols-2 gap-4">
+            <form onSubmit={handleSave} className="flex-1 flex flex-col overflow-hidden">
+              {/* Scrollable Body */}
+              <div className="p-6 overflow-y-auto space-y-4 text-xs font-sans flex-1">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                      Client Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      placeholder="e.g. Fatima Al-Hashimi"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                      Service Rendered *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.service}
+                      onChange={(e) => setForm({ ...form, service: e.target.value })}
+                      placeholder="e.g. Bridal Makeup & Hair Couture"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                    Client Name *
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
+                    Client Quote / Review *
                   </label>
-                  <input
-                    type="text"
+                  <textarea
+                    rows={3}
                     required
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="e.g. Fatima Al-Hashimi"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                    value={form.text}
+                    onChange={(e) => setForm({ ...form, text: e.target.value })}
+                    placeholder="Two Fold Beauty made my wedding day absolutely flawless..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                    Service Rendered *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={form.service}
-                    onChange={(e) => setForm({ ...form, service: e.target.value })}
-                    placeholder="e.g. Bridal Makeup & Hair Couture"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                  Client Quote / Review *
-                </label>
-                <textarea
-                  rows={3}
-                  required
-                  value={form.text}
-                  onChange={(e) => setForm({ ...form, text: e.target.value })}
-                  placeholder="Two Fold Beauty made my wedding day absolutely flawless..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
-                    Portrait Photo URL
-                  </label>
-                  <input
-                    type="text"
+                  <DirectImageUploader
+                    label="Client Portrait Photograph"
                     value={form.image}
-                    onChange={(e) => setForm({ ...form, image: e.target.value })}
-                    placeholder="/media/bridal_client_testimonial_portrait.webp"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                    onChange={(url) => setForm({ ...form, image: url })}
+                    aspectRatio="square"
+                    helperText="Select or drag client portrait photograph from your device."
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+                  <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                     Rating (1-5 Stars)
                   </label>
                   <select
                     value={form.rating}
                     onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                   >
                     <option value={5}>5 Stars (★★★★★)</option>
                     <option value={4}>4 Stars (★★★★☆)</option>
+                    <option value={3}>3 Stars (★★★☆☆)</option>
                   </select>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#C8A49F]/20 flex items-center justify-end gap-3">
+              {/* Sticky Footer */}
+              <div className="px-6 py-4 border-t border-[#C8A49F]/20 flex items-center justify-end gap-3 shrink-0 bg-[#FFF9F6]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-full border border-[#C8A49F]/50 text-[#4D0E13] hover:bg-[#FBF1EE] transition-colors"
+                  className="px-5 py-2.5 rounded-full border border-[#C8A49F]/50 text-[#942548] hover:bg-[#FBF1EE] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] font-medium hover:bg-[#64151C] transition-colors shadow-sm"
+                  className="px-6 py-2.5 rounded-full bg-[#942548] text-[#FFF9F6] font-medium hover:bg-[#64151C] transition-colors shadow-sm"
                 >
                   {editingId ? "Save Review" : "Publish Review"}
                 </button>

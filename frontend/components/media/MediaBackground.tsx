@@ -136,9 +136,9 @@ export default function MediaBackground({
       {/* ─── Siella FadeTo Gradient: Dissolves into the page color at the bottom ─── */}
       {media.fadeTo && (
         <div
-          className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-64 sm:h-80 pointer-events-none"
           style={{
-            background: `linear-gradient(to top, ${fadeColor} 0%, transparent 100%)`,
+            background: `linear-gradient(to top, ${fadeColor} 0%, ${fadeColor} 30%, transparent 100%)`,
           }}
         />
       )}

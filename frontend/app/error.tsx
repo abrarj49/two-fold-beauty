@@ -20,7 +20,7 @@ export default function GlobalError({
         Experience Interruption
       </span>
 
-      <h1 className="font-serif text-3xl sm:text-5xl font-light text-[#4D0E13] tracking-tight max-w-md mb-4">
+      <h1 className="font-serif text-3xl sm:text-5xl font-light text-[#942548] tracking-tight max-w-md mb-4">
         A Moment of Serenity
       </h1>
 

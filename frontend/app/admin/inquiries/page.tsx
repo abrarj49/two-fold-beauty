@@ -52,10 +52,10 @@ export default function AdminInquiriesPage() {
       {/* ─── Header ─── */}
       <div className="bg-[#FFF9F6] p-6 rounded-3xl border border-[#C8A49F]/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl text-[#4D0E13]">
+          <h2 className="font-serif text-2xl text-[#942548]">
             Client Inquiries & Newsletter Leads
           </h2>
-          <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+          <p className="text-xs text-black font-medium font-sans mt-0.5">
             Manage incoming contact queries and seasonal journal email subscribers
           </p>
         </div>
@@ -66,8 +66,8 @@ export default function AdminInquiriesPage() {
             onClick={() => setActiveTab("contacts")}
             className={`px-4 py-1.5 rounded-full text-xs font-sans tracking-wide transition-all ${
               activeTab === "contacts"
-                ? "bg-[#4D0E13] text-[#FFF9F6] font-medium shadow-sm"
-                : "text-[#2A0A0D]/70 hover:text-[#4D0E13]"
+                ? "bg-[#942548] text-[#FFF9F6] font-medium shadow-sm"
+                : "text-black font-medium hover:text-[#942548]"
             }`}
           >
             Inquiries ({contacts.length})
@@ -76,8 +76,8 @@ export default function AdminInquiriesPage() {
             onClick={() => setActiveTab("subscribers")}
             className={`px-4 py-1.5 rounded-full text-xs font-sans tracking-wide transition-all ${
               activeTab === "subscribers"
-                ? "bg-[#4D0E13] text-[#FFF9F6] font-medium shadow-sm"
-                : "text-[#2A0A0D]/70 hover:text-[#4D0E13]"
+                ? "bg-[#942548] text-[#FFF9F6] font-medium shadow-sm"
+                : "text-black font-medium hover:text-[#942548]"
             }`}
           >
             Subscribers ({subscribers.length})
@@ -89,18 +89,18 @@ export default function AdminInquiriesPage() {
       {activeTab === "contacts" && (
         <div className="bg-[#FFF9F6] rounded-3xl border border-[#C8A49F]/30 shadow-sm overflow-hidden">
           {loading ? (
-            <div className="p-16 text-center text-xs font-sans text-[#4D0E13]">
+            <div className="p-16 text-center text-xs font-sans text-[#942548]">
               Loading inquiries...
             </div>
           ) : contacts.length === 0 ? (
-            <div className="p-16 text-center text-xs font-sans text-[#2A0A0D]/60">
+            <div className="p-16 text-center text-xs font-sans text-black font-medium">
               No inquiries received yet.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs font-sans">
                 <thead>
-                  <tr className="border-b border-[#C8A49F]/20 bg-[#FBF1EE]/60 text-[#4D0E13] uppercase tracking-wider text-[10px]">
+                  <tr className="border-b border-[#C8A49F]/20 bg-[#FBF1EE]/60 text-[#942548] uppercase tracking-wider text-[10px]">
                     <th className="py-3 px-6">Sender</th>
                     <th className="py-3 px-6">Service</th>
                     <th className="py-3 px-6">Message</th>
@@ -118,15 +118,15 @@ export default function AdminInquiriesPage() {
                     >
                       <td className="py-4 px-6">
                         <div className="text-[#2A0A0D]">{c.name}</div>
-                        <div className="text-[11px] text-[#2A0A0D]/60">{c.phone}</div>
+                        <div className="text-[11px] text-black font-medium">{c.phone}</div>
                         {c.email && (
                           <div className="text-[11px] text-[#2A0A0D]/40">{c.email}</div>
                         )}
                       </td>
-                      <td className="py-4 px-6 text-[#4D0E13]">
+                      <td className="py-4 px-6 text-[#942548]">
                         {c.service || "General Inquiry"}
                       </td>
-                      <td className="py-4 px-6 text-[#2A0A0D]/80 max-w-md">
+                      <td className="py-4 px-6 text-black font-medium max-w-md">
                         <p className="line-clamp-2">{c.message}</p>
                       </td>
                       <td className="py-4 px-6">
@@ -145,7 +145,7 @@ export default function AdminInquiriesPage() {
                           <button
                             onClick={() => handleMarkRead(c.id)}
                             title="Mark as Read"
-                            className="p-1.5 rounded-lg bg-[#FBF1EE] hover:bg-[#C8A49F]/30 text-[#4D0E13]"
+                            className="p-1.5 rounded-lg bg-[#FBF1EE] hover:bg-[#C8A49F]/30 text-[#942548]"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                           </button>
@@ -174,14 +174,14 @@ export default function AdminInquiriesPage() {
       {activeTab === "subscribers" && (
         <div className="bg-[#FFF9F6] rounded-3xl border border-[#C8A49F]/30 shadow-sm overflow-hidden">
           {subscribers.length === 0 ? (
-            <div className="p-16 text-center text-xs font-sans text-[#2A0A0D]/60">
+            <div className="p-16 text-center text-xs font-sans text-black font-medium">
               No newsletter subscribers recorded yet.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs font-sans">
                 <thead>
-                  <tr className="border-b border-[#C8A49F]/20 bg-[#FBF1EE]/60 text-[#4D0E13] uppercase tracking-wider text-[10px]">
+                  <tr className="border-b border-[#C8A49F]/20 bg-[#FBF1EE]/60 text-[#942548] uppercase tracking-wider text-[10px]">
                     <th className="py-3 px-6">Email Address</th>
                     <th className="py-3 px-6">Subscribed At</th>
                     <th className="py-3 px-6">Status</th>
@@ -193,7 +193,7 @@ export default function AdminInquiriesPage() {
                       <td className="py-4 px-6 font-medium text-[#2A0A0D]">
                         {s.email}
                       </td>
-                      <td className="py-4 px-6 text-[#2A0A0D]/60">
+                      <td className="py-4 px-6 text-black font-medium">
                         {s.createdAt ? new Date(s.createdAt).toLocaleDateString() : "2026"}
                       </td>
                       <td className="py-4 px-6">

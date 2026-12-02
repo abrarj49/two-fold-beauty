@@ -24,12 +24,12 @@ export default function AdminSettingsPage() {
   const [form, setForm] = useState({
     brandName: "Two Fold Beauty Salon",
     tagline: "Mobile Luxury Beauty Care in Dubai",
-    phone: "+971 50 508 8827",
-    whatsapp: "+971 50 508 8827",
-    email: "concierge@twofoldbeauty.ae",
+    phone: "+971 52 760 5106",
+    whatsapp: "+971 52 760 5106",
+    email: "farzanawaheed1984@gmail.com",
     address: "Al Meydan Rd, Nad Al Sheba 1, Dubai, UAE",
     workingHours: "Daily 9:00 AM – 10:00 PM (Mobile Service Across Dubai)",
-    instagram: "twofoldbeauty.ae",
+    instagram: "hajraw",
     announcementEnabled: true,
     announcementText: "Now accepting bookings for the 2026 Dubai Wedding Season. Complimentary trial session included with all bridal packages.",
   });
@@ -41,12 +41,12 @@ export default function AdminSettingsPage() {
           setForm({
             brandName: res.data.brandName || "Two Fold Beauty Salon",
             tagline: res.data.tagline || "Mobile Luxury Beauty Care in Dubai",
-            phone: res.data.phone || "+971 50 508 8827",
-            whatsapp: res.data.whatsapp || "+971 50 508 8827",
-            email: res.data.email || "concierge@twofoldbeauty.ae",
+            phone: res.data.phone || "+971 52 760 5106",
+            whatsapp: res.data.whatsapp || "+971 52 760 5106",
+            email: res.data.email || "farzanawaheed1984@gmail.com",
             address: res.data.address || "Al Meydan Rd, Nad Al Sheba 1, Dubai, UAE",
             workingHours: res.data.workingHours || "Daily 9:00 AM – 10:00 PM",
-            instagram: res.data.instagram || "twofoldbeauty.ae",
+            instagram: res.data.instagram || "hajraw",
             announcementEnabled: Boolean(res.data.announcementEnabled),
             announcementText: res.data.announcementText || "",
           });
@@ -81,10 +81,10 @@ export default function AdminSettingsPage() {
       {/* ─── Header ─── */}
       <div className="bg-[#FFF9F6] p-6 rounded-3xl border border-[#C8A49F]/30 shadow-sm flex items-center justify-between">
         <div>
-          <h2 className="font-serif text-2xl text-[#4D0E13]">
+          <h2 className="font-serif text-2xl text-[#942548]">
             Salon Configuration & Brand Settings
           </h2>
-          <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+          <p className="text-xs text-black font-medium font-sans mt-0.5">
             Update phone numbers, WhatsApp concierge links, and announcement banners
           </p>
         </div>
@@ -108,13 +108,13 @@ export default function AdminSettingsPage() {
       <form onSubmit={handleSave} className="space-y-6">
         {/* Contact Information */}
         <div className="bg-[#FFF9F6] p-8 rounded-3xl border border-[#C8A49F]/30 shadow-sm space-y-4">
-          <h3 className="font-serif text-xl text-[#4D0E13]">
+          <h3 className="font-serif text-xl text-[#942548]">
             Direct Concierge Contacts
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                 Primary Phone Number
               </label>
               <div className="relative">
@@ -123,14 +123,14 @@ export default function AdminSettingsPage() {
                   required
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                 />
                 <Phone className="w-3.5 h-3.5 text-[#C8A49F] absolute left-3 top-3" />
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                 WhatsApp Concierge Number
               </label>
               <div className="relative">
@@ -139,14 +139,14 @@ export default function AdminSettingsPage() {
                   required
                   value={form.whatsapp}
                   onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                 />
                 <MessageCircle className="w-3.5 h-3.5 text-[#C8A49F] absolute left-3 top-3" />
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                 Concierge Email Address
               </label>
               <div className="relative">
@@ -155,14 +155,14 @@ export default function AdminSettingsPage() {
                   required
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                 />
                 <Mail className="w-3.5 h-3.5 text-[#C8A49F] absolute left-3 top-3" />
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                 Instagram Handle
               </label>
               <div className="relative">
@@ -170,14 +170,14 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={form.instagram}
                   onChange={(e) => setForm({ ...form, instagram: e.target.value })}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                 />
                 <Globe className="w-3.5 h-3.5 text-[#C8A49F] absolute left-3 top-3" />
               </div>
             </div>
 
             <div className="sm:col-span-2">
-              <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                 Physical Address / Studio Location
               </label>
               <div className="relative">
@@ -185,14 +185,14 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={form.address}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                 />
                 <MapPin className="w-3.5 h-3.5 text-[#C8A49F] absolute left-3 top-3" />
               </div>
             </div>
 
             <div className="sm:col-span-2">
-              <label className="text-[11px] uppercase tracking-wider text-[#4D0E13] font-semibold block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#942548] font-semibold block mb-1">
                 Working & Operating Hours
               </label>
               <div className="relative">
@@ -200,7 +200,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={form.workingHours}
                   onChange={(e) => setForm({ ...form, workingHours: e.target.value })}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
                 />
                 <Clock className="w-3.5 h-3.5 text-[#C8A49F] absolute left-3 top-3" />
               </div>
@@ -212,10 +212,10 @@ export default function AdminSettingsPage() {
         <div className="bg-[#FFF9F6] p-8 rounded-3xl border border-[#C8A49F]/30 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-serif text-xl text-[#4D0E13]">
+              <h3 className="font-serif text-xl text-[#942548]">
                 Website Announcement Banner
               </h3>
-              <p className="text-xs text-[#2A0A0D]/60 font-sans mt-0.5">
+              <p className="text-xs text-black font-medium font-sans mt-0.5">
                 Displays a prominent notice at the top of the website
               </p>
             </div>
@@ -228,7 +228,7 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   setForm({ ...form, announcementEnabled: e.target.checked })
                 }
-                className="w-4 h-4 rounded text-[#4D0E13]"
+                className="w-4 h-4 rounded text-[#942548]"
               />
               <label
                 htmlFor="announcement"
@@ -247,7 +247,7 @@ export default function AdminSettingsPage() {
                 setForm({ ...form, announcementText: e.target.value })
               }
               placeholder="Enter announcement text..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-xs text-[#2A0A0D] focus:outline-none focus:border-[#4D0E13]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF1EE] border border-[#C8A49F]/40 text-xs text-[#2A0A0D] focus:outline-none focus:border-[#942548]"
             />
           </div>
         </div>
@@ -256,7 +256,7 @@ export default function AdminSettingsPage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#4D0E13] text-[#FFF9F6] text-xs uppercase tracking-[0.2em] font-medium shadow-xl hover:bg-[#64151C] transition-all"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#942548] text-[#FFF9F6] text-xs uppercase tracking-[0.2em] font-medium shadow-xl hover:bg-[#64151C] transition-all"
           >
             <Save className="w-4 h-4" />
             <span>Save All Settings</span>

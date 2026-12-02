@@ -48,7 +48,7 @@ export default function MenuOverlay({ isOpen, onClose, links }: MenuOverlayProps
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="fixed inset-0 z-40 bg-[#4D0E13] text-[#FFF9F6] flex flex-col justify-between p-8 pt-24 overflow-y-auto lg:hidden"
+          className="fixed inset-0 z-40 bg-[#942548] text-[#FFF9F6] flex flex-col justify-between p-8 pt-24 overflow-y-auto lg:hidden"
         >
           {/* Top Brand Monogram Watermark */}
           <div className="absolute top-8 left-8 opacity-20 pointer-events-none">
@@ -88,7 +88,7 @@ export default function MenuOverlay({ isOpen, onClose, links }: MenuOverlayProps
               <Link
                 href="/book"
                 onClick={onClose}
-                className="inline-block px-7 py-3 rounded-full bg-[#C8A49F] text-[#4D0E13] font-sans text-xs uppercase tracking-[0.2em] font-semibold"
+                className="inline-block px-7 py-3 rounded-full bg-[#C8A49F] text-[#942548] font-sans text-xs uppercase tracking-[0.2em] font-semibold"
               >
                 Book Appointment
               </Link>
@@ -102,15 +102,15 @@ export default function MenuOverlay({ isOpen, onClose, links }: MenuOverlayProps
           >
             <div className="flex items-center gap-3">
               <Phone className="w-4 h-4 text-[#FFF9F6]" />
-              <a href="tel:+971505088827" className="hover:text-white transition-colors">
-                +971 50 508 8827
+              <a href="tel:+971527605106" className="hover:text-white transition-colors">
+                +971 52 760 5106
               </a>
             </div>
 
             <div className="flex items-center gap-3">
               <MessageCircle className="w-4 h-4 text-[#FFF9F6]" />
               <a
-                href="https://wa.me/971505088827?text=Hello%20Two%20Fold%20Beauty%2C%20I%20would%20like%20to%20inquire"
+                href="https://wa.me/971527605106?text=Hello%20Two%20Fold%20Beauty%2C%20I%20would%20like%20to%20inquire"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white transition-colors"

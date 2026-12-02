@@ -1,189 +1,165 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image";
-import { Check, Star, ArrowRight } from "lucide-react";
+import { IconArrowRight, IconCheckAtelier, IconSparkle } from "@/components/icons/SalonIcons";
+import { MotionReveal, StaggerContainer, StaggerItem } from "@/components/motion/MotionReveal";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { toMediaUrl } from "@/lib/media";
 
-interface PackageItem {
-  id: string;
-  name: string;
-  price: number;
-  popular?: boolean;
-  features: string[];
-}
-
-const packages: PackageItem[] = [
+const packages = [
   {
-    id: "bridal-platinum",
-    name: "Bridal Platinum Ceremony",
+    id: "pkg-1",
+    name: "Bridal Platinum",
+    subtitle: "Full Wedding Ceremony",
     price: 3000,
     popular: true,
     features: [
-      "Full couture bridal makeup with complimentary trial session",
-      "Bridal hairstyling with trial & veil/accessory integration",
-      "Full hands & feet intricate bridal henna application",
-      "Premium faux lash application & emergency touch-up kit",
-      "All-day wedding availability & priority booking",
-      "Complimentary Mother-of-the-Bride makeup",
+      "Full bridal makeup with trial session",
+      "Bridal hair styling & veil/crown fixing",
+      "Full hands & feet bridal henna",
+      "Complimentary makeup for Mother of Bride",
+      "Full-day priority artist support",
     ],
   },
   {
-    id: "bridal-gold",
-    name: "Bridal Gold Package",
+    id: "pkg-2",
+    name: "Bridal Gold",
+    subtitle: "Classic Ceremony Look",
     price: 2200,
     popular: false,
     features: [
-      "Bridal makeup with trial session included",
-      "Elegant bridal updo hairstyle & hair accessories placement",
-      "Lash application & long-lasting photo-finish formula",
-      "Touch-up kit provided for evening celebrations",
-      "Up to 4 hours dedicated mobile service",
+      "HD bridal makeup with pre-trial",
+      "Bridal hair styling & textured updo",
+      "Bridal floral henna for hands",
+      "Luxury eyelash application & touch-up kit",
     ],
   },
   {
-    id: "party-glam",
-    name: "Party Glam Celebration",
+    id: "pkg-3",
+    name: "Party Glam Duo",
+    subtitle: "Special Celebrations",
     price: 650,
     popular: false,
     features: [
-      "Custom party makeup application tailored to event lighting",
-      "Sophisticated hairstyle, curls or sleek blowout",
-      "Lash application included",
-      "Up to 2 hours of mobile pampering",
-      "High-end luxury cosmetic products",
+      "Party glam makeup of your choice",
+      "Hollywood curls or modern blowout",
+      "Complimentary strip lashes",
+      "Setting spray for 12hr longevity",
     ],
   },
   {
-    id: "henna-bridal",
-    name: "Henna Bridal Exclusive",
+    id: "pkg-4",
+    name: "Bridal Henna Exclusive",
+    subtitle: "Organic Dark Stain",
     price: 500,
     popular: false,
     features: [
-      "Full hands intricate henna design (palms and reverse)",
-      "Full feet traditional or contemporary henna design",
-      "Natural premium henna paste for rich deep stain",
-      "4 to 6 hours meticulous hand artistry",
-      "Aftercare instruction & essential oil seal",
+      "Intricate bridal mandalas on both hands",
+      "Matching intricate feet henna",
+      "100% natural organic henna paste",
+      "Aftercare essential balm for deep dark stain",
     ],
   },
 ];
 
 export default function PackagesTeaser() {
   return (
-    <section className="py-24 sm:py-32 px-6 sm:px-8 bg-[var(--bg)] relative">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Sticky Editorial Photo & Intro (5 Cols) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32 space-y-6">
-            <SectionLabel text="Curated Bundles" alignment="left" />
-            <h2 className="font-serif text-3xl sm:text-5xl font-light text-[var(--primary)] tracking-tight leading-tight">
-              Curated Beauty <span className="italic font-normal">Packages</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--text)]/75 font-sans leading-relaxed">
-              Designed for brides, gala attendees, and celebrations where harmony across hair, makeup, and henna creates an unforgettable presence.
-            </p>
-
-            {/* Editorial Photo Card (Strictly 4px radius, ZERO borders) */}
-            <div className="relative aspect-[4/5] rounded-[4px] overflow-hidden mt-6 shadow-sm">
-              <Image
-                src={toMediaUrl("/media/natural_elegant_bridal_makeup.webp")}
-                alt="Two Fold Beauty Salon Packages"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--primary)]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
-                <span className="text-[10px] uppercase tracking-widest text-[#E8C4B8] font-sans block mb-1">
-                  The Two Fold Guarantee
-                </span>
-                <p className="font-serif text-lg font-light">
-                  Complimentary Trials with all Bridal Bundles
-                </p>
-              </div>
-            </div>
+    <section className="py-14 sm:py-18 px-6 sm:px-10 bg-[#FBF1EE] relative">
+      <div className="relative z-10 max-w-[var(--max-w)] mx-auto">
+        {/* Header */}
+        <MotionReveal className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14">
+          <SectionLabel text="Curated Bundles" alignment="center" />
+          <h2 className="font-serif text-3xl sm:text-5xl font-medium sm:font-semibold text-[#942548] tracking-tight">
+            Beauty Packages & <span className="italic font-normal">Pricing</span>
+          </h2>
+          <div className="pt-2 flex items-center justify-center gap-2 text-xs sm:text-sm text-[#942548] font-sans font-semibold">
+            <IconSparkle size={14} className="text-[#942548] shrink-0" />
+            <span>All packages include sanitized single-use kits & free bridal consultations.</span>
           </div>
+        </MotionReveal>
 
-          {/* Right Column: Scrolling Package Cards (7 Cols, strictly 4px radius, ZERO borders) */}
-          <div className="lg:col-span-7 space-y-6">
-            {packages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`p-8 sm:p-10 rounded-[4px] transition-all duration-300 relative ${
-                  pkg.popular
-                    ? "bg-[var(--primary)] text-white shadow-sm"
-                    : "bg-[var(--card-bg)] text-[var(--text)] shadow-sm"
-                }`}
-              >
-                {pkg.popular && (
-                  <div className="absolute -top-3.5 right-6 bg-[#C8A49F] text-[var(--primary)] text-[10px] uppercase tracking-widest font-sans font-bold px-4 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
-                    <Star className="w-3 h-3 fill-current" />
-                    <span>Most Coveted</span>
-                  </div>
-                )}
+        {/* 4 Cards Grid - Hover turns Dark Pink (#942548) with White Text */}
+        <StaggerContainer staggerChildren={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {packages.map((pkg) => {
+            const isFeatured = pkg.popular;
 
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6">
+            return (
+              <StaggerItem key={pkg.id} className="flex flex-col">
+                <div
+                  className={`group relative flex flex-col justify-between p-7 sm:p-8 rounded-[4px] border-0 flex-1 transition-all duration-300 ${isFeatured
+                    ? "bg-[#942548] text-white shadow-2xl shadow-[#942548]/25 lg:-translate-y-2 hover:lg:-translate-y-3"
+                    : "bg-white text-[#2A0A0D] shadow-md hover:bg-[#942548] hover:text-white hover:shadow-2xl hover:shadow-[#942548]/20 hover:lg:-translate-y-1.5"
+                    }`}
+                >
+                  {/* Badge */}
+                  {isFeatured && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FDE2E8] text-[#942548] text-[9px] uppercase tracking-[0.2em] font-sans font-bold px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+                      <IconSparkle size={10} />
+                      <span>Most Popular</span>
+                    </div>
+                  )}
+
                   <div>
-                    <span
-                      className={`text-[10px] uppercase tracking-widest font-sans block mb-1 ${
-                        pkg.popular ? "text-[#E8C4B8]" : "text-[var(--primary)]"
-                      }`}
-                    >
-                      Bespoke Collection
+                    {/* Subtitle */}
+                    <span className={`text-[11px] uppercase tracking-[0.22em] font-sans font-bold block mb-1.5 transition-colors ${isFeatured ? "text-[#FDE2E8]" : "text-[#942548]/80 group-hover:text-[#FDE2E8]"
+                      }`}>
+                      {pkg.subtitle}
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-normal">
+
+                    {/* Title */}
+                    <h3 className={`font-serif text-2xl sm:text-[26px] font-semibold leading-snug mb-3 transition-colors ${isFeatured ? "text-white" : "text-[#942548] group-hover:text-white"
+                      }`}>
                       {pkg.name}
                     </h3>
-                  </div>
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-xs uppercase font-sans tracking-widest opacity-80">
-                      AED
-                    </span>
-                    <span className="font-serif text-3xl sm:text-4xl font-light">
-                      {pkg.price.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
 
-                {/* Features List */}
-                <ul className="py-4 space-y-3">
-                  {pkg.features.map((feature, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-3 text-xs sm:text-sm font-sans font-light leading-relaxed"
-                    >
-                      <span
-                        className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                          pkg.popular
-                            ? "bg-[#E8C4B8] text-[var(--primary)]"
-                            : "bg-[var(--primary)] text-white"
-                        }`}
-                      >
-                        <Check className="w-2.5 h-2.5" />
+                    {/* Price */}
+                    <div className="flex items-baseline gap-1.5 pb-5">
+                      <span className="text-xs uppercase font-sans tracking-widest opacity-80 font-semibold">
+                        AED
                       </span>
-                      <span className="opacity-90">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                      <span className="font-serif text-4xl sm:text-5xl font-bold tracking-tight">
+                        {pkg.price.toLocaleString()}
+                      </span>
+                    </div>
 
-                {/* Book Package Action (Filled Pill Button, no borders) */}
-                <div className="pt-4">
-                  <Link
-                    href={`/book?package=${encodeURIComponent(pkg.name)}`}
-                    className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-sans tracking-widest uppercase font-medium transition-all ${
-                      pkg.popular
-                        ? "bg-white text-[var(--primary)] hover:bg-[#FBF1EE]"
-                        : "bg-[var(--primary)] text-white hover:opacity-90"
-                    }`}
-                  >
-                    <span>Reserve Package</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                    {/* Features List */}
+                    <ul className="space-y-3 py-4 border-t border-current/15">
+                      {pkg.features.map((feature, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2.5 text-xs sm:text-[13px] font-sans font-medium leading-relaxed"
+                        >
+                          <span className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 transition-colors ${isFeatured
+                            ? "bg-white/20 text-white"
+                            : "bg-[#FBF1EE] text-[#942548] group-hover:bg-white/20 group-hover:text-white"
+                            }`}>
+                            <IconCheckAtelier size={10} strokeWidth={2.4} />
+                          </span>
+                          <span className={isFeatured ? "text-white/95" : "text-black group-hover:text-white/95"}>
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Action Button - on group hover it becomes white background with dark pink text */}
+                  <div className="pt-6">
+                    <Link
+                      href={`/book?package=${encodeURIComponent(pkg.name)}`}
+                      className={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full text-xs font-sans tracking-widest uppercase font-semibold transition-all ${isFeatured
+                        ? "bg-white text-[#942548] hover:bg-[#FBF1EE] shadow-sm"
+                        : "bg-[#942548] text-white group-hover:bg-white group-hover:text-[#942548] shadow-sm"
+                        }`}
+                    >
+                      <span>Reserve Package</span>
+                      <IconArrowRight size={13} />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
+              </StaggerItem>
+            );
+          })}
+        </StaggerContainer>
       </div>
     </section>
   );

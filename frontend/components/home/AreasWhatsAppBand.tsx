@@ -16,7 +16,7 @@ const areas = [
 
 export default function AreasWhatsAppBand() {
   return (
-    <section className="bg-[#4D0E13] text-[#FFF9F6] py-20 sm:py-28 px-6 sm:px-8 relative overflow-hidden">
+    <section className="bg-[#942548] text-[#FFF9F6] py-12 sm:py-16 px-6 sm:px-8 relative overflow-hidden">
       {/* Decorative Golden Ambient Blur */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#B88A6A]/15 blur-[120px] pointer-events-none rounded-full" />
 
@@ -37,7 +37,7 @@ export default function AreasWhatsAppBand() {
         {/* Big WhatsApp Magnetic Action */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button
-            href="https://wa.me/971505088827?text=Hello%20Two%20Fold%20Beauty%2C%20I%20would%20like%20to%20reserve%20an%20appointment"
+            href="https://wa.me/971527605106?text=Hello%20Two%20Fold%20Beauty%2C%20I%20would%20like%20to%20reserve%20an%20appointment"
             variant="secondary"
             size="lg"
             className="shadow-2xl !px-10 !py-4 text-xs font-semibold"
