@@ -18,6 +18,9 @@ export const dbReady = initDatabase().catch((err) => {
 
 const app = express();
 
+// Trust Hostinger reverse proxy (LiteSpeed) for accurate client IP & rate limiting
+app.set("trust proxy", 1);
+
 // Ensure DB initialization finishes before any route runs
 app.use(async (_req, _res, next) => {
   await dbReady;
