@@ -11,12 +11,18 @@ import routes from "./routes/index.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { initDatabase } from "./db/migrate.js";
 
-// Ensure tables exist on boot (both standalone and serverless)
-await initDatabase().catch((err) => {
+// Initialize DB asynchronously (no top-level await so CommonJS loaders like LiteSpeed lsnode.js can require() this ESM graph)
+export const dbReady = initDatabase().catch((err) => {
   console.warn("DB init warning:", err);
 });
 
 const app = express();
+
+// Ensure DB initialization finishes before any route runs
+app.use(async (_req, _res, next) => {
+  await dbReady;
+  next();
+});
 
 // Security Headers (compatible across CJS & ESM runtimes)
 const helmetFn: any = typeof helmet === "function" ? helmet : (helmet as any)?.default;
