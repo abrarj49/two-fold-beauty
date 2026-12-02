@@ -4,13 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
   devIndicators: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  experimental: {
+    cpus: 2,
   },
   async redirects() {
     return [
